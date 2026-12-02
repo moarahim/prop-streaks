@@ -1,0 +1,77 @@
+"""Write PAGE data into the template, read it back, and keep docs/index.html current."""
+import csv
+import html as H
+import json
+import re
+
+from .config import DOCS, LEDGER, TEMPLATE
+
+PAGE_RE = re.compile(r'const PAGE = (\{.*?\});\nconst NS', re.S)
+
+
+def page_path(league, date, graded=False):
+    return DOCS / f"{league}-{date}-prop-streaks{'-graded' if graded else ''}.html"
+
+
+def render(page):
+    blob = json.dumps(page, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
+    return TEMPLATE.read_text(encoding='utf-8').replace('__PAGE__', blob)
+
+
+def write(page, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render(page), encoding='utf-8', newline='\n')
+
+
+def read(path):
+    if not path.exists():
+        return None
+    m = PAGE_RE.search(path.read_text(encoding='utf-8'))
+    return json.loads(m.group(1)) if m else None
+
+
+def _rec(rows):
+    g = [x for x in rows if x['verdict'] in ('hit', 'held')]
+    h = sum(x['verdict'] == 'hit' for x in g)
+    return f'{h}–{len(g) - h} · {round(100 * h / len(g))}%' if g else '–'
+
+
+def index():
+    """docs/index.html: links to every page, newest first, plus the running record by league."""
+    pages = sorted(DOCS.glob('*-prop-streaks.html'), reverse=True)
+    led = list(csv.DictReader(open(LEDGER, encoding='utf-8'))) if LEDGER.exists() else []
+    rec = []
+    for lg in ('nba', 'nfl'):
+        rows = [x for x in led if x['league'] == lg and not int(x.get('filler') or 0)]
+        new = [x for x in rows if x['date'] >= '20261202']
+        if rows:
+            rec.append(f'<tr><td>{lg.upper()}</td><td>{_rec(new)}</td><td>{_rec(rows)}</td></tr>')
+    items = []
+    for p in pages:
+        m = re.match(r'(nba|nfl)-(\d{4}-\d{2}-\d{2})-prop-streaks\.html', p.name)
+        if not m:
+            continue
+        g = p.with_name(p.name.replace('.html', '-graded.html'))
+        link = f'<a href="{g.name}">graded</a> · <a href="{p.name}">pregame</a>' if g.exists() else f'<a href="{p.name}">tonight / pregame</a>'
+        items.append(f'<li><b>{m.group(1).upper()}</b> {m.group(2)} · {link}</li>')
+    out = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop streaks</title><style>
+:root{{color-scheme:light dark;--ink:#0b0b0b;--muted:#6b6a66;--page:#f9f9f7;--line:#e1e0d9;--a:#2a78d6}}
+@media (prefers-color-scheme:dark){{:root{{--ink:#f0efec;--muted:#a3a29c;--page:#0d0d0d;--line:#2c2c2a;--a:#3987e5}}}}
+body{{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
+.w{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}h1{{font-size:20px;margin:0 0 4px}}p{{color:var(--muted);margin:4px 0 14px;font-size:13px}}
+a{{color:var(--a)}}ul{{padding-left:18px}}li{{margin:4px 0}}table{{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 16px}}
+td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}
+</style></head><body><div class="w"><h1>Prop streaks</h1>
+<p>Every verified FanDuel prop streak of 3+ games. The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
+Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
+<table><tr><th>League</th><th>Since Dec 2 (free data)</th><th>Season to date</th></tr>{''.join(rec) or '<tr><td colspan=3>No graded nights yet</td></tr>'}</table>
+<p><a href="prop-streaks-ledger.csv">Download the ledger (CSV)</a></p>
+<ul>{''.join(items) or '<li>No pages yet</li>'}</ul></div></body></html>
+"""
+    (DOCS / 'index.html').write_text(out, encoding='utf-8', newline='\n')
+    if LEDGER.exists():
+        (DOCS / 'prop-streaks-ledger.csv').write_text(LEDGER.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+
+
+esc = H.escape

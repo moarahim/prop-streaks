@@ -1,0 +1,9 @@
+sharpapi_key.txt
+*.key
+.env
+node_modules/
+__pycache__/
+*.pyc
+out/
+check-*.png
+*.tmp
