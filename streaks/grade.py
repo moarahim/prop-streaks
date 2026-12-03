@@ -36,7 +36,10 @@ def extra(rows):
 
 
 def moved(x):
-    if x['line_move'] in ('', None):
+    """Line moved 1+ toward the streak. KEEP IN SYNC with MOVED in streaks/template.html, which
+    highlights these cards: streak of 4+ games, and tonight's line minus the streak's average line
+    (line_move) is >= +1 for an over streak or <= -1 for an under streak. A blank move never qualifies."""
+    if x['line_move'] in ('', None) or int(x['length'] or 0) < 4:
         return False
     m = float(x['line_move'])
     return (x['streak'] == 'O' and m >= 1) or (x['streak'] == 'U' and m <= -1)

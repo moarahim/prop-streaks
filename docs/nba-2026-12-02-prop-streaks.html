@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prop Streaks</title>
 <style>
-:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--chip:#f0efec;--over:#2a78d6;--under:#eb6834;--proj:#1baf7a;--over-wash:rgba(42,120,214,.09);--under-wash:rgba(235,104,52,.10);--warn:#fab219;--crit:#d03b3b;--tip:#fff;--shadow:0 4px 16px rgba(0,0,0,.10)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--chip:#262624;--over:#3987e5;--under:#d95926;--proj:#199e70;--over-wash:rgba(57,135,229,.14);--under-wash:rgba(217,89,38,.15);--tip:#262624;--shadow:0 4px 16px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--chip:#262624;--over:#3987e5;--under:#d95926;--proj:#199e70;--over-wash:rgba(57,135,229,.14);--under-wash:rgba(217,89,38,.15);--tip:#262624;--shadow:0 4px 16px rgba(0,0,0,.5)}
+:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--chip:#f0efec;--over:#2a78d6;--under:#eb6834;--proj:#1baf7a;--over-wash:rgba(42,120,214,.09);--under-wash:rgba(235,104,52,.10);--warn:#fab219;--crit:#d03b3b;--tip:#fff;--shadow:0 4px 16px rgba(0,0,0,.10);--moved:#7c3aed;--moved-wash:rgba(124,58,237,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--chip:#262624;--over:#3987e5;--under:#d95926;--proj:#199e70;--over-wash:rgba(57,135,229,.14);--under-wash:rgba(217,89,38,.15);--tip:#262624;--shadow:0 4px 16px rgba(0,0,0,.5);--moved:#a78bfa;--moved-wash:rgba(167,139,250,.16)}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--chip:#262624;--over:#3987e5;--under:#d95926;--proj:#199e70;--over-wash:rgba(57,135,229,.14);--under-wash:rgba(217,89,38,.15);--tip:#262624;--shadow:0 4px 16px rgba(0,0,0,.5);--moved:#a78bfa;--moved-wash:rgba(167,139,250,.16)}
 *{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1280px;margin:0 auto;padding:20px 16px 48px}
@@ -91,28 +91,56 @@ tr.stk td{background:var(--wash)}
 .fdp{margin-top:3px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.fdp b{color:var(--ink);font-weight:650}.fdp .lbl{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#1468d6;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}.fdp .bet{font-size:11px;color:var(--muted);margin-left:4px}
 .src{margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:8px;background:var(--surface);font-size:12.5px;color:var(--ink2)}.src b{color:var(--ink)}
 .nav{font-size:12.5px;margin:0 0 8px}.nav a{color:var(--over)}
+.hr{display:flex;align-items:center;gap:6px;flex:none}
+.star{font:inherit;font-size:18px;line-height:1;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0 2px;border-radius:6px}
+.star[aria-pressed="true"]{color:var(--warn)}.star:focus-visible,.fbtn:focus-visible{outline:2px solid var(--over);outline-offset:2px}
+.card.fav{border-color:var(--warn)}.card.final{box-shadow:0 0 0 2px var(--warn) inset}
+.card.moved{position:relative}.card.moved::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:6px;border-radius:12px 0 0 12px;background:var(--moved);pointer-events:none}
+.mvchip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--moved);background:var(--moved-wash);border:1px solid var(--moved);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.ft .mvchip{margin-left:0}.mvv{color:var(--moved);font-weight:700}.foot .mvv2{color:var(--moved);font-weight:600}
+#favs{margin:4px 0 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+#favs h2{font-size:15px;font-weight:650;margin:0 0 2px}#favs .fs{font-size:12.5px;color:var(--ink2);margin:0 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+.ft{min-width:640px;font-size:12.5px}.ft td,.ft th{vertical-align:top;padding:5px 6px}.ft td:nth-child(2),.ft th:nth-child(2){text-align:left}
+.ft td:first-child,.ft th:first-child{text-align:center;width:44px}.ft .pl{font-weight:650;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--grid);text-underline-offset:2px}
+.ft .sm{display:block;color:var(--muted);font-size:11.5px;font-weight:400}.ft input{width:18px;height:18px;accent-color:var(--warn)}
+.ft .w{color:var(--good-ink);font-weight:650}.ft .l{color:var(--bad-ink);font-weight:650}
+.fact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.fbtn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.fbtn.go{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}.fbtn:disabled{opacity:.45;cursor:default}
+.fmsg{font-size:12px;color:var(--ink2);flex:1 1 220px}
+@media (max-width:640px){.ft{min-width:0}.ft tr:first-child{display:none}
+ .ft tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;padding:8px 2px;border-bottom:1px solid var(--grid)}
+ .ft td{border:0;padding:0!important;text-align:left!important;width:auto!important}.ft td:first-child{align-self:center}
+ .ft td:nth-child(2){flex:1 1 calc(100% - 60px)}.ft td:nth-child(3) .sm{display:inline;margin-left:4px}
+ .ft td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:11px}.ft td.nost{display:none}}
 .callh{font-size:13px;font-weight:650;margin:12px 0 0}.calls{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="nav"><a href="index.html">All pages and the running record</a></p>
+  <p class="nav"><a href="index.html">All pages and the running record</a><span id="updw" hidden> · <a id="upd" target="_blank" rel="noopener">Update lines now</a></span></p>
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
   <p class="src" id="src"><b>Data:</b> tonight's lines and prices are FanDuel's, via SharpAPI's free feed (up to about a minute behind). Past games are checked against FanDuel's line for that game. Results are from ESPN's official box scores. <b>Check the line in the FanDuel app before betting</b>: it can move or differ from this feed.</p>
   <ul class="pnotes" id="pnotes" hidden></ul>
   <section id="summary" hidden></section>
+  <section id="favs" hidden aria-label="Favorites and picks"></section>
   <div class="legend" aria-label="Legend">
     <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="var(--ink)" stroke-width="2"/><circle cx="13" cy="5" r="4" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/></svg>Result (ESPN)</span>
     <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="10" y="2" width="6" height="6" fill="var(--muted)"/></svg>FanDuel line</span>
     <span><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" rx="2" fill="var(--over-wash)"/></svg>Over streak (letdown watch)</span>
     <span><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" rx="2" fill="var(--under-wash)"/></svg>Under streak (rebound watch)</span>
     <span><svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg>Played, no FanDuel line on file</span>
+    <span><svg width="14" height="12" aria-hidden="true"><rect width="5" height="12" rx="2" fill="var(--moved)"/><rect x="5" width="9" height="12" rx="2" fill="var(--moved-wash)"/></svg>Line move 1+: tonight's line is 1+ past the streak's average line, in the streak's direction.</span>
   </div>
   <div class="filters" role="toolbar" aria-label="Filters">
     <div class="seg" id="f-win" aria-label="Kickoff"></div>
     <div class="seg" id="f-type" aria-label="Streak type">
       <button data-v="all" aria-pressed="true">All</button><button data-v="O" aria-pressed="false">Over streaks</button><button data-v="U" aria-pressed="false">Under streaks</button>
+    </div>
+    <div class="seg" id="f-fav" aria-label="Favorites">
+      <button data-v="all" aria-pressed="true">All cards</button><button data-v="fav" aria-pressed="false" id="f-fav-n">★ Favorites</button>
     </div>
     <div class="seg" id="f-res" aria-label="Result" hidden>
       <button data-v="all" aria-pressed="true">Every result</button><button data-v="hit" aria-pressed="false">Watch hit</button><button data-v="held" aria-pressed="false">Streak held</button><button data-v="void" aria-pressed="false">Void</button>
@@ -143,6 +171,21 @@ props.forEach(p => {
   if (p.side === 'V' && !(PAGE.finals || {})[p.g]) p.verdict = 'pending';
 });
 const KEY = p => p.name + '|' + p.mkt, byKey = Object.fromEntries(props.map(p => [KEY(p), p]));
+// Favorites and final picks live in this browser (localStorage), per league and night.
+// Saved picks come back from the server in PAGE.picks once the GitHub issue is processed.
+const LS = (() => { try { const s = window.localStorage; s.setItem('ps:t', '1'); s.removeItem('ps:t'); return s; } catch (e) { return null; } })();
+const SK = `ps:${PAGE.league}:${PAGE.slate}:`;
+const loadSet = k => { try { return new Set(JSON.parse((LS && LS.getItem(SK + k)) || '[]').filter(x => byKey[x])); } catch (e) { return new Set(); } };
+const saveSet = (k, s) => { try { if (LS) LS.setItem(SK + k, JSON.stringify([...s])); } catch (e) {} };
+const SAVED = Object.fromEntries((PAGE.picks || []).filter(x => byKey[x.k]).map(x => [x.k, x]));
+const FAV = loadSet('fav'), FIN = loadSet('final');
+if (!LS || LS.getItem(SK + 'final') == null) Object.keys(SAVED).forEach(k => { FAV.add(k); FIN.add(k); });
+const betOf = p => p.dir === 'O' ? 'U' : 'O';
+// Line moved 1+ toward the streak. KEEP IN SYNC with moved() in streaks/grade.py:
+// streak of 4+ games, and tonight's line minus the streak's average line (p.mv) is >= +1 for an over
+// streak or <= -1 for an under streak. A missing move never qualifies; 3-game streaks never qualify.
+const MOVED = p => p.k >= 4 && p.mv != null && ((p.dir === 'O' && p.mv >= 1) || (p.dir === 'U' && p.mv <= -1));
+const betOdds = p => { const f = (PAGE.fd || {})[KEY(p)]; return f ? (betOf(p) === 'U' ? f[2] : f[1]) : ''; };
 const fmt = v => v == null ? '–' : (Math.round(v * 10) / 10).toString();
 const sign = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
 const vsLabel = t => t.startsWith('@') ? 'at ' + t.slice(1) : 'vs ' + t;
@@ -262,11 +305,16 @@ function draw(box, p) {
 
 function card(p) {
   const c = el('article', 'card');
-  c.dataset.win = TIME[p.g] || ''; c.dataset.res = GR ? p.verdict : ''; c.dataset.type = p.dir; c.dataset.game = p.g; c.dataset.q = p.name.toLowerCase();
+  c.dataset.win = TIME[p.g] || ''; c.dataset.res = GR ? p.verdict : ''; c.dataset.type = p.dir; c.dataset.game = p.g; c.dataset.q = p.name.toLowerCase(); c.dataset.key = KEY(p);
   const h = el('div', 'head');
   const who = el('div'); who.appendChild(el('span', 'name', p.name)); who.appendChild(el('span', 'meta', p.pos ? `${p.team} · ${p.pos}` : p.team));
+  if (SAVED[KEY(p)]) who.appendChild(el('span', 'rkchip', 'Saved pick'));
+  if (MOVED(p)) { c.classList.add('moved'); who.appendChild(el('span', 'mvchip', `Line move ${sign(p.mv)}`)); }
   const b = el('span', 'badge'); b.appendChild(el('i', p.dir)); b.appendChild(document.createTextNode(`${p.dir === 'O' ? 'Letdown watch' : 'Rebound watch'} · ${p.dir}${p.k}`));
-  h.appendChild(who); h.appendChild(b); c.appendChild(h);
+  const st = el('button', 'star', '☆'); st.type = 'button'; st.setAttribute('aria-label', `Favorite ${p.name} ${p.mkt}`);
+  st.addEventListener('click', () => toggleFav(KEY(p)));
+  const hbox = el('div', 'hr'); hbox.appendChild(b); hbox.appendChild(st);
+  h.appendChild(who); h.appendChild(hbox); c.appendChild(h);
   const pr = el('div', 'prop'); pr.appendChild(document.createTextNode(p.mkt + ' ')); pr.appendChild(el('b', null, fmt(p.line))); pr.appendChild(document.createTextNode(` · ${vsLabel(p.today)} ${GR ? 'on ' + GD : 'today'}`)); c.appendChild(pr);
   const f0 = (PAGE.fd || {})[KEY(p)];
   if (f0) {
@@ -289,7 +337,8 @@ function card(p) {
   const ou = el('span'); ou.appendChild(el('b', null, `${cnt.O} Over · ${cnt.U} Under${cnt.P ? ` · ${cnt.P} Push` : ''}`)); r2.appendChild(ou); c.appendChild(r2);
   const box = el('div', 'chart'); box.tabIndex = 0; c.appendChild(box);
   const f = el('div', 'foot');
-  const m2 = el('span'); m2.appendChild(document.createTextNode('Line move vs streak avg: ')); m2.appendChild(el('b', null, sign(p.mv)));
+  const m2 = el('span'); m2.appendChild(document.createTextNode('Line move vs streak avg: ')); m2.appendChild(el('b', MOVED(p) ? 'mvv' : null, sign(p.mv)));
+  if (MOVED(p)) m2.appendChild(el('span', 'mvv2', ' · 1+ toward the streak'));
   f.appendChild(m2); c.appendChild(f);
   if (p.note) c.appendChild(el('p', 'note', p.note));
   const det = el('details'); det.appendChild(el('summary', null, 'Game log'));
@@ -308,16 +357,31 @@ const list = document.getElementById('list'), sel = document.getElementById('f-g
 document.getElementById('title').textContent = PAGE.title || 'Prop streaks';
 document.title = PAGE.title || 'Prop Streaks';
 const MS = PAGE.minStreak || 3, NK = props.filter(p => p.k >= MS).length, NF = props.length - NK;
-const CNT = `${NK} verified streak${NK === 1 ? '' : 's'} of ${MS}+`;
-document.getElementById('sub').textContent = GR ? `${PAGE.date} · ${CNT} graded against ESPN's final box scores and the last FanDuel line shown before each game` : `${PAGE.date} · ${CNT} · each ${PAGE.season} game vs that game's own FanDuel line, results from ESPN · updated ${PAGE.pulled}`;
+const NM = props.filter(MOVED).length;
+const CNT = `${NK} verified streak${NK === 1 ? '' : 's'} of ${MS}+ · ${NM} with line move 1+`;
+document.getElementById('sub').textContent = GR ? `${PAGE.date} · ${CNT} · graded against ESPN's final box scores and the last FanDuel line shown before each game` : `${PAGE.date} · ${CNT} · each ${PAGE.season} game vs that game's own FanDuel line, results from ESPN · updated ${PAGE.pulled}`;
 if (GR && PAGE.summary) {
   const sm = document.getElementById('summary'), tl = el('div', 'tiles');
-  PAGE.summary.tiles.forEach(x => { const d = el('div', 'tile'); d.appendChild(el('div', 'l', x[0])); d.appendChild(el('div', 'v', x[1])); if (x[2]) d.appendChild(el('div', 's', x[2])); tl.appendChild(d); });
+  const tiles = PAGE.summary.tiles.slice(), mp = props.filter(MOVED);
+  const gd = mp.filter(p => p.verdict === 'hit' || p.verdict === 'held'), hits = gd.filter(p => p.verdict === 'hit').length;
+  const vp = mp.filter(p => p.verdict === 'void' || p.verdict === 'push').length, pend = mp.filter(p => p.verdict === 'pending').length;
+  const mt = ['Line move 1+ tonight', gd.length ? `${hits} of ${gd.length} · ${Math.round(100 * hits / gd.length)}%` : 'none yet',
+    'the highlighted cards' + (vp ? ` · ${vp} void/push` : '') + (pend ? ` · ${pend} not final` : '')];
+  const ti = tiles.findIndex(x => /^Line moved 1\+/.test(x[0]));
+  tiles.splice(ti >= 0 ? ti + 1 : tiles.length, 0, mt);
+  tiles.forEach(x => { const d = el('div', 'tile'); d.appendChild(el('div', 'l', x[0])); d.appendChild(el('div', 'v', x[1])); if (x[2]) d.appendChild(el('div', 's', x[2])); tl.appendChild(d); });
   sm.appendChild(tl);
   if ((PAGE.summary.calls || []).length) { sm.appendChild(el('div', 'callh', PAGE.summary.callsTitle || 'Strongest reads')); const ul = el('ul', 'calls'); PAGE.summary.calls.forEach(x => ul.appendChild(el('li', null, x))); sm.appendChild(ul); }
   sm.hidden = false;
   const lg = document.querySelector('.legend');
   [['var(--good)', `${GD} result: watch hit`], ['var(--bad)', `${GD} result: streak held`]].forEach(([c, t]) => { const sp = el('span'); sp.innerHTML = `<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="5" fill="${c}"/></svg>`; sp.appendChild(document.createTextNode(t)); lg.appendChild(sp); });
+}
+if (!GR && PAGE.repo) {
+  // Opens a prefilled "Run build" issue; only the repo owner's issues run anything (24 a day, 10 min apart).
+  const body = 'Tap "Submit new issue" to update today\'s pages now: tonight\'s lines and prices, newly posted props and injuries. ' +
+    'The issue gets a reply and closes itself when it is done, usually in 2 to 3 minutes. Limited to 24 a day, at least 10 minutes apart.';
+  document.getElementById('upd').href = `https://github.com/${PAGE.repo}/issues/new?title=${encodeURIComponent('Run build')}&body=${encodeURIComponent(body)}`;
+  document.getElementById('updw').hidden = false;
 }
 if ((PAGE.notes || []).length) { const ul = document.getElementById('pnotes'); PAGE.notes.forEach(t => ul.appendChild(el('li', null, t))); ul.hidden = false; }
 PAGE.games.forEach(([g]) => {
@@ -341,19 +405,103 @@ if (times.length < 2) fw.hidden = true;
 if (sections.length < 2) sel.hidden = true;
 const ro = new ResizeObserver(entries => entries.forEach(en => { const ch = charts.find(c => c.box === en.target); const w = Math.round(en.contentRect.width); if (ch && w && w !== ch.w) { ch.w = w; draw(ch.box, ch.p); } }));
 charts.forEach(ch => ro.observe(ch.box));
-const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all'};
+const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'};
+const od = v => v ? String(v).replace('-', '−') : '–';
+const units = u => u == null || u === '' ? '' : (u > 0 ? '+' : u < 0 ? '−' : '') + Math.abs(u).toFixed(2) + 'u';
+function analysis(p) {
+  const pl = p.games.filter(x => x.res != null), b = betOf(p);
+  const won = pl.filter(x => b === 'U' ? x.res < p.line : x.res > p.line).length, l5 = pl.slice(-5);
+  return {won, n: pl.length, avg: l5.length ? l5.reduce((a, x) => a + x.res, 0) / l5.length : null, n5: l5.length};
+}
+function jump(p) {
+  const ch = charts.find(x => x.p === p); if (!ch) return;
+  if (ch.card.hidden) resetFilters();
+  ch.card.scrollIntoView({behavior: 'smooth', block: 'center'}); ch.card.classList.add('flash'); setTimeout(() => ch.card.classList.remove('flash'), 1600);
+}
+function toggleFav(k) {
+  if (FAV.has(k)) { FAV.delete(k); FIN.delete(k); } else FAV.add(k);
+  saveSet('fav', FAV); saveSet('final', FIN); renderFavs(); apply();
+}
+function savePicks() {
+  const ps = [...FIN].map(k => byKey[k]).filter(Boolean);
+  if (!ps.length || !PAGE.repo) return;
+  const date = `${PAGE.slate.slice(0, 4)}-${PAGE.slate.slice(4, 6)}-${PAGE.slate.slice(6)}`;
+  const payload = {v: 1, league: PAGE.league, date, picks: ps.map(p => ({k: KEY(p), bet: betOf(p), line: p.line, odds: betOdds(p) || ''}))};
+  const body = `Final picks for ${PAGE.title}. Tap "Submit new issue" to save them. The issue closes itself once they are stored, and they are graded the next morning.\n\n` +
+    ps.map(p => `- ${p.name} ${betOf(p) === 'U' ? 'Under' : 'Over'} ${fmt(p.line)} ${p.mkt} (${od(betOdds(p))})`).join('\n') +
+    '\n\n```json\n' + JSON.stringify(payload) + '\n```\n';
+  const url = `https://github.com/${PAGE.repo}/issues/new?title=${encodeURIComponent(`Picks ${PAGE.league.toUpperCase()} ${date}`)}&body=${encodeURIComponent(body)}`;
+  window.open(url, '_blank', 'noopener');
+  const m = document.getElementById('fmsg'); if (m) m.textContent = 'Opened GitHub in a new tab. Tap "Submit new issue" there. This page shows them as saved a couple of minutes later (reload).';
+}
+function renderFavs() {
+  const sec = document.getElementById('favs'); sec.textContent = '';
+  const fn = document.getElementById('f-fav-n'); fn.textContent = `★ Favorites (${FAV.size})`;
+  const keys = [...new Set([...FAV, ...(GR ? Object.keys(SAVED) : [])])].filter(k => byKey[k]);
+  charts.forEach(({p, card: c}) => {
+    const k = KEY(p), s = c.querySelector('.star'); c.classList.toggle('fav', FAV.has(k)); c.classList.toggle('final', FIN.has(k));
+    s.textContent = FAV.has(k) ? '★' : '☆'; s.setAttribute('aria-pressed', FAV.has(k) ? 'true' : 'false');
+  });
+  sec.hidden = !keys.length; if (!keys.length) return;
+  const sv = Object.values(SAVED), done = sv.filter(x => x.verdict === 'hit' || x.verdict === 'held');
+  sec.appendChild(el('h2', null, GR && sv.length ? `Your saved picks: ${done.filter(x => x.verdict === 'hit').length}–${done.filter(x => x.verdict === 'held').length}${sv.some(x => x.units != null) ? ' · ' + units(sv.reduce((a, x) => a + (x.units || 0), 0)) : ''}` : `Favorites (${FAV.size})`));
+  sec.appendChild(el('p', 'fs', GR ? 'Saved picks are graded at the price saved with them (1 unit each; −110 if no price was saved). Win = the streak broke.'
+    : 'Tick the props you are betting, then save them. Columns use the games shown on each chart. Stored in this browser until you save.'));
+  const tw = el('div', 'tw'), t = el('table', 'ft'), hr = el('tr');
+  [GR ? 'Pick' : 'Final', 'Player · prop', 'Bet', 'Streak', 'Line move', 'Bet side vs tonight’s line', `Avg last 5`, 'Status'].concat(GR ? ['Result'] : []).forEach(x => hr.appendChild(el('th', null, x)));
+  t.appendChild(hr);
+  keys.map(k => byKey[k]).sort((a, b) => (TIME[a.g] || '').localeCompare(TIME[b.g] || '') || b.k - a.k).forEach(p => {
+    const k = KEY(p), a = analysis(p), tr = el('tr'), sp = SAVED[k];
+    const c0 = el('td');
+    if (GR) c0.textContent = sp ? '✓' : '';
+    else { const cb = el('input'); cb.type = 'checkbox'; cb.checked = FIN.has(k); cb.setAttribute('aria-label', `Final pick: ${p.name} ${p.mkt}`); cb.addEventListener('change', () => { if (cb.checked) FIN.add(k); else FIN.delete(k); saveSet('final', FIN); renderFavs(); }); c0.appendChild(cb); }
+    tr.appendChild(c0);
+    const c1 = el('td'), nm = el('span', 'pl', p.name); nm.addEventListener('click', () => jump(p)); c1.appendChild(nm);
+    c1.appendChild(el('span', 'sm', `${p.mkt} · ${p.team} ${vsLabel(p.today)} · ${TIME[p.g] || ''}`)); tr.appendChild(c1);
+    const ln = sp ? sp.line : p.line, oo = sp ? sp.odds : betOdds(p);
+    const c2 = el('td'); c2.appendChild(el('b', null, `${betOf(p) === 'U' ? 'Under' : 'Over'} ${fmt(ln)}`)); c2.appendChild(el('span', 'sm', od(oo))); tr.appendChild(c2);
+    const td = (t, l) => { const x = el('td', null, t); if (l) x.dataset.l = l; tr.appendChild(x); return x; };
+    td(`${p.dir}${p.k}`, 'Streak');
+    const mc = td(MOVED(p) ? '' : sign(p.mv), 'Line move');
+    if (MOVED(p)) { mc.classList.add('mvc'); mc.appendChild(el('span', 'mvchip', `${sign(p.mv)} · 1+`)); }
+    td(`${a.won} of ${a.n}`, 'Bet side won vs tonight’s line');
+    td(a.avg == null ? '–' : fmt(a.avg), 'Avg last 5');
+    if (p.status) td(p.status, 'Status'); else td('–', 'Status').classList.add('nost');
+    if (GR) {
+      const v = sp ? sp.verdict : p.verdict, act = p.act;
+      const c8 = el('td', v === 'hit' ? 'w' : v === 'held' ? 'l' : '',v === 'pending' ? 'Not final' : v === 'void' ? 'Void' : v === 'push' ? 'Push' : `${fmt(act)} ${v === 'hit' ? '✓' : '✗'}${sp && sp.units != null ? ' ' + units(sp.units) : ''}`);
+      tr.appendChild(c8);
+    }
+    t.appendChild(tr);
+  });
+  tw.appendChild(t); sec.appendChild(tw);
+  const act = el('div', 'fact');
+  const show = el('button', 'fbtn', state.fav === 'fav' ? 'Show all cards' : 'Show only these cards'); show.type = 'button';
+  show.addEventListener('click', () => { const v = state.fav === 'fav' ? 'all' : 'fav'; document.querySelector(`#f-fav button[data-v="${v}"]`).click(); });
+  act.appendChild(show);
+  if (!GR && PAGE.repo) {
+    const go = el('button', 'fbtn go', `Save final picks (${FIN.size})`); go.type = 'button'; go.disabled = !FIN.size; go.addEventListener('click', savePicks); act.appendChild(go);
+    const same = sv.length && sv.length === FIN.size && sv.every(x => FIN.has(x.k));
+    act.appendChild(el('span', 'fmsg', sv.length ? (same ? `Saved ${PAGE.picksSaved || ''}: ${sv.length} pick${sv.length > 1 ? 's' : ''}.` : `Saved ${PAGE.picksSaved || ''}: ${sv.length} pick${sv.length > 1 ? 's' : ''}. Your ticks differ; save again to replace them.`) : 'Saving opens a prefilled GitHub issue; you tap Submit.'));
+    act.lastChild.id = 'fmsg';
+  }
+  if (!GR) { const clr = el('button', 'fbtn', 'Clear favorites'); clr.type = 'button'; clr.addEventListener('click', () => { if (!confirm('Clear all favorites for this night?')) return; FAV.clear(); FIN.clear(); saveSet('fav', FAV); saveSet('final', FIN); if (state.fav === 'fav') document.querySelector('#f-fav button[data-v="all"]').click(); renderFavs(); apply(); }); act.appendChild(clr); }
+  sec.appendChild(act);
+}
 function apply() {
   let n = 0;
   charts.forEach(({card: c}) => {
-    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res);
+    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res) && (state.fav === 'all' || FAV.has(c.dataset.key) || (GR && SAVED[c.dataset.key]));
     c.hidden = !ok; if (ok) n++;
   });
   sections.forEach(s => { s.hidden = ![...s.querySelectorAll('.card')].some(c => !c.hidden); });
   empty.hidden = n > 0;
+  empty.textContent = state.fav === 'fav' && !FAV.size ? 'No favorites yet. Tap ☆ on a card to add it.' : 'No props match these filters.';
   document.getElementById('count').textContent = `${n} of ${props.length} props`;
+  const sh = document.querySelector('#favs .fact .fbtn'); if (sh) sh.textContent = state.fav === 'fav' ? 'Show all cards' : 'Show only these cards';
 }
 function resetFilters() {
-  Object.assign(state, {win: 'all', type: 'all', game: 'all', q: '', res: 'all'});
+  Object.assign(state, {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'});
   document.querySelectorAll('.seg').forEach(w => w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false')));
   sel.value = 'all'; document.getElementById('f-q').value = ''; apply();
 }
@@ -361,7 +509,7 @@ function seg(id, key) {
   const wrap = document.getElementById(id);
   wrap.addEventListener('click', e => { const btn = e.target.closest('button'); if (!btn) return; wrap.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')); state[key] = btn.dataset.v; apply(); });
 }
-seg('f-win', 'win'); seg('f-type', 'type'); if (GR) { document.getElementById('f-res').hidden = false; seg('f-res', 'res'); }
+seg('f-win', 'win'); seg('f-type', 'type'); seg('f-fav', 'fav'); renderFavs(); if (GR) { document.getElementById('f-res').hidden = false; seg('f-res', 'res'); }
 sel.addEventListener('change', () => { state.game = sel.value; apply(); });
 document.getElementById('f-q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
 apply();

@@ -11,7 +11,7 @@ const {chromium} = require('playwright'), path = require('path');
     p.on('pageerror', x => e.push(x.message)); p.on('console', m => { if (m.type() === 'error') e.push(m.text()); });
     await p.goto('file://' + f); await p.waitForTimeout(600);
     const r = await p.evaluate(() => ({
-      cards: document.querySelectorAll('.card').length, fd: document.querySelectorAll('.fdp').length,
+      cards: document.querySelectorAll('.card').length, moved: document.querySelectorAll('.card.moved').length, fd: document.querySelectorAll('.fdp').length,
       bold: document.querySelectorAll('.fdp b').length, tiles: document.querySelectorAll('#summary .tile').length,
       sections: document.querySelectorAll('section.game').length, hscroll: document.documentElement.scrollWidth > innerWidth}));
     await p.screenshot({path: path.join(out, `check-${scheme}-${w}.png`)});
