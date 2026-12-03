@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Streaks</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--chip:#f0efec;--over:#2a78d6;--under:#eb6834;--proj:#1baf7a;--over-wash:rgba(42,120,214,.09);--under-wash:rgba(235,104,52,.10);--warn:#fab219;--crit:#d03b3b;--tip:#fff;--shadow:0 4px 16px rgba(0,0,0,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--chip:#262624;--over:#3987e5;--under:#d95926;--proj:#199e70;--over-wash:rgba(57,135,229,.14);--under-wash:rgba(217,89,38,.15);--tip:#262624;--shadow:0 4px 16px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--chip:#262624;--over:#3987e5;--under:#d95926;--proj:#199e70;--over-wash:rgba(57,135,229,.14);--under-wash:rgba(217,89,38,.15);--tip:#262624;--shadow:0 4px 16px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;font-weight:650;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0 0 10px;font-size:13px}
+.pnotes{margin:0 0 12px;padding-left:18px;color:var(--ink2);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:var(--ink2);font-size:12px;margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{display:block}
+.filters{position:sticky;top:0;z-index:5;background:var(--page);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--grid);margin-bottom:8px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--chip);border-radius:8px;padding:2px}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink2);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--border)}
+.seg button:focus-visible,select:focus-visible,input:focus-visible,.chart:focus-visible,summary:focus-visible{outline:2px solid var(--over);outline-offset:2px}
+select,input[type=search]{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+input[type=search]{width:170px}
+.count{color:var(--muted);font-size:12px;margin-left:auto}
+section.game{margin-top:22px}
+section.game h2{font-size:15px;font-weight:650;margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
+section.game h2 .t{color:var(--muted);font-weight:500;font-size:12px}
+.gnotes{margin:0 0 10px;font-size:12.5px;color:var(--ink2)}.gnotes ul{margin:6px 0 0;padding-left:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 12px 8px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:650;font-size:14px}.meta{color:var(--muted);font-size:12px;margin-left:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);background:var(--chip);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.badge i,.inj i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.badge i.O{background:var(--over)}.badge i.U{background:var(--under)}
+.inj{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);margin-top:3px}
+.inj i{background:var(--warn)}.inj.out i{background:var(--crit)}
+.prop{margin-top:2px;font-size:13px;color:var(--ink2)}.prop b{color:var(--ink);font-weight:650}
+.row2{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:6px}.row2 b{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:4px -4px 0;border-radius:6px}.chart svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:8px;padding:6px 8px;font-size:12px;min-width:120px;opacity:0;transition:opacity .08s;z-index:3}
+.tip .h{color:var(--muted);font-size:11px;margin-bottom:2px}
+.tip .r{display:flex;align-items:center;gap:6px;white-space:nowrap}.tip .r b{font-weight:650;color:var(--ink);min-width:34px}.tip .r span{color:var(--ink2)}
+.tip .k{width:12px;height:0;border-top:2px solid var(--ink)}.tip .k.line{border-top:2px dashed var(--muted)}.tip .k.proj{border-top:2px dashed var(--proj)}
+.tip .note{color:var(--ink2);margin-top:2px}
+.foot{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--ink2);margin-top:2px}.foot b{color:var(--ink);font-weight:600}
+.note{margin:6px 0 0;font-size:12px;color:var(--ink2);border-left:2px solid var(--grid);padding-left:8px}
+details{margin-top:6px;font-size:12px}
+summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-block}summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ "}details[open]>summary::before{content:"▾ "}
+table{border-collapse:collapse;width:100%;margin-top:4px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}th{color:var(--muted);font-weight:500}
+tr.stk td{background:var(--wash)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.g-grid{stroke:var(--grid);stroke-width:1}.g-tick{fill:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.g-band-O{fill:var(--over-wash)}.g-band-U{fill:var(--under-wash)}.g-bandlbl{fill:var(--ink2);font-size:10px;font-weight:600}
+.g-line{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 3}.g-sq{fill:var(--muted)}
+.g-perf{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.g-dot{fill:var(--ink);stroke:var(--surface);stroke-width:2}.g-dot.gap{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.g-val{fill:var(--ink);font-size:11.5px;font-weight:650;text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.g-proj{fill:none;stroke:var(--proj);stroke-width:2;stroke-dasharray:4 3}.g-pdot{fill:var(--proj);stroke:var(--surface);stroke-width:2}
+.g-plbl{fill:var(--ink2);font-size:11px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.g-x1{fill:var(--ink2);font-size:11px;text-anchor:middle}.g-x1.today{fill:var(--ink);font-weight:650}
+.g-x2{fill:var(--muted);font-size:10px;text-anchor:middle}.g-x3{fill:var(--muted);font-size:10px;text-anchor:middle;font-variant-numeric:tabular-nums}
+.dense .g-x1{font-size:9.5px}.dense .g-val{font-size:10.5px}
+.g-dnp{fill:var(--muted);font-size:10px;text-anchor:middle;font-weight:600}
+.g-cross{stroke:var(--axis);stroke-width:1}.g-hit{fill:transparent}
+@media (max-width:640px){.wrap{padding:16px 16px 40px}.filters{position:static}input[type=search]{flex:1 1 140px;width:auto}.count{margin-left:0;width:100%}}
+:root{--good:#0ca30c;--bad:#d03b3b;--good-ink:#087a08;--bad-ink:#b02a2a;--good-wash:rgba(12,163,12,.12);--bad-wash:rgba(208,59,59,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--good-ink:#5fd35f;--bad-ink:#f07878;--good-wash:rgba(12,163,12,.22);--bad-wash:rgba(208,59,59,.24)}}
+:root[data-theme="dark"]{--good-ink:#5fd35f;--bad-ink:#f07878;--good-wash:rgba(12,163,12,.22);--bad-wash:rgba(208,59,59,.24)}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:5px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink2)}
+.verdict.hit{background:var(--good-wash);color:var(--good-ink)}.verdict.held{background:var(--bad-wash);color:var(--bad-ink)}
+.mk{font-weight:700}.mk.ok{color:var(--good-ink)}.mk.no{color:var(--bad-ink)}
+.g-act{stroke:var(--surface);stroke-width:2}.g-act.hit{fill:var(--good)}.g-act.held{fill:var(--bad)}.g-act.push{fill:var(--muted)}
+.g-alab{font-size:12px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}.g-alab.hit{fill:var(--good-ink)}.g-alab.held{fill:var(--bad-ink)}
+#top{margin:4px 0 16px}#top h2{font-size:15px;font-weight:650;margin:0 0 8px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pick{display:grid;align-content:start;justify-items:start;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.pick:hover{border-color:var(--axis)}.pick.hit{border-color:var(--good)}.pick.held{border-color:var(--bad)}.pick:focus-visible{outline:2px solid var(--over);outline-offset:2px}
+.ph{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rk{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--ink);color:var(--surface);font-size:12px;font-weight:700}
+.nm{font-weight:650}.bet{font-size:16px;font-weight:650;margin-top:6px}.sub2{font-size:12px;color:var(--ink2);margin-top:3px}.pn{border-left:2px solid var(--grid);padding-left:6px}
+.alts{font-size:12.5px;color:var(--ink2);margin-top:8px}
+.rkchip{display:inline-flex;font-size:11px;font-weight:700;background:var(--ink);color:var(--surface);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.card.flash{outline:2px solid var(--over);outline-offset:2px}
+#summary{margin:4px 0 14px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.tile .l{font-size:12px;color:var(--muted)}.tile .v{font-size:20px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}.tile .s{font-size:12px;color:var(--ink2);margin-top:2px}
+.fdp{margin-top:3px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.fdp b{color:var(--ink);font-weight:650}.fdp .lbl{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#1468d6;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}.fdp .bet{font-size:11px;color:var(--muted);margin-left:4px}
+.src{margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:8px;background:var(--surface);font-size:12.5px;color:var(--ink2)}.src b{color:var(--ink)}
+.nav{font-size:12.5px;margin:0 0 8px}.nav a{color:var(--over)}
+.hr{display:flex;align-items:center;gap:6px;flex:none}
+.star{font:inherit;font-size:18px;line-height:1;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0 2px;border-radius:6px}
+.star[aria-pressed="true"]{color:var(--warn)}.star:focus-visible,.fbtn:focus-visible{outline:2px solid var(--over);outline-offset:2px}
+.card.fav{border-color:var(--warn)}.card.final{box-shadow:0 0 0 2px var(--warn) inset}
+#favs{margin:4px 0 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+#favs h2{font-size:15px;font-weight:650;margin:0 0 2px}#favs .fs{font-size:12.5px;color:var(--ink2);margin:0 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+.ft{min-width:640px;font-size:12.5px}.ft td,.ft th{vertical-align:top;padding:5px 6px}.ft td:nth-child(2),.ft th:nth-child(2){text-align:left}
+.ft td:first-child,.ft th:first-child{text-align:center;width:44px}.ft .pl{font-weight:650;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--grid);text-underline-offset:2px}
+.ft .sm{display:block;color:var(--muted);font-size:11.5px;font-weight:400}.ft input{width:18px;height:18px;accent-color:var(--warn)}
+.ft .w{color:var(--good-ink);font-weight:650}.ft .l{color:var(--bad-ink);font-weight:650}
+.fact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.fbtn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.fbtn.go{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}.fbtn:disabled{opacity:.45;cursor:default}
+.fmsg{font-size:12px;color:var(--ink2);flex:1 1 220px}
+@media (max-width:640px){.ft{min-width:0}.ft tr:first-child{display:none}
+ .ft tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;padding:8px 2px;border-bottom:1px solid var(--grid)}
+ .ft td{border:0;padding:0!important;text-align:left!important;width:auto!important}.ft td:first-child{align-self:center}
+ .ft td:nth-child(2){flex:1 1 calc(100% - 60px)}.ft td:nth-child(3) .sm{display:inline;margin-left:4px}
+ .ft td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:11px}.ft td.nost{display:none}}
+.callh{font-size:13px;font-weight:650;margin:12px 0 0}.calls{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="index.html">All pages and the running record</a></p>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <p class="src" id="src"><b>Data:</b> tonight's lines and prices are FanDuel's, via SharpAPI's free feed (up to about a minute behind). Past games are checked against FanDuel's line for that game. Results are from ESPN's official box scores. <b>Check the line in the FanDuel app before betting</b>: it can move or differ from this feed.</p>
+  <ul class="pnotes" id="pnotes" hidden></ul>
+  <section id="summary" hidden></section>
+  <section id="favs" hidden aria-label="Favorites and picks"></section>
+  <div class="legend" aria-label="Legend">
+    <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="var(--ink)" stroke-width="2"/><circle cx="13" cy="5" r="4" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/></svg>Result (ESPN)</span>
+    <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="10" y="2" width="6" height="6" fill="var(--muted)"/></svg>FanDuel line</span>
+    <span><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" rx="2" fill="var(--over-wash)"/></svg>Over streak (letdown watch)</span>
+    <span><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" rx="2" fill="var(--under-wash)"/></svg>Under streak (rebound watch)</span>
+    <span><svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg>Played, no FanDuel line on file</span>
+  </div>
+  <div class="filters" role="toolbar" aria-label="Filters">
+    <div class="seg" id="f-win" aria-label="Kickoff"></div>
+    <div class="seg" id="f-type" aria-label="Streak type">
+      <button data-v="all" aria-pressed="true">All</button><button data-v="O" aria-pressed="false">Over streaks</button><button data-v="U" aria-pressed="false">Under streaks</button>
+    </div>
+    <div class="seg" id="f-fav" aria-label="Favorites">
+      <button data-v="all" aria-pressed="true">All cards</button><button data-v="fav" aria-pressed="false" id="f-fav-n">★ Favorites</button>
+    </div>
+    <div class="seg" id="f-res" aria-label="Result" hidden>
+      <button data-v="all" aria-pressed="true">Every result</button><button data-v="hit" aria-pressed="false">Watch hit</button><button data-v="held" aria-pressed="false">Streak held</button><button data-v="void" aria-pressed="false">Void</button>
+    </div>
+    <select id="f-game" aria-label="Game"><option value="all">Every matchup</option></select>
+    <input type="search" id="f-q" placeholder="Search player" aria-label="Search player">
+    <span class="count" id="count"></span>
+  </div>
+  <main id="list"></main>
+</div>
+<script>
+const PAGE = {"title":"NBA prop streaks · Thu Dec 3","league":"nba","slate":"20261203","date":"Thursday, Dec 3","pulled":"Dec 3, 10:22 AM ET","season":"2026-27","espn":{"season":2027,"label":"2026-27"},"minStreak":4,"games":[["WSH@MIA","7:30 PM"],["CLE@CHI","8:00 PM"],["UTAH@POR","10:00 PM"]],"notes":[],"gameNotes":{},"props":[["WSH@MIA","Bilal Coulibaly","WSH","G","Rebounds",3.5,null,null,null,"U",4,-0.25,"@MIA",[["11/16","MEM",3.5,5],["11/18","@TOR",3.5,8],["11/20","@CHI",3.5,5],["11/22","ORL",3.5,3],["11/24","BOS",3.5,3],["11/28","ORL",4.5,4],["11/30","@CHA",3.5,3]],"",""],["CLE@CHI","Donovan Mitchell","CLE","G","Rebounds",4.5,null,null,null,"U",5,0.0,"@CHI",[["11/16","CHI",4.5,4],["11/18","MEM",null,4],["11/20","IND",4.5,3],["11/23","@CHI",4.5,3],["11/25","@NY",4.5,4],["11/29","MIA",4.5,4],["12/01","IND",4.5,1]],"",""],["CLE@CHI","Tre Jones","CHI","G","Assists",5.5,null,null,null,"O",4,0.5,"CLE",[["11/18","@BKN",3.5,6],["11/20","WSH",3.5,7],["11/22","DEN",4.5,4],["11/23","CLE",4.5,9],["11/25","@CHA",4.5,8],["11/28","IND",7.5,8],["12/01","NY",3.5,7]],"",""],["CLE@CHI","Tre Jones","CHI","G","PTS + AST",18.5,null,null,null,"O",4,1.0,"CLE",[["11/18","@BKN",15.5,16],["11/20","WSH",15.5,19],["11/22","DEN",17.5,13],["11/23","CLE",14.5,25],["11/25","@CHA",16.5,18],["11/28","IND",24.5,27],["12/01","NY",14.5,23]],"",""],["CLE@CHI","Tre Jones","CHI","G","PTS + AST + REB",20.5,null,null,null,"O",4,0.5,"CLE",[["11/18","@BKN",18.5,18],["11/20","WSH",18.5,20],["11/22","DEN",19.5,15],["11/23","CLE",16.5,29],["11/25","@CHA",18.5,22],["11/28","IND",27.5,29],["12/01","NY",17.5,26]],"",""],["UTAH@POR","Keyonte George","UTAH","G","Assists",5.5,null,null,null,"U",6,-1.5,"@POR",[["11/18","@LAL",6.5,10],["11/20","PHX",7.5,6],["11/22","DAL",7.5,7],["11/23","@LAL",7.5,2],["11/27","DEN",7.5,4],["11/29","PHX",6.5,5],["12/01","@GS",5.5,5]],"",""],["UTAH@POR","Scoot Henderson","POR","G","Rebounds",2.5,null,null,null,"O",5,0.2,"UTAH",[["11/19","@MIL",2.5,7],["11/21","@NY",2.5,1],["11/23","@PHI",1.5,3],["11/25","SA",2.5,5],["11/27","GS",2.5,6],["11/29","NO",2.5,5],["12/01","MIN",2.5,3]],"",""],["UTAH@POR","Deni Avdija","POR","F","Rebounds",7.5,null,null,null,"O",4,1.25,"UTAH",[["11/19","@MIL",6.5,null],["11/21","@NY",5.5,9],["11/23","@PHI",6.5,3],["11/25","SA",5.5,12],["11/27","GS",6.5,7],["11/29","NO",6.5,7],["12/01","MIN",6.5,15]],"",""]],"fd":{"Bilal Coulibaly|Rebounds":[3.5,"+110","-146"],"Tre Jones|Assists":[5.5,"+108","-144"],"Tre Jones|PTS + AST":[18.5,"-110","-120"],"Tre Jones|PTS + AST + REB":[20.5,"-120","-110"],"Donovan Mitchell|Rebounds":[4.5,"-106","-125"],"Keyonte George|Assists":[5.5,"+108","-144"],"Deni Avdija|Rebounds":[7.5,"+104","-138"],"Scoot Henderson|Rebounds":[2.5,"-130","-102"]},"ids":{"Bilal Coulibaly|WSH":"5104155","Tre Jones|CHI":"4395626","Donovan Mitchell|CLE":"3908809","Keyonte George|UTAH":"4433627","Deni Avdija|POR":"4683021","Scoot Henderson|POR":"4683678"},"source":"sharp","freeData":true,"state":{"WSH@MIA":"pre","CLE@CHI":"pre","UTAH@POR":"pre"},"repo":"moarahim/prop-streaks"};
+const NS = 'http://www.w3.org/2000/svg';
+const TIME = Object.fromEntries(PAGE.games.map(g => [g[0], g[1]]));
+const props = PAGE.props.map(r => ({
+  g:r[0], name:r[1], team:r[2], pos:r[3], mkt:r[4], line:r[5], proj:r[6], pick:r[7], rt:r[8], dir:r[9], k:r[10], mv:r[11], today:r[12],
+  games:r[13].map(x => ({d:x[0], opp:x[1], line:x[2], res:x[3], neutral:x[4] === 1})), status:r[14] || '', note:r[15] || '', act:r.length > 16 ? r[16] : undefined, amin:r.length > 17 ? r[17] : null
+}));
+props.forEach(p => p.games.forEach(x => {
+  x.st = x.res == null ? 'MISS' : x.line == null ? 'GAP' : x.res > x.line ? 'O' : x.res < x.line ? 'U' : 'P';
+}));
+const GR = !!PAGE.graded, GD = PAGE.gradeDate || 'Today';
+const OUTRE = /^\s*(out|doubtful|inactive|injured reserve|reserve|suspen|physically unable|not active)/i;
+props.forEach(p => {
+  if (!GR) return;
+  p.side = p.act == null ? 'V' : p.act > p.line ? 'O' : p.act < p.line ? 'U' : 'P';
+  p.verdict = p.side === 'V' ? 'void' : p.side === 'P' ? 'push' : p.side === p.dir ? 'held' : 'hit';
+  if (p.side === 'V' && !(PAGE.finals || {})[p.g]) p.verdict = 'pending';
+});
+const KEY = p => p.name + '|' + p.mkt, byKey = Object.fromEntries(props.map(p => [KEY(p), p]));
+// Favorites and final picks live in this browser (localStorage), per league and night.
+// Saved picks come back from the server in PAGE.picks once the GitHub issue is processed.
+const LS = (() => { try { const s = window.localStorage; s.setItem('ps:t', '1'); s.removeItem('ps:t'); return s; } catch (e) { return null; } })();
+const SK = `ps:${PAGE.league}:${PAGE.slate}:`;
+const loadSet = k => { try { return new Set(JSON.parse((LS && LS.getItem(SK + k)) || '[]').filter(x => byKey[x])); } catch (e) { return new Set(); } };
+const saveSet = (k, s) => { try { if (LS) LS.setItem(SK + k, JSON.stringify([...s])); } catch (e) {} };
+const SAVED = Object.fromEntries((PAGE.picks || []).filter(x => byKey[x.k]).map(x => [x.k, x]));
+const FAV = loadSet('fav'), FIN = loadSet('final');
+if (!LS || LS.getItem(SK + 'final') == null) Object.keys(SAVED).forEach(k => { FAV.add(k); FIN.add(k); });
+const betOf = p => p.dir === 'O' ? 'U' : 'O';
+const betOdds = p => { const f = (PAGE.fd || {})[KEY(p)]; return f ? (betOf(p) === 'U' ? f[2] : f[1]) : ''; };
+const fmt = v => v == null ? '–' : (Math.round(v * 10) / 10).toString();
+const sign = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
+const vsLabel = t => t.startsWith('@') ? 'at ' + t.slice(1) : 'vs ' + t;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const svText = (parent, x, y, cls, text) => { const t = sv('text', {x, y, class: cls}, parent); t.textContent = text; return t; };
+
+function niceTicks(min, max, count) {
+  if (min === max) { min -= 1; max += 1; }
+  const step0 = (max - min) / count, mag = Math.pow(10, Math.floor(Math.log10(step0))), n = step0 / mag;
+  const step = (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * mag;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, t = [];
+  for (let v = lo; v <= hi + step * 1e-6; v += step) t.push(+v.toFixed(6));
+  return {lo, hi, t};
+}
+
+function draw(box, p) {
+  const W = Math.max(280, box.clientWidth);
+  const M = {l: 34, r: 12, t: 20, b: 50}, PH = 150, H = M.t + PH + M.b;
+  const gs = p.games, N = gs.length + 1, slot = (W - M.l - M.r) / N, dense = slot < 40;
+  const X = i => M.l + slot * (i + 0.5);
+  const vals = [p.line]; if (GR && p.act != null) vals.push(p.act);
+  gs.forEach(x => { if (x.line != null) vals.push(x.line); if (x.res != null) vals.push(x.res); });
+  const mn = Math.min(...vals), mx = Math.max(...vals), pad = (mx - mn) * 0.12 || 1;
+  let lo0 = mn - pad; const hi0 = mx + pad; if (mn >= 0 && lo0 < 0) lo0 = 0;
+  const tk = niceTicks(lo0, hi0, 4), Y = v => M.t + PH - (v - tk.lo) / (tk.hi - tk.lo) * PH;
+  box.textContent = '';
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', class: dense ? 'dense' : ''}, null);
+  svg.setAttribute('aria-label', `${p.name} ${p.mkt}: ` + gs.map(x => `${x.d} ${x.opp} line ${fmt(x.line)} result ${x.res == null ? 'did not play' : fmt(x.res)}`).join('; ') + `; tonight's FanDuel line ${fmt(p.line)}`);
+  box.appendChild(svg);
+  // verified streak band (the most recent k games)
+  const s0 = gs.length - p.k, bx = X(s0) - slot / 2 + 2, bw = slot * p.k - 4;
+  sv('rect', {x: bx, y: M.t - 14, width: bw, height: PH + 14, rx: 6, class: 'g-band-' + p.dir}, svg);
+  svText(svg, bx + 6, M.t - 3, 'g-bandlbl', `${p.dir}${p.k} streak`);
+  tk.t.forEach(v => {
+    sv('line', {x1: M.l, x2: W - M.r, y1: Y(v), y2: Y(v), class: 'g-grid'}, svg);
+    svText(svg, M.l - 6, Y(v) + 3.5, 'g-tick', fmt(v)).setAttribute('text-anchor', 'end');
+  });
+  // FanDuel line (dashed), broken where there is no stored line
+  const pts = gs.map((x, i) => x.line == null ? null : [X(i), Y(x.line)]).concat([[X(N - 1), Y(p.line)]]);
+  let d = '', pen = false;
+  pts.forEach(q => { if (!q) { pen = false; return; } d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; });
+  sv('path', {d, class: 'g-line'}, svg);
+  pts.forEach(q => { if (q) sv('rect', {x: q[0] - 3, y: q[1] - 3, width: 6, height: 6, class: 'g-sq'}, svg); });
+  let lastI = -1; gs.forEach((x, i) => { if (x.res != null) lastI = i; });
+  d = ''; pen = false;
+  gs.forEach((x, i) => { if (x.res == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x.res).toFixed(1); pen = true; });
+  sv('path', {d, class: 'g-perf'}, svg);
+  gs.forEach((x, i) => {
+    if (x.res == null) { svText(svg, X(i), M.t + PH - 6, 'g-dnp', 'DNP'); return; }
+    const cy = Y(x.res);
+    sv('circle', {cx: X(i), cy, r: 4.5, class: 'g-dot' + (x.st === 'GAP' ? ' gap' : '')}, svg);
+    let above = x.st !== 'U';
+    if (above && cy - 10 < M.t - 2) above = false;
+    if (!above && cy + 16 > M.t + PH + 4) above = true;
+    svText(svg, X(i), above ? cy - 9 : cy + 16, 'g-val', fmt(x.res));
+  });
+  if (GR) {
+    if (p.act == null) svText(svg, X(N - 1), M.t + PH - 6, 'g-dnp', p.verdict === 'pending' ? 'TBD' : 'DNP');
+    else {
+      if (lastI >= 0) sv('path', {d: `M${X(lastI)} ${Y(gs[lastI].res)}L${X(N - 1)} ${Y(p.act)}`, class: 'g-perf'}, svg);
+      const ay = Y(p.act);
+      sv('circle', {cx: X(N - 1), cy: ay, r: 5.5, class: 'g-act ' + p.verdict}, svg);
+      let aAbove = p.act >= p.line;
+      if (aAbove && ay - 11 < M.t - 2) aAbove = false;
+      if (!aAbove && ay + 17 > M.t + PH + 4) aAbove = true;
+      svText(svg, X(N - 1), aAbove ? ay - 10 : ay + 17, 'g-alab ' + p.verdict, fmt(p.act));
+    }
+  }
+  const xb = M.t + PH;
+  gs.forEach((x, i) => {
+    svText(svg, X(i), xb + 15, 'g-x1', x.opp);
+    svText(svg, X(i), xb + 28, 'g-x2', x.d);
+    if (!dense) svText(svg, X(i), xb + 41, 'g-x3', x.line == null ? (x.res == null ? '' : 'no line') : 'L ' + fmt(x.line));
+  });
+  svText(svg, X(N - 1), xb + 15, 'g-x1 today', p.today);
+  svText(svg, X(N - 1), xb + 28, 'g-x2', GD);
+  svText(svg, X(N - 1), xb + 41, 'g-x3', 'L ' + fmt(p.line));
+  // hover / keyboard layer
+  const cross = sv('line', {x1: 0, x2: 0, y1: M.t - 14, y2: M.t + PH, class: 'g-cross', visibility: 'hidden'}, svg);
+  const hit = sv('rect', {x: M.l, y: 0, width: W - M.l - M.r, height: H, class: 'g-hit'}, svg);
+  const tip = el('div', 'tip'); box.appendChild(tip);
+  const show = i => {
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
+    tip.textContent = '';
+    const row = (val, label, key) => { const r = el('div', 'r'); r.appendChild(el('i', 'k ' + key)); r.appendChild(el('b', null, val)); r.appendChild(el('span', null, label)); tip.appendChild(r); };
+    if (i === N - 1) {
+      tip.appendChild(el('div', 'h', `${GD} · ${p.today}`));
+      row(fmt(p.line), GR ? 'FanDuel line' : "Tonight's FanDuel line", 'line');
+      if (GR) { if (p.act == null) tip.appendChild(el('div', 'note', p.verdict === 'pending' ? 'Not final when graded' : 'Did not play (void)')); else { row(fmt(p.act), 'Result', 'res'); tip.appendChild(el('div', 'note', p.verdict === 'hit' ? (p.dir === 'O' ? 'Letdown hit' : 'Rebound hit') : p.verdict === 'held' ? 'Streak held' : 'Push')); } }
+    } else {
+      const x = gs[i];
+      tip.appendChild(el('div', 'h', `${x.d} · ${x.opp}${x.neutral ? ' (neutral site)' : ''}`));
+      if (x.st === 'MISS') { tip.appendChild(el('div', 'note', 'Did not play')); if (x.line != null) row(fmt(x.line), 'FD line', 'line'); }
+      else {
+        row(fmt(x.res), 'Result', 'res');
+        if (x.line != null) row(fmt(x.line), 'FD line', 'line');
+        tip.appendChild(el('div', 'note', x.st === 'GAP' ? 'No FanDuel line on file for this game' : x.st === 'P' ? 'Push' : `${x.st === 'O' ? 'Over' : 'Under'} by ${fmt(Math.abs(x.res - x.line))}`));
+      }
+    }
+    tip.style.opacity = '1';
+    const tw = tip.offsetWidth, bw2 = box.clientWidth, xp = X(i) * bw2 / W;
+    tip.style.left = Math.max(0, Math.min(bw2 - tw, xp + 12 + tw > bw2 ? xp - tw - 12 : xp + 12)) + 'px';
+    tip.style.top = '6px';
+    box._i = i;
+  };
+  const hide = () => { cross.setAttribute('visibility', 'hidden'); tip.style.opacity = '0'; };
+  hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(), xv = (e.clientX - r.left) * W / r.width; show(Math.max(0, Math.min(N - 1, Math.floor((xv - M.l) / slot)))); });
+  hit.addEventListener('pointerleave', hide);
+  box.onkeydown = e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const i = box._i == null ? N - 1 : box._i + (e.key === 'ArrowRight' ? 1 : -1); show(Math.max(0, Math.min(N - 1, i))); }
+    if (e.key === 'Escape') hide();
+  };
+  box.onfocus = () => show(box._i == null ? N - 1 : box._i);
+  box.onblur = hide;
+}
+
+function card(p) {
+  const c = el('article', 'card');
+  c.dataset.win = TIME[p.g] || ''; c.dataset.res = GR ? p.verdict : ''; c.dataset.type = p.dir; c.dataset.game = p.g; c.dataset.q = p.name.toLowerCase(); c.dataset.key = KEY(p);
+  const h = el('div', 'head');
+  const who = el('div'); who.appendChild(el('span', 'name', p.name)); who.appendChild(el('span', 'meta', p.pos ? `${p.team} · ${p.pos}` : p.team));
+  if (SAVED[KEY(p)]) who.appendChild(el('span', 'rkchip', 'Saved pick'));
+  const b = el('span', 'badge'); b.appendChild(el('i', p.dir)); b.appendChild(document.createTextNode(`${p.dir === 'O' ? 'Letdown watch' : 'Rebound watch'} · ${p.dir}${p.k}`));
+  const st = el('button', 'star', '☆'); st.type = 'button'; st.setAttribute('aria-label', `Favorite ${p.name} ${p.mkt}`);
+  st.addEventListener('click', () => toggleFav(KEY(p)));
+  const hbox = el('div', 'hr'); hbox.appendChild(b); hbox.appendChild(st);
+  h.appendChild(who); h.appendChild(hbox); c.appendChild(h);
+  const pr = el('div', 'prop'); pr.appendChild(document.createTextNode(p.mkt + ' ')); pr.appendChild(el('b', null, fmt(p.line))); pr.appendChild(document.createTextNode(` · ${vsLabel(p.today)} ${GR ? 'on ' + GD : 'today'}`)); c.appendChild(pr);
+  const f0 = (PAGE.fd || {})[KEY(p)];
+  if (f0) {
+    const e = el('div', 'fdp'), od = v => v ? String(v).replace('-', '−') : '–', bet = p.dir === 'O' ? 'U' : 'O';
+    e.appendChild(el('span', 'lbl', 'FD'));
+    const side = (s, o) => { const t = `${s} ${fmt(f0[0])} ${od(o)}`; return s[0] === bet ? el('b', null, t) : document.createTextNode(t); };
+    e.appendChild(side('Over', f0[1])); e.appendChild(document.createTextNode(' · ')); e.appendChild(side('Under', f0[2]));
+    e.appendChild(el('span', 'bet', `bet the ${bet === 'U' ? 'Under' : 'Over'}`));
+    c.appendChild(e);
+  }
+  if (p.status) { const s = el('div', 'inj' + (OUTRE.test(p.status) ? ' out' : '')); s.appendChild(el('i')); s.appendChild(document.createTextNode(p.status)); c.appendChild(s); }
+  if (GR) {
+    let t = p.verdict === 'pending' ? 'Not final when graded' : p.verdict === 'void' ? 'Did not play · void' : p.verdict === 'push' ? `Push at ${fmt(p.line)}` : `${GD}: ${fmt(p.act)} · ${p.side === 'O' ? 'Over' : 'Under'} ${fmt(p.line)} · ${p.verdict === 'hit' ? (p.dir === 'O' ? 'letdown hit ✓' : 'rebound hit ✓') : 'streak held ✗'}`;
+    if (p.amin != null && p.amin < 15) t += ` (${p.amin} min)`;
+    c.appendChild(el('div', 'verdict ' + p.verdict, t));
+  }
+  const played = p.games.filter(x => x.res != null).length, cnt = {O: 0, U: 0, P: 0};
+  p.games.forEach(x => { if (cnt[x.st] != null) cnt[x.st]++; });
+  const r2 = el('div', 'row2'); r2.appendChild(el('span', null, `Last ${played} performances (${PAGE.season})`));
+  const ou = el('span'); ou.appendChild(el('b', null, `${cnt.O} Over · ${cnt.U} Under${cnt.P ? ` · ${cnt.P} Push` : ''}`)); r2.appendChild(ou); c.appendChild(r2);
+  const box = el('div', 'chart'); box.tabIndex = 0; c.appendChild(box);
+  const f = el('div', 'foot');
+  const m2 = el('span'); m2.appendChild(document.createTextNode('Line move vs streak avg: ')); m2.appendChild(el('b', null, sign(p.mv)));
+  f.appendChild(m2); c.appendChild(f);
+  if (p.note) c.appendChild(el('p', 'note', p.note));
+  const det = el('details'); det.appendChild(el('summary', null, 'Game log'));
+  const tb = el('table'), hr = el('tr'); ['Date', 'Opp', 'FD line', 'Result', 'O/U'].forEach(t => hr.appendChild(el('th', null, t))); tb.appendChild(hr);
+  if (GR) { const tr0 = el('tr'); [GD, p.today, fmt(p.line), p.act == null ? (p.verdict === 'pending' ? 'TBD' : 'DNP') : fmt(p.act), p.verdict === 'pending' ? 'Not final' : p.side === 'V' ? 'Void' : p.side].forEach(t => tr0.appendChild(el('td', null, t))); tb.appendChild(tr0); }
+  p.games.slice().reverse().forEach((x, j) => {
+    const tr = el('tr'); if (j < p.k) { tr.className = 'stk'; tr.style.setProperty('--wash', `var(--${p.dir === 'O' ? 'over' : 'under'}-wash)`); }
+    [x.d, x.opp + (x.neutral ? ' (N)' : ''), x.line == null ? 'no line' : fmt(x.line), x.res == null ? 'DNP' : fmt(x.res), x.st === 'MISS' ? 'Missed' : x.st === 'GAP' ? 'Gap' : x.st].forEach(t => tr.appendChild(el('td', null, t)));
+    tb.appendChild(tr);
+  });
+  det.appendChild(tb); c.appendChild(det);
+  return {c, box};
+}
+
+const list = document.getElementById('list'), sel = document.getElementById('f-game'), sections = [], charts = [];
+document.getElementById('title').textContent = PAGE.title || 'Prop streaks';
+document.title = PAGE.title || 'Prop Streaks';
+const MS = PAGE.minStreak || 3, NK = props.filter(p => p.k >= MS).length, NF = props.length - NK;
+const CNT = `${NK} verified streak${NK === 1 ? '' : 's'} of ${MS}+`;
+document.getElementById('sub').textContent = GR ? `${PAGE.date} · ${CNT} graded against ESPN's final box scores and the last FanDuel line shown before each game` : `${PAGE.date} · ${CNT} · each ${PAGE.season} game vs that game's own FanDuel line, results from ESPN · updated ${PAGE.pulled}`;
+if (GR && PAGE.summary) {
+  const sm = document.getElementById('summary'), tl = el('div', 'tiles');
+  PAGE.summary.tiles.forEach(x => { const d = el('div', 'tile'); d.appendChild(el('div', 'l', x[0])); d.appendChild(el('div', 'v', x[1])); if (x[2]) d.appendChild(el('div', 's', x[2])); tl.appendChild(d); });
+  sm.appendChild(tl);
+  if ((PAGE.summary.calls || []).length) { sm.appendChild(el('div', 'callh', PAGE.summary.callsTitle || 'Strongest reads')); const ul = el('ul', 'calls'); PAGE.summary.calls.forEach(x => ul.appendChild(el('li', null, x))); sm.appendChild(ul); }
+  sm.hidden = false;
+  const lg = document.querySelector('.legend');
+  [['var(--good)', `${GD} result: watch hit`], ['var(--bad)', `${GD} result: streak held`]].forEach(([c, t]) => { const sp = el('span'); sp.innerHTML = `<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="5" fill="${c}"/></svg>`; sp.appendChild(document.createTextNode(t)); lg.appendChild(sp); });
+}
+if ((PAGE.notes || []).length) { const ul = document.getElementById('pnotes'); PAGE.notes.forEach(t => ul.appendChild(el('li', null, t))); ul.hidden = false; }
+PAGE.games.forEach(([g]) => {
+  const ps = props.filter(p => p.g === g); if (!ps.length) return;
+  ps.sort((a, b) => b.k - a.k || a.name.localeCompare(b.name) || a.mkt.localeCompare(b.mkt));
+  const s = el('section', 'game'); s.dataset.game = g;
+  const gg = ps.filter(p => p.verdict === 'hit' || p.verdict === 'held'), hh = gg.filter(p => p.verdict === 'hit').length;
+  const h2 = el('h2', null, g.replace('@', ' @ ')); h2.appendChild(el('span', 't', GR ? ((PAGE.finals || {})[g] ? `Final ${PAGE.finals[g]} · ${hh} of ${gg.length} streaks broke` : 'Not final when graded') : `${TIME[g] || ''} · ${ps.length} prop${ps.length > 1 ? 's' : ''}`)); s.appendChild(h2);
+  const gn = (PAGE.gameNotes || {})[g];
+  if (gn && gn.length) { const dt = el('details', 'gnotes'); dt.appendChild(el('summary', null, `Notes (${gn.length})`)); const ul = el('ul'); gn.forEach(t => ul.appendChild(el('li', null, t))); dt.appendChild(ul); s.appendChild(dt); }
+  const grid = el('div', 'grid'); s.appendChild(grid);
+  ps.forEach(p => { const {c, box} = card(p); grid.appendChild(c); charts.push({box, p, card: c}); });
+  list.appendChild(s); sections.push(s);
+  const o = el('option', null, g.replace('@', ' @ ')); o.value = g; sel.appendChild(o);
+});
+const empty = el('div', 'empty', 'No props match these filters.'); empty.hidden = true; list.appendChild(empty);
+const times = [...new Set(PAGE.games.filter(([g]) => props.some(p => p.g === g)).map(g => g[1]).filter(Boolean))];
+const fw = document.getElementById('f-win');
+[['all', 'All games'], ...times.map(t => [t, t])].forEach(([v, t], i) => { const bt = el('button', null, t); bt.dataset.v = v; bt.setAttribute('aria-pressed', i ? 'false' : 'true'); fw.appendChild(bt); });
+if (times.length < 2) fw.hidden = true;
+if (sections.length < 2) sel.hidden = true;
+const ro = new ResizeObserver(entries => entries.forEach(en => { const ch = charts.find(c => c.box === en.target); const w = Math.round(en.contentRect.width); if (ch && w && w !== ch.w) { ch.w = w; draw(ch.box, ch.p); } }));
+charts.forEach(ch => ro.observe(ch.box));
+const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'};
+const od = v => v ? String(v).replace('-', '−') : '–';
+const units = u => u == null || u === '' ? '' : (u > 0 ? '+' : u < 0 ? '−' : '') + Math.abs(u).toFixed(2) + 'u';
+function analysis(p) {
+  const pl = p.games.filter(x => x.res != null), b = betOf(p);
+  const won = pl.filter(x => b === 'U' ? x.res < p.line : x.res > p.line).length, l5 = pl.slice(-5);
+  return {won, n: pl.length, avg: l5.length ? l5.reduce((a, x) => a + x.res, 0) / l5.length : null, n5: l5.length};
+}
+function jump(p) {
+  const ch = charts.find(x => x.p === p); if (!ch) return;
+  if (ch.card.hidden) resetFilters();
+  ch.card.scrollIntoView({behavior: 'smooth', block: 'center'}); ch.card.classList.add('flash'); setTimeout(() => ch.card.classList.remove('flash'), 1600);
+}
+function toggleFav(k) {
+  if (FAV.has(k)) { FAV.delete(k); FIN.delete(k); } else FAV.add(k);
+  saveSet('fav', FAV); saveSet('final', FIN); renderFavs(); apply();
+}
+function savePicks() {
+  const ps = [...FIN].map(k => byKey[k]).filter(Boolean);
+  if (!ps.length || !PAGE.repo) return;
+  const date = `${PAGE.slate.slice(0, 4)}-${PAGE.slate.slice(4, 6)}-${PAGE.slate.slice(6)}`;
+  const payload = {v: 1, league: PAGE.league, date, picks: ps.map(p => ({k: KEY(p), bet: betOf(p), line: p.line, odds: betOdds(p) || ''}))};
+  const body = `Final picks for ${PAGE.title}. Tap "Submit new issue" to save them. The issue closes itself once they are stored, and they are graded the next morning.\n\n` +
+    ps.map(p => `- ${p.name} ${betOf(p) === 'U' ? 'Under' : 'Over'} ${fmt(p.line)} ${p.mkt} (${od(betOdds(p))})`).join('\n') +
+    '\n\n```json\n' + JSON.stringify(payload) + '\n```\n';
+  const url = `https://github.com/${PAGE.repo}/issues/new?title=${encodeURIComponent(`Picks ${PAGE.league.toUpperCase()} ${date}`)}&body=${encodeURIComponent(body)}`;
+  window.open(url, '_blank', 'noopener');
+  const m = document.getElementById('fmsg'); if (m) m.textContent = 'Opened GitHub in a new tab. Tap "Submit new issue" there. This page shows them as saved a couple of minutes later (reload).';
+}
+function renderFavs() {
+  const sec = document.getElementById('favs'); sec.textContent = '';
+  const fn = document.getElementById('f-fav-n'); fn.textContent = `★ Favorites (${FAV.size})`;
+  const keys = [...new Set([...FAV, ...(GR ? Object.keys(SAVED) : [])])].filter(k => byKey[k]);
+  charts.forEach(({p, card: c}) => {
+    const k = KEY(p), s = c.querySelector('.star'); c.classList.toggle('fav', FAV.has(k)); c.classList.toggle('final', FIN.has(k));
+    s.textContent = FAV.has(k) ? '★' : '☆'; s.setAttribute('aria-pressed', FAV.has(k) ? 'true' : 'false');
+  });
+  sec.hidden = !keys.length; if (!keys.length) return;
+  const sv = Object.values(SAVED), done = sv.filter(x => x.verdict === 'hit' || x.verdict === 'held');
+  sec.appendChild(el('h2', null, GR && sv.length ? `Your saved picks: ${done.filter(x => x.verdict === 'hit').length}–${done.filter(x => x.verdict === 'held').length}${sv.some(x => x.units != null) ? ' · ' + units(sv.reduce((a, x) => a + (x.units || 0), 0)) : ''}` : `Favorites (${FAV.size})`));
+  sec.appendChild(el('p', 'fs', GR ? 'Saved picks are graded at the price saved with them (1 unit each; −110 if no price was saved). Win = the streak broke.'
+    : 'Tick the props you are betting, then save them. Columns use the games shown on each chart. Stored in this browser until you save.'));
+  const tw = el('div', 'tw'), t = el('table', 'ft'), hr = el('tr');
+  [GR ? 'Pick' : 'Final', 'Player · prop', 'Bet', 'Streak', 'Line move', 'Bet side vs tonight’s line', `Avg last 5`, 'Status'].concat(GR ? ['Result'] : []).forEach(x => hr.appendChild(el('th', null, x)));
+  t.appendChild(hr);
+  keys.map(k => byKey[k]).sort((a, b) => (TIME[a.g] || '').localeCompare(TIME[b.g] || '') || b.k - a.k).forEach(p => {
+    const k = KEY(p), a = analysis(p), tr = el('tr'), sp = SAVED[k];
+    const c0 = el('td');
+    if (GR) c0.textContent = sp ? '✓' : '';
+    else { const cb = el('input'); cb.type = 'checkbox'; cb.checked = FIN.has(k); cb.setAttribute('aria-label', `Final pick: ${p.name} ${p.mkt}`); cb.addEventListener('change', () => { if (cb.checked) FIN.add(k); else FIN.delete(k); saveSet('final', FIN); renderFavs(); }); c0.appendChild(cb); }
+    tr.appendChild(c0);
+    const c1 = el('td'), nm = el('span', 'pl', p.name); nm.addEventListener('click', () => jump(p)); c1.appendChild(nm);
+    c1.appendChild(el('span', 'sm', `${p.mkt} · ${p.team} ${vsLabel(p.today)} · ${TIME[p.g] || ''}`)); tr.appendChild(c1);
+    const ln = sp ? sp.line : p.line, oo = sp ? sp.odds : betOdds(p);
+    const c2 = el('td'); c2.appendChild(el('b', null, `${betOf(p) === 'U' ? 'Under' : 'Over'} ${fmt(ln)}`)); c2.appendChild(el('span', 'sm', od(oo))); tr.appendChild(c2);
+    const td = (t, l) => { const x = el('td', null, t); if (l) x.dataset.l = l; tr.appendChild(x); return x; };
+    td(`${p.dir}${p.k}`, 'Streak');
+    td(sign(p.mv), 'Line move');
+    td(`${a.won} of ${a.n}`, 'Bet side won vs tonight’s line');
+    td(a.avg == null ? '–' : fmt(a.avg), 'Avg last 5');
+    if (p.status) td(p.status, 'Status'); else td('–', 'Status').classList.add('nost');
+    if (GR) {
+      const v = sp ? sp.verdict : p.verdict, act = p.act;
+      const c8 = el('td', v === 'hit' ? 'w' : v === 'held' ? 'l' : '',v === 'pending' ? 'Not final' : v === 'void' ? 'Void' : v === 'push' ? 'Push' : `${fmt(act)} ${v === 'hit' ? '✓' : '✗'}${sp && sp.units != null ? ' ' + units(sp.units) : ''}`);
+      tr.appendChild(c8);
+    }
+    t.appendChild(tr);
+  });
+  tw.appendChild(t); sec.appendChild(tw);
+  const act = el('div', 'fact');
+  const show = el('button', 'fbtn', state.fav === 'fav' ? 'Show all cards' : 'Show only these cards'); show.type = 'button';
+  show.addEventListener('click', () => { const v = state.fav === 'fav' ? 'all' : 'fav'; document.querySelector(`#f-fav button[data-v="${v}"]`).click(); });
+  act.appendChild(show);
+  if (!GR && PAGE.repo) {
+    const go = el('button', 'fbtn go', `Save final picks (${FIN.size})`); go.type = 'button'; go.disabled = !FIN.size; go.addEventListener('click', savePicks); act.appendChild(go);
+    const same = sv.length && sv.length === FIN.size && sv.every(x => FIN.has(x.k));
+    act.appendChild(el('span', 'fmsg', sv.length ? (same ? `Saved ${PAGE.picksSaved || ''}: ${sv.length} pick${sv.length > 1 ? 's' : ''}.` : `Saved ${PAGE.picksSaved || ''}: ${sv.length} pick${sv.length > 1 ? 's' : ''}. Your ticks differ; save again to replace them.`) : 'Saving opens a prefilled GitHub issue; you tap Submit.'));
+    act.lastChild.id = 'fmsg';
+  }
+  if (!GR) { const clr = el('button', 'fbtn', 'Clear favorites'); clr.type = 'button'; clr.addEventListener('click', () => { if (!confirm('Clear all favorites for this night?')) return; FAV.clear(); FIN.clear(); saveSet('fav', FAV); saveSet('final', FIN); if (state.fav === 'fav') document.querySelector('#f-fav button[data-v="all"]').click(); renderFavs(); apply(); }); act.appendChild(clr); }
+  sec.appendChild(act);
+}
+function apply() {
+  let n = 0;
+  charts.forEach(({card: c}) => {
+    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res) && (state.fav === 'all' || FAV.has(c.dataset.key) || (GR && SAVED[c.dataset.key]));
+    c.hidden = !ok; if (ok) n++;
+  });
+  sections.forEach(s => { s.hidden = ![...s.querySelectorAll('.card')].some(c => !c.hidden); });
+  empty.hidden = n > 0;
+  empty.textContent = state.fav === 'fav' && !FAV.size ? 'No favorites yet. Tap ☆ on a card to add it.' : 'No props match these filters.';
+  document.getElementById('count').textContent = `${n} of ${props.length} props`;
+  const sh = document.querySelector('#favs .fact .fbtn'); if (sh) sh.textContent = state.fav === 'fav' ? 'Show all cards' : 'Show only these cards';
+}
+function resetFilters() {
+  Object.assign(state, {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'});
+  document.querySelectorAll('.seg').forEach(w => w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false')));
+  sel.value = 'all'; document.getElementById('f-q').value = ''; apply();
+}
+function seg(id, key) {
+  const wrap = document.getElementById(id);
+  wrap.addEventListener('click', e => { const btn = e.target.closest('button'); if (!btn) return; wrap.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')); state[key] = btn.dataset.v; apply(); });
+}
+seg('f-win', 'win'); seg('f-type', 'type'); seg('f-fav', 'fav'); renderFavs(); if (GR) { document.getElementById('f-res').hidden = false; seg('f-res', 'res'); }
+sel.addEventListener('change', () => { state.game = sel.value; apply(); });
+document.getElementById('f-q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+apply();
+</script>
+</body>
+</html>
