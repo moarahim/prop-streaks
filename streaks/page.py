@@ -4,7 +4,7 @@ import html as H
 import json
 import re
 
-from .config import DOCS, LEDGER, PICKS_LEDGER, TEMPLATE
+from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, TEMPLATE
 
 PAGE_RE = re.compile(r'const PAGE = (\{.*?\});\nconst NS', re.S)
 
@@ -43,7 +43,7 @@ def index():
     pk = list(csv.DictReader(open(PICKS_LEDGER, encoding='utf-8'))) if PICKS_LEDGER.exists() else []
     rec = []
     for lg in ('nba', 'nfl'):
-        rows = [x for x in led if x['league'] == lg and not int(x.get('filler') or 0)]
+        rows = [x for x in led if x['league'] == lg and not int(x.get('filler') or 0) and int(x['length'] or 0) >= MIN_STREAK]
         new = [x for x in rows if x['date'] >= '20261202']
         mine = [x for x in pk if x['league'] == lg]
         u = sum(float(x['units'] or 0) for x in mine)
@@ -67,9 +67,9 @@ body{{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-
 a{{color:var(--a)}}ul{{padding-left:18px}}li{{margin:4px 0}}table{{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 16px}}
 td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}
 </style></head><body><div class="w"><h1>Prop streaks</h1>
-<p>Every verified FanDuel prop streak of 3+ games. The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
+<p>Every verified FanDuel prop streak of {MIN_STREAK}+ games. The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
 Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
-<table><tr><th>League</th><th>Your saved picks</th><th>Every streak since Dec 2</th><th>Every streak, season</th></tr>{''.join(rec) or '<tr><td colspan=4>No graded nights yet</td></tr>'}</table>
+<table><tr><th>League</th><th>Your saved picks</th><th>Every {MIN_STREAK}+ streak since Dec 2</th><th>Every {MIN_STREAK}+ streak, season</th></tr>{''.join(rec) or '<tr><td colspan=4>No graded nights yet</td></tr>'}</table>
 <p><a href="prop-streaks-ledger.csv">Every streak (CSV)</a>{' · <a href="picks-ledger.csv">Your picks (CSV)</a>' if pk else ''}</p>
 <ul>{''.join(items) or '<li>No pages yet</li>'}</ul></div></body></html>
 """

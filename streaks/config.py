@@ -13,7 +13,7 @@ TEMPLATE = ROOT / 'streaks' / 'template.html'
 # GitHub repo that receives "Picks ..." issues from the page's Save button.
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'moarahim/prop-streaks'
 
-MIN_STREAK = 3
+MIN_STREAK = 4          # raised from 3 on Dec 3, 2026: 3-game streaks broke 51.1% (NBA), below break-even
 CHART_GAMES = 7          # games shown on each chart (more if the streak is longer, max 10)
 CHART_MAX = 10
 

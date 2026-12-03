@@ -6,7 +6,7 @@ Builds the nightly NBA and NFL player-prop streak pages with no SportsLine:
 - **Results, rosters, schedules, injuries**: ESPN's public JSON.
 - **Past lines**: `data/lines/*.csv`, seeded from SportsLine's FanDuel history through Dec 1, 2026, then extended every night with the last pregame line seen on SharpAPI.
 
-Every verified streak of 3+ games is listed, sorted by streak length within each game, games in tip-off order. The bet is always the other side of the streak (over streak = bet the Under).
+Every verified streak of 4+ games is listed (3-game streaks were dropped on Dec 3, 2026: they broke only 51.1% of the time in the NBA, below the 52.4% break-even), sorted by streak length within each game, games in tip-off order. The bet is always the other side of the streak (over streak = bet the Under).
 
 ## Markets
 - NBA: Points, Rebounds, Assists, PTS + REB, PTS + AST, REB + AST, PTS + AST + REB.

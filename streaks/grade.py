@@ -10,7 +10,7 @@ import os
 
 from . import espn, page as P, picks as PK
 from .compute import clean, stat
-from .config import LEDGER, PICKS_LEDGER
+from .config import LEDGER, MIN_STREAK, PICKS_LEDGER
 from .util import log, pool
 
 OLD_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'line', 'streak', 'length', 'pick', 'projection', 'rating', 'edge',
@@ -146,11 +146,13 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
         w.writerows(rows)
     os.replace(tmp, ledger)
     pick_tiles, pick_notes = grade_picks(league, date, page, G, picks_ledger)
-    hist = [x for x in csv.DictReader(open(ledger, encoding='utf-8')) if x['league'] == league and not int(x.get('filler') or 0)]
+    # Records count only streaks of the current minimum length; shorter ones stay in the file as history.
+    hist = [x for x in csv.DictReader(open(ledger, encoding='utf-8')) if x['league'] == league and not int(x.get('filler') or 0)
+            and int(x['length'] or 0) >= MIN_STREAK]
     nights = len({x['date'] for x in hist})
     new = [x for x in hist if x['date'] >= '20261202']
     tiles = pick_tiles + [
-        ['Every 3+ streak, season to date', rec(hist), f"{nights} {league.upper()} night{'s' if nights != 1 else ''} · break-even 52.4%"],
+        [f'Every {MIN_STREAK}+ streak, season to date', rec(hist), f"{nights} {league.upper()} night{'s' if nights != 1 else ''} · break-even 52.4%"],
         ['Since the switch to free data (Dec 2)', rec(new), 'FanDuel via SharpAPI'],
         ['Line moved 1+ toward the streak, to date', rec([x for x in hist if moved(x)]), ''],
         ['5+ game streaks, to date', rec([x for x in hist if int(x['length'] or 0) >= 5]), ''],
