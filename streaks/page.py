@@ -3,8 +3,9 @@ import csv
 import html as H
 import json
 import re
+import urllib.parse
 
-from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, TEMPLATE
+from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, REPO, TEMPLATE
 
 PAGE_RE = re.compile(r'const PAGE = (\{.*?\});\nconst NS', re.S)
 
@@ -36,6 +37,13 @@ def _rec(rows):
     return f'{h}–{len(g) - h} · {round(100 * h / len(g))}%' if g else '–'
 
 
+def _run_url(job):
+    body = {'build': "Tap \"Submit new issue\" to update today's pages now (lines, prices, new props, injuries).",
+            'grade': 'Tap "Submit new issue" to grade the last nights that still need it and update the records.'}[job]
+    body += ' The issue gets a reply and closes itself when done, usually in 2 to 3 minutes.'
+    return H.escape(f'https://github.com/{REPO}/issues/new?title={urllib.parse.quote("Run " + job)}&body={urllib.parse.quote(body)}')
+
+
 def index():
     """docs/index.html: links to every page, newest first, plus the running record by league."""
     pages = sorted(DOCS.glob('*-prop-streaks.html'), reverse=True)
@@ -65,11 +73,13 @@ def index():
 body{{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
 .w{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}h1{{font-size:20px;margin:0 0 4px}}p{{color:var(--muted);margin:4px 0 14px;font-size:13px}}
 a{{color:var(--a)}}ul{{padding-left:18px}}li{{margin:4px 0}}table{{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 16px}}
-td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}
+p.run{{color:var(--ink)}}p.run a{{font-weight:600}}td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}
 </style></head><body><div class="w"><h1>Prop streaks</h1>
 <p>Every verified FanDuel prop streak of {MIN_STREAK}+ games. The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
 Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
 <table><tr><th>League</th><th>Your saved picks</th><th>Every {MIN_STREAK}+ streak since Dec 2</th><th>Every {MIN_STREAK}+ streak, season</th></tr>{''.join(rec) or '<tr><td colspan=4>No graded nights yet</td></tr>'}</table>
+<p class="run"><a href="{_run_url('build')}" target="_blank" rel="noopener">Update today's pages</a> · <a href="{_run_url('grade')}" target="_blank" rel="noopener">Grade last night</a>
+<br>Each opens a prefilled GitHub issue; tap Submit. Only the repo owner can run these, at most 24 a day and 10 minutes apart.</p>
 <p><a href="prop-streaks-ledger.csv">Every streak (CSV)</a>{' · <a href="picks-ledger.csv">Your picks (CSV)</a>' if pk else ''}</p>
 <ul>{''.join(items) or '<li>No pages yet</li>'}</ul></div></body></html>
 """

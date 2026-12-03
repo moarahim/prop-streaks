@@ -41,6 +41,13 @@ Each run commits `data/` and `docs/` and deploys `docs/` to GitHub Pages. One ru
 - `data/prop-streaks-ledger.csv`: graded picks (old columns kept; SportsLine-only columns blank from Dec 2; `fd_over`, `fd_under` added).
 - `docs/`: the published pages and `index.html`.
 
+## Running it from the page
+GitHub's scheduler hasn't started any scheduled runs for this repo so far (Dec 2–3, 2026), so runs can also be started from the pages:
+- **Update lines now** (each night's page) and **Update today's pages** (index) open a prefilled `Run build` issue; **Grade last night** (index) opens `Run grade`. Tap **Submit new issue**; the run replies on the issue and closes it, usually in 2 to 3 minutes.
+- Only issues opened by the repo owner run anything; anyone else's issue is skipped by the workflow and uses nothing.
+- Even the owner is limited to **24 manual runs a day, at least 10 minutes apart** (`streaks/gate.py`, log in `data/manual-runs.json`), which keeps SharpAPI well under its limits (a build is about 13 requests).
+- A build always saves the current pregame lines, so updating once shortly before tip-off keeps the line history close to closing lines.
+
 ## Favorites and saved picks
 - Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, injury status). **★ Favorites** in the filters shows only those cards. Favorites are kept in that browser (per league and night).
 - Tick **Final** on the ones you're betting and press **Save final picks**. That opens a prefilled GitHub issue (`Picks NBA YYYY-MM-DD`); tap **Submit new issue**. The `save picks` workflow (`.github/workflows/picks.yml`) stores them in `data/picks/`, marks them on the page, comments and closes the issue. Saving again replaces that night's picks.

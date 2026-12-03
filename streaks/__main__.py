@@ -131,6 +131,22 @@ def cmd_save_picks(args):
     return 0
 
 
+def cmd_gate(args):
+    """Owner's "Run build" / "Run grade" issue: check the daily cap and cooldown, record the run."""
+    from . import gate
+    job = (os.environ.get('ISSUE_TITLE', '').strip().removeprefix('Run ').strip().lower())
+    if job not in ('build', 'grade'):
+        ok, msg = False, 'Not run: the title must be "Run build" or "Run grade".'
+    else:
+        ok, msg = gate.check_and_record(job)
+    print(msg)
+    out = os.environ.get('GITHUB_OUTPUT')
+    if out:
+        with open(out, 'a', encoding='utf-8') as f:
+            f.write(f"ok={'true' if ok else 'false'}\njob={job if ok else ''}\nmessage={msg}\n")
+    return 0
+
+
 def cmd_backfill(args):
     from . import backfill
     src = ROOT.parent / 'claude-code-handoff' / 'backfill'
@@ -140,7 +156,7 @@ def cmd_backfill(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='streaks', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['build', 'refresh', 'grade', 'rebuild', 'gaps', 'index', 'import-backfill', 'save-picks'])
+    ap.add_argument('cmd', choices=['build', 'refresh', 'grade', 'rebuild', 'gaps', 'index', 'import-backfill', 'save-picks', 'gate'])
     ap.add_argument('--league', default='all')
     ap.add_argument('--date')
     ap.add_argument('--out')
@@ -148,7 +164,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     {'build': lambda: cmd_build(a), 'refresh': lambda: cmd_build(a, refresh=True), 'grade': lambda: cmd_grade(a),
      'rebuild': lambda: cmd_rebuild(a), 'gaps': lambda: cmd_gaps(a), 'index': P.index, 'import-backfill': lambda: cmd_backfill(a),
-     'save-picks': lambda: cmd_save_picks(a)}[a.cmd]()
+     'save-picks': lambda: cmd_save_picks(a), 'gate': lambda: cmd_gate(a)}[a.cmd]()
 
 
 if __name__ == '__main__':

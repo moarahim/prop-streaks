@@ -116,7 +116,7 @@ tr.stk td{background:var(--wash)}
 </head>
 <body>
 <div class="wrap">
-  <p class="nav"><a href="index.html">All pages and the running record</a></p>
+  <p class="nav"><a href="index.html">All pages and the running record</a><span id="updw" hidden> · <a id="upd" target="_blank" rel="noopener">Update lines now</a></span></p>
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
   <p class="src" id="src"><b>Data:</b> tonight's lines and prices are FanDuel's, via SharpAPI's free feed (up to about a minute behind). Past games are checked against FanDuel's line for that game. Results are from ESPN's official box scores. <b>Check the line in the FanDuel app before betting</b>: it can move or differ from this feed.</p>
@@ -357,6 +357,13 @@ if (GR && PAGE.summary) {
   sm.hidden = false;
   const lg = document.querySelector('.legend');
   [['var(--good)', `${GD} result: watch hit`], ['var(--bad)', `${GD} result: streak held`]].forEach(([c, t]) => { const sp = el('span'); sp.innerHTML = `<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="5" fill="${c}"/></svg>`; sp.appendChild(document.createTextNode(t)); lg.appendChild(sp); });
+}
+if (!GR && PAGE.repo) {
+  // Opens a prefilled "Run build" issue; only the repo owner's issues run anything (24 a day, 10 min apart).
+  const body = 'Tap "Submit new issue" to update today\'s pages now: tonight\'s lines and prices, newly posted props and injuries. ' +
+    'The issue gets a reply and closes itself when it is done, usually in 2 to 3 minutes. Limited to 24 a day, at least 10 minutes apart.';
+  document.getElementById('upd').href = `https://github.com/${PAGE.repo}/issues/new?title=${encodeURIComponent('Run build')}&body=${encodeURIComponent(body)}`;
+  document.getElementById('updw').hidden = false;
 }
 if ((PAGE.notes || []).length) { const ul = document.getElementById('pnotes'); PAGE.notes.forEach(t => ul.appendChild(el('li', null, t))); ul.hidden = false; }
 PAGE.games.forEach(([g]) => {
