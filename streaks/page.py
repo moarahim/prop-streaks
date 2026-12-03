@@ -4,7 +4,7 @@ import html as H
 import json
 import re
 
-from .config import DOCS, LEDGER, TEMPLATE
+from .config import DOCS, LEDGER, PICKS_LEDGER, TEMPLATE
 
 PAGE_RE = re.compile(r'const PAGE = (\{.*?\});\nconst NS', re.S)
 
@@ -40,12 +40,16 @@ def index():
     """docs/index.html: links to every page, newest first, plus the running record by league."""
     pages = sorted(DOCS.glob('*-prop-streaks.html'), reverse=True)
     led = list(csv.DictReader(open(LEDGER, encoding='utf-8'))) if LEDGER.exists() else []
+    pk = list(csv.DictReader(open(PICKS_LEDGER, encoding='utf-8'))) if PICKS_LEDGER.exists() else []
     rec = []
     for lg in ('nba', 'nfl'):
         rows = [x for x in led if x['league'] == lg and not int(x.get('filler') or 0)]
         new = [x for x in rows if x['date'] >= '20261202']
-        if rows:
-            rec.append(f'<tr><td>{lg.upper()}</td><td>{_rec(new)}</td><td>{_rec(rows)}</td></tr>')
+        mine = [x for x in pk if x['league'] == lg]
+        u = sum(float(x['units'] or 0) for x in mine)
+        mr = f"{_rec(mine)} · {'+' if u > 0 else '−' if u < 0 else ''}{abs(u):.2f}u" if mine else '–'
+        if rows or mine:
+            rec.append(f'<tr><td>{lg.upper()}</td><td>{mr}</td><td>{_rec(new)}</td><td>{_rec(rows)}</td></tr>')
     items = []
     for p in pages:
         m = re.match(r'(nba|nfl)-(\d{4}-\d{2}-\d{2})-prop-streaks\.html', p.name)
@@ -65,13 +69,14 @@ td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:lef
 </style></head><body><div class="w"><h1>Prop streaks</h1>
 <p>Every verified FanDuel prop streak of 3+ games. The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
 Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
-<table><tr><th>League</th><th>Since Dec 2 (free data)</th><th>Season to date</th></tr>{''.join(rec) or '<tr><td colspan=3>No graded nights yet</td></tr>'}</table>
-<p><a href="prop-streaks-ledger.csv">Download the ledger (CSV)</a></p>
+<table><tr><th>League</th><th>Your saved picks</th><th>Every streak since Dec 2</th><th>Every streak, season</th></tr>{''.join(rec) or '<tr><td colspan=4>No graded nights yet</td></tr>'}</table>
+<p><a href="prop-streaks-ledger.csv">Every streak (CSV)</a>{' · <a href="picks-ledger.csv">Your picks (CSV)</a>' if pk else ''}</p>
 <ul>{''.join(items) or '<li>No pages yet</li>'}</ul></div></body></html>
 """
     (DOCS / 'index.html').write_text(out, encoding='utf-8', newline='\n')
-    if LEDGER.exists():
-        (DOCS / 'prop-streaks-ledger.csv').write_text(LEDGER.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+    for f in (LEDGER, PICKS_LEDGER):
+        if f.exists():
+            (DOCS / f.name).write_text(f.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
 
 
 esc = H.escape

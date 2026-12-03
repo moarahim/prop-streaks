@@ -1,12 +1,17 @@
 """League settings, market maps and paths. Edit MARKETS / SHARP_MARKETS to add or drop markets."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 LINES_DIR = DATA / 'lines'
+PICKS_DIR = DATA / 'picks'
 DOCS = ROOT / 'docs'
 LEDGER = DATA / 'prop-streaks-ledger.csv'
+PICKS_LEDGER = DATA / 'picks-ledger.csv'
 TEMPLATE = ROOT / 'streaks' / 'template.html'
+# GitHub repo that receives "Picks ..." issues from the page's Save button.
+REPO = os.environ.get('GITHUB_REPOSITORY') or 'moarahim/prop-streaks'
 
 MIN_STREAK = 3
 CHART_GAMES = 7          # games shown on each chart (more if the streak is longer, max 10)

@@ -8,9 +8,9 @@ Graded against the line on the page, i.e. the last FanDuel line shown before tha
 import csv
 import os
 
-from . import espn, page as P
+from . import espn, page as P, picks as PK
 from .compute import clean, stat
-from .config import LEDGER
+from .config import LEDGER, PICKS_LEDGER
 from .util import log, pool
 
 OLD_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'line', 'streak', 'length', 'pick', 'projection', 'rating', 'edge',
@@ -42,7 +42,61 @@ def moved(x):
     return (x['streak'] == 'O' and m >= 1) or (x['streak'] == 'U' and m <= -1)
 
 
-def run(league, date, ledger=LEDGER):
+PICK_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'bet', 'line', 'odds', 'streak', 'length', 'late', 'saved_utc',
+             'result', 'minutes', 'verdict', 'units']
+
+
+def _units_str(u):
+    return f"{'+' if u > 0 else '−' if u < 0 else ''}{abs(u):.2f}u"
+
+
+def grade_picks(league, date, page, G, picks_ledger):
+    """Grade the saved picks for this night at their saved line and price. Returns (tiles, notes)."""
+    saved = PK.load(league, date)
+    if not saved:
+        return [], []
+    by = {f"{g['player']}|{g['market']}": g for g in G}
+    rows = []
+    for x in saved['picks']:
+        g = by.get(x['k'])
+        act = '' if g is None else g['result']
+        if g is not None and g['verdict'] == 'pending':
+            v = 'pending'
+        elif act == '':
+            v = 'void'
+        else:
+            a = float(act)
+            v = 'push' if a == x['line'] else 'hit' if (a < x['line'] if x['bet'] == 'U' else a > x['line']) else 'held'
+        x.update(result=act, verdict=v, units=PK.units(x['odds'], v))
+        rows.append(dict(date=page['slate'], league=league, game=x['g'], player=x['player'], team=x['team'], market=x['mkt'],
+                         bet='Under' if x['bet'] == 'U' else 'Over', line=x['line'], odds=x['odds'], streak=x['streak'], length=x['length'],
+                         late=int(x['late']), saved_utc=saved['saved_utc'], result=act, minutes='' if g is None else g['minutes'],
+                         verdict=v, units=x['units']))
+    page['picks'], page['picksSaved'] = saved['picks'], saved.get('saved_et', '')
+    old = list(csv.DictReader(open(picks_ledger, encoding='utf-8'))) if os.path.exists(picks_ledger) else []
+    keep = [x for x in old if not (x['date'] == page['slate'] and x['league'] == league)]
+    allr = sorted(keep + rows, key=lambda x: (str(x['date']), x['league'], x['game'], x['player'], x['market']))
+    tmp = str(picks_ledger) + '.tmp'
+    with open(tmp, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=PICK_COLS, lineterminator='\n')
+        w.writeheader()
+        w.writerows(allr)
+    os.replace(tmp, picks_ledger)
+    hist = [x for x in allr if x['league'] == league]
+    u_night = sum(float(x['units']) for x in rows)
+    u_all = sum(float(x['units'] or 0) for x in hist)
+    nights = len({x['date'] for x in hist})
+    tiles = [['Your picks tonight', rec(rows, 'wl'), _units_str(u_night) + ' at the saved prices, 1 unit each'],
+             ['Your picks to date', rec(hist), f"{_units_str(u_all)} · {nights} night{'s' if nights != 1 else ''}"]]
+    notes = [f"Your {len(rows)} saved pick{'s' if len(rows) != 1 else ''} ({saved.get('saved_et', '')}) are graded at the line and price saved with them."]
+    late = [x['player'] for x in rows if x['late']]
+    if late:
+        notes.append('Saved after tip-off (graded, flagged late): ' + ', '.join(late) + '.')
+    log(f"  your picks: {rec(rows, 'wl')}, {_units_str(u_night)}")
+    return tiles, notes
+
+
+def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
     src = P.page_path(league, date)
     page = P.read(src)
     if not page:
@@ -91,10 +145,11 @@ def run(league, date, ledger=LEDGER):
         w.writeheader()
         w.writerows(rows)
     os.replace(tmp, ledger)
+    pick_tiles, pick_notes = grade_picks(league, date, page, G, picks_ledger)
     hist = [x for x in csv.DictReader(open(ledger, encoding='utf-8')) if x['league'] == league and not int(x.get('filler') or 0)]
     nights = len({x['date'] for x in hist})
     new = [x for x in hist if x['date'] >= '20261202']
-    tiles = [
+    tiles = pick_tiles + [
         ['Every 3+ streak, season to date', rec(hist), f"{nights} {league.upper()} night{'s' if nights != 1 else ''} · break-even 52.4%"],
         ['Since the switch to free data (Dec 2)', rec(new), 'FanDuel via SharpAPI'],
         ['Line moved 1+ toward the streak, to date', rec([x for x in hist if moved(x)]), ''],
@@ -113,9 +168,10 @@ def run(league, date, ledger=LEDGER):
         notes.append('Short minutes, graded as played: ' + ', '.join(sorted(set(short))) + '.')
     if nolog:
         notes.append('No ESPN log, graded as void: ' + ', '.join(sorted(set(nolog))) + '. Grade again later.')
+    notes += pick_notes
     page.update(graded=True, gradeDate=f'{mo}/{d}', finals=fin, notes=notes, summary={'tiles': tiles, 'calls': []},
                 title=page.get('title', 'Prop streaks').replace(' · graded', '') + ' · graded')
     out = P.page_path(league, date, graded=True)
     P.write(page, out)
-    log(f'graded {league} {date}: tonight {rec(G, "wl")}; season {tiles[0][1]}' + (f'; not final: {notfinal}' if notfinal else ''))
+    log(f'graded {league} {date}: tonight {rec(G, "wl")}; season {tiles[len(pick_tiles)][1]}' + (f'; not final: {notfinal}' if notfinal else ''))
     return {'pending': len(notfinal), 'rows': len(G)}

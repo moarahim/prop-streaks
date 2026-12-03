@@ -9,11 +9,12 @@
   import-backfill                                       one-time: claude-code-handoff/backfill -> data/lines
 """
 import argparse
+import os
 import sys
 from datetime import datetime, timedelta
 
-from . import espn, grade, page as P, sharp, slate
-from .config import ROOT, lines_file
+from . import espn, grade, page as P, picks, sharp, slate
+from .config import REPO, ROOT, lines_file
 from .lines import Lines
 from .util import et_date, log, now_utc, parse_utc, today_et
 
@@ -38,13 +39,13 @@ def in_window(league, date):
 def cmd_build(args, refresh=False):
     date = args.date or today_et()
     for lg in leagues(args.league):
-        if refresh:
+        path = P.page_path(lg, date)
+        if refresh and path.exists():
             ok, why = in_window(lg, date)
             if not ok:
                 log(f'{lg} {date}: skip refresh ({why})')
                 continue
         L = Lines(lines_file(lg, date))
-        path = P.page_path(lg, date)
         pg, capture, info = slate.build(lg, date, L, source='sharp', prev=P.read(path))
         if pg is None:
             log(f'{lg} {date}: {info["reason"]}')
@@ -61,6 +62,8 @@ def cmd_build(args, refresh=False):
             log(f"  {info['one_sided']} one-sided props skipped (no Over/Under pair at one line)")
         if info.get('no_gamelog'):
             log('  no ESPN game log: ' + ', '.join(sorted(set(info['no_gamelog']))))
+        pg['repo'] = REPO
+        picks.attach(pg, lg, date)
         P.write(pg, path)
         log(f'wrote {path.relative_to(ROOT)}')
     P.index()
@@ -110,6 +113,24 @@ def cmd_gaps(args):
         print(f'{lg.upper()}: ' + (f'{len(missing)} finished game(s) with no stored lines:\n  ' + '\n  '.join(missing) if missing else 'no gaps'))
 
 
+def cmd_save_picks(args):
+    """Called by the picks workflow with the issue in environment variables (never on the command line)."""
+    try:
+        msg = picks.save(os.environ.get('ISSUE_TITLE', ''), os.environ.get('ISSUE_BODY', ''),
+                         os.environ.get('ISSUE_CREATED', ''), os.environ.get('ISSUE_NUMBER', ''))
+        ok = True
+    except (ValueError, KeyError, TypeError) as e:
+        msg, ok = f'Not saved: {e}', False
+    P.index()
+    print(msg)
+    out = os.environ.get('GITHUB_OUTPUT')
+    if out:
+        with open(out, 'a', encoding='utf-8') as f:
+            f.write(f"ok={'true' if ok else 'false'}\n")
+            f.write(f"message={msg.replace(chr(10), ' ')}\n")
+    return 0
+
+
 def cmd_backfill(args):
     from . import backfill
     src = ROOT.parent / 'claude-code-handoff' / 'backfill'
@@ -119,14 +140,15 @@ def cmd_backfill(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='streaks', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['build', 'refresh', 'grade', 'rebuild', 'gaps', 'index', 'import-backfill'])
+    ap.add_argument('cmd', choices=['build', 'refresh', 'grade', 'rebuild', 'gaps', 'index', 'import-backfill', 'save-picks'])
     ap.add_argument('--league', default='all')
     ap.add_argument('--date')
     ap.add_argument('--out')
     ap.add_argument('--since', default='2026-12-02')
     a = ap.parse_args(argv)
     {'build': lambda: cmd_build(a), 'refresh': lambda: cmd_build(a, refresh=True), 'grade': lambda: cmd_grade(a),
-     'rebuild': lambda: cmd_rebuild(a), 'gaps': lambda: cmd_gaps(a), 'index': P.index, 'import-backfill': lambda: cmd_backfill(a)}[a.cmd]()
+     'rebuild': lambda: cmd_rebuild(a), 'gaps': lambda: cmd_gaps(a), 'index': P.index, 'import-backfill': lambda: cmd_backfill(a),
+     'save-picks': lambda: cmd_save_picks(a)}[a.cmd]()
 
 
 if __name__ == '__main__':

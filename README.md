@@ -41,5 +41,12 @@ Each run commits `data/` and `docs/` and deploys `docs/` to GitHub Pages. One ru
 - `data/prop-streaks-ledger.csv`: graded picks (old columns kept; SportsLine-only columns blank from Dec 2; `fd_over`, `fd_under` added).
 - `docs/`: the published pages and `index.html`.
 
+## Favorites and saved picks
+- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, injury status). **★ Favorites** in the filters shows only those cards. Favorites are kept in that browser (per league and night).
+- Tick **Final** on the ones you're betting and press **Save final picks**. That opens a prefilled GitHub issue (`Picks NBA YYYY-MM-DD`); tap **Submit new issue**. The `save picks` workflow (`.github/workflows/picks.yml`) stores them in `data/picks/`, marks them on the page, comments and closes the issue. Saving again replaces that night's picks.
+- Only issues opened by the repo owner are processed. The issue text is parsed as JSON and every pick must match a prop on that night's page with the bet against the streak.
+- The next morning's grade scores them at the **line and price saved with them** (1 unit each, −110 if no price), writes `data/picks-ledger.csv`, and shows the record and units on the graded page and the index. Picks saved after their game started are graded but flagged late.
+- The repo is public, so saved picks (issues and `data/picks`) are public too.
+
 ## Grading rules
 A pick wins when the streak breaks. The exact line is a push; not in ESPN's log is void; neither counts. Games not final stay ungraded and are graded again on the next run. NBA players under 15 minutes are graded as played and listed in the notes. Graded against the last FanDuel line shown on the page before each game started.
