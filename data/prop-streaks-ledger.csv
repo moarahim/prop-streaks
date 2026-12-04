@@ -702,3 +702,14 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261202,nba,TOR@SA,Scottie Barnes,TOR,PTS + AST + REB,38.5,O,5,,,,,2.0,,,,Day-To-Day (knee),,,void,,-114,-118
 20261202,nba,TOR@SA,Scottie Barnes,TOR,PTS + REB,32.5,O,5,,,,,1.4,,,,Day-To-Day (knee),,,void,,-114,-114
 20261202,nba,TOR@SA,Scottie Barnes,TOR,Points,25.5,O,5,,,,,1.4,,,,Day-To-Day (knee),,,void,,-114,-114
+20261203,nba,CLE@CHI,Donovan Mitchell,CLE,Rebounds,4.5,U,5,,,,,0.0,,,,,6,36,hit,,-102,-125
+20261203,nba,UTAH@POR,Deni Avdija,POR,Rebounds,7.5,O,4,,,,,1.25,,,,,8,33,held,,+104,-136
+20261203,nba,UTAH@POR,Keyonte George,UTAH,Assists,5.5,U,6,,,,,-1.5,,,,,3,40,held,,+116,-150
+20261203,nba,UTAH@POR,Keyonte George,UTAH,REB + AST,8.5,U,4,,,,,-1.75,,,,,6,40,held,,-128,-102
+20261203,nba,UTAH@POR,Scoot Henderson,POR,Rebounds,2.5,O,5,,,,,0.2,,,,,3,33,held,,-102,-125
+20261203,nba,WSH@MIA,Bilal Coulibaly,WSH,Rebounds,3.5,U,4,,,,,-0.25,,,,,1,19,held,,+110,-142
+20261203,nfl,KC@LAR,Blake Corum,LAR,Rushing Yards,69.5,O,5,,,,,19.6,,,,,107,,held,,-114,-113
+20261203,nfl,KC@LAR,Kyren Williams,LAR,Receiving Yards,20.5,U,6,,,,,-2.0,,,,,1,,held,,-113,-113
+20261203,nfl,KC@LAR,Kyren Williams,LAR,Rushing Yards,38.5,U,4,,,,,-20.75,,,,,14,,held,,-113,-113
+20261203,nfl,KC@LAR,Tyler Higbee,LAR,Receiving Yards,29.5,U,6,,,,,-3.5,,,,,33,,hit,,-114,-113
+20261203,nfl,KC@LAR,Tyler Higbee,LAR,Receptions,3.5,U,5,,,,,0.2,,,,,2,,held,,+114,-154
