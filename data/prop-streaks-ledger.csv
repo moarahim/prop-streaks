@@ -713,3 +713,10 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261203,nfl,KC@LAR,Kyren Williams,LAR,Rushing Yards,38.5,U,4,,,,,-20.75,,,,,14,,held,,-113,-113
 20261203,nfl,KC@LAR,Tyler Higbee,LAR,Receiving Yards,29.5,U,6,,,,,-3.5,,,,,33,,hit,,-114,-113
 20261203,nfl,KC@LAR,Tyler Higbee,LAR,Receptions,3.5,U,5,,,,,0.2,,,,,2,,held,,+114,-154
+20261204,nba,PHI@ATL,Jalen Johnson,ATL,PTS + AST,29.5,O,4,,,,,2.75,,,,,29,34,hit,,-125,-106
+20261204,nba,PHI@ATL,Jalen Johnson,ATL,PTS + REB,32.5,O,4,,,,,3.0,,,,,32,34,hit,,-118,-108
+20261204,nba,PHI@ATL,Jalen Johnson,ATL,Points,22.5,O,4,,,,,2.5,,,,,23,34,held,,-128,-102
+20261204,nba,SA@DAL,De'Aaron Fox,SA,Assists,5.5,U,4,,,,,0.0,,,,,13,34,hit,,+108,-140
+20261204,nba,SA@DAL,De'Aaron Fox,SA,REB + AST,8.5,U,4,,,,,-0.75,,,,,23,34,hit,,-140,+110
+20261204,nba,SA@DAL,Devin Vassell,SA,Assists,2.5,O,4,,,,,0.0,,,,,2,32,hit,,-128,+100
+20261204,nba,SA@DAL,P.J. Washington,DAL,Rebounds,6.5,O,4,,,,,1.25,,,,,8,39,held,,-104,-122
