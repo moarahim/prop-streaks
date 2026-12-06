@@ -720,3 +720,10 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261204,nba,SA@DAL,De'Aaron Fox,SA,REB + AST,8.5,U,4,,,,,-0.75,,,,,23,34,hit,,-140,+110
 20261204,nba,SA@DAL,Devin Vassell,SA,Assists,2.5,O,4,,,,,0.0,,,,,2,32,hit,,-128,+100
 20261204,nba,SA@DAL,P.J. Washington,DAL,Rebounds,6.5,O,4,,,,,1.25,,,,,8,39,held,,-104,-122
+20261205,nba,BOS@DET,Ausar Thompson,DET,Rebounds,7.5,U,4,,,,,-0.5,,,,,13,35,hit,,-104,-122
+20261205,nba,BOS@DET,Daniss Jenkins,DET,Assists,4.5,U,4,,,,,-2.25,,,,,3,37,held,,-160,+124
+20261205,nba,BOS@DET,Daniss Jenkins,DET,REB + AST,8.5,U,4,,,,,-2.0,,,,,5,37,held,,-136,+104
+20261205,nba,MEM@POR,Deni Avdija,POR,Rebounds,7.5,O,5,,,,,1.0,,,,,9,39,held,,-108,-122
+20261205,nba,MEM@POR,Donovan Clingan,POR,REB + AST,14.5,O,4,,,,,0.25,,,,,8,28,hit,,-128,-102
+20261205,nba,MEM@POR,Donovan Clingan,POR,Rebounds,12.5,O,4,,,,,0.5,,,,,6,28,hit,,+102,-136
+20261205,nba,MEM@POR,Scoot Henderson,POR,Rebounds,3.5,O,6,,,,,1.17,,,,,3,34,hit,,+120,-160
