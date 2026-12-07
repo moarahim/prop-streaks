@@ -727,3 +727,36 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261205,nba,MEM@POR,Donovan Clingan,POR,REB + AST,14.5,O,4,,,,,0.25,,,,,8,28,hit,,-128,-102
 20261205,nba,MEM@POR,Donovan Clingan,POR,Rebounds,12.5,O,4,,,,,0.5,,,,,6,28,hit,,+102,-136
 20261205,nba,MEM@POR,Scoot Henderson,POR,Rebounds,3.5,O,6,,,,,1.17,,,,,3,34,hit,,+120,-160
+20261206,nba,LAC@MIN,Darius Garland,LAC,Assists,6.5,O,4,,,,,0.0,,,,,7,32,held,,-106,-122
+20261206,nba,LAC@MIN,Derrick Jones Jr.,LAC,Points,8.5,O,4,,,,,0.25,,,,,9,30,held,,-112,-115
+20261206,nba,LAL@OKC,Isaiah Hartenstein,OKC,Points,7.5,U,4,,,,,-1.5,,,,,8,30,hit,,-104,-122
+20261206,nba,LAL@OKC,Isaiah Hartenstein,OKC,Rebounds,10.5,O,4,,,,,-0.5,,,,,13,30,held,,-104,-122
+20261206,nba,LAL@OKC,Kenrich Williams,OKC,REB + AST,5.5,U,4,,,,,-0.75,,,,,7,27,hit,,-144,+110
+20261206,nba,LAL@OKC,Quentin Grimes,LAL,Rebounds,2.5,U,5,,,,,-0.4,,,,,1,21,held,,-130,-102
+20261206,nba,LAL@OKC,Walker Kessler,LAL,Points,11.5,U,5,,,,,-1.2,,,,,6,33,held,,-114,-113
+20261206,nba,PHX@HOU,Amen Thompson,HOU,Points,17.5,O,6,,,,,2.17,,,,,11,31,hit,,-106,-122
+20261206,nba,SAC@DEN,Cameron Johnson,DEN,Rebounds,3.5,U,4,,,,,0.0,,,,,3,18,held,,-113,-113
+20261206,nba,SAC@DEN,De'Andre Hunter,SAC,Points,15.5,U,4,,,,,0.25,,,,,26,37,hit,,-102,-125
+20261206,nba,SAC@DEN,Nikola Jokic,DEN,PTS + AST,33.5,U,5,,,,,-1.0,,,,,40,35,hit,,-108,-122
+20261206,nba,WSH@NY,Alex Sarr,WSH,PTS + REB,14.5,U,4,,,,,-1.75,,,,,7,19,held,,-125,-104
+20261206,nba,WSH@NY,Bilal Coulibaly,WSH,Rebounds,3.5,U,5,,,,,-0.2,,,,,3,24,held,,+104,-136
+20261206,nfl,BUF@NE,Josh Allen,BUF,Pass TDs,1.5,U,4,,,,,0.0,,,,,2,,hit,,+116,-152
+20261206,nfl,CAR@MIN,Chuba Hubbard,CAR,Rushing Yards,68.5,O,4,,,,,-4.0,,,,,51,,hit,,-113,-113
+20261206,nfl,CAR@MIN,Justin Jefferson,MIN,Receiving Yards,82.5,U,7,,,,,1.0,,,,,219,,hit,,-113,-113
+20261206,nfl,CIN@CLE,Quinshon Judkins,CLE,Rushing Yards,46.5,U,4,,,,,-7.75,,,,,57,,hit,,-113,-113
+20261206,nfl,HOU@PIT,C.J. Stroud,HOU,Pass TDs,1.5,O,6,,,,,-0.17,,,,,1,,hit,,+198,-270
+20261206,nfl,HOU@PIT,C.J. Stroud,HOU,Rushing Yards,12.5,O,4,,,,,3.25,,,,,3,,hit,,-113,-113
+20261206,nfl,JAX@CHI,Caleb Williams,CHI,Rushing Yards,18.5,U,4,,,,,-2.25,,,,,-2,,held,,-113,-113
+20261206,nfl,JAX@CHI,Rome Odunze,CHI,Receptions,3.5,O,10,,,,,0.5,,,,,5,,held,,+102,-136
+20261206,nfl,JAX@CHI,Trevor Lawrence,JAX,Passing Yards,221.5,O,4,,,,,-22.25,,,,,149,,hit,,-113,-113
+20261206,nfl,LAC@TB,Bucky Irving,TB,Rushing Yards,92.5,O,5,,,,,23.0,,,,,85,,hit,,-113,-113
+20261206,nfl,LAC@TB,Omarion Hampton,LAC,Rushing Yards,66.5,O,4,,,,,17.25,,,,,49,,hit,,-113,-113
+20261206,nfl,LAC@TB,Quentin Johnston,LAC,Receptions,1.5,U,4,,,,,-0.75,,,,,2,,hit,,-122,-108
+20261206,nfl,MIA@DEN,Bo Nix,DEN,Rushing Yards,7.5,U,4,,,,,-4.5,,,,,1,,held,,-113,-113
+20261206,nfl,MIA@DEN,Jonah Coleman,DEN,Receptions,2.5,O,4,,,,,-0.75,,,,,1,,hit,,-132,-102
+20261206,nfl,PHI@ARI,Saquon Barkley,PHI,Receptions,1.5,U,5,,,,,-0.4,,,,,1,,held,,+162,-235
+20261206,nfl,PHI@ARI,Tyler Allgeier,ARI,Receptions,1.5,U,4,,,,,-0.5,,,,,1,,held,,-136,-102
+20261206,nfl,SF@NYG,J.J. McCarthy,NYG,Pass TDs,1.5,U,5,,,,,0.2,,,,,2,,hit,,+188,-255
+20261206,nfl,WSH@TEN,Austin Ekeler,WSH,Receptions,2.5,O,4,,,,,1.0,,,,,2,,hit,,+154,-220
+20261206,nfl,WSH@TEN,Cam Ward,TEN,Pass TDs,1.5,O,4,,,,,0.75,,,,,2,,held,,+195,-265
+20261206,nfl,WSH@TEN,Cam Ward,TEN,Passing Yards,177.5,O,5,,,,,-28.0,,,,,285,,held,,-113,-113
