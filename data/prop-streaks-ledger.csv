@@ -760,3 +760,19 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261206,nfl,WSH@TEN,Austin Ekeler,WSH,Receptions,2.5,O,4,,,,,1.0,,,,,2,,hit,,+154,-220
 20261206,nfl,WSH@TEN,Cam Ward,TEN,Pass TDs,1.5,O,4,,,,,0.75,,,,,2,,held,,+195,-265
 20261206,nfl,WSH@TEN,Cam Ward,TEN,Passing Yards,177.5,O,5,,,,,-28.0,,,,,285,,held,,-113,-113
+20261207,nba,BKN@CHI,Egor Demin,BKN,Rebounds,2.5,U,4,,,,,0.0,,,,,3,20,hit,,+124,-164
+20261207,nba,BKN@CHI,Isaac Okoro,CHI,PTS + AST,11.5,U,4,,,,,-0.25,,,,,3,19,held,,+102,-136
+20261207,nba,BKN@CHI,Isaac Okoro,CHI,PTS + AST + REB,14.5,U,4,,,,,0.0,,,,,7,19,held,,-104,-120
+20261207,nba,BKN@CHI,Julius Randle,BKN,Rebounds,5.5,U,4,,,,,-0.75,,,,,8,31,hit,,-158,+122
+20261207,nba,CHA@TOR,Brandon Miller,CHA,Rebounds,4.5,U,4,,,,,0.25,,,,,4,29,held,,+118,-156
+20261207,nba,GS@NO,Brandin Podziemski,GS,REB + AST,8.5,U,4,,,,,-0.5,,,,,10,37,hit,,-113,-113
+20261207,nba,GS@NO,Brandin Podziemski,GS,Rebounds,4.5,U,4,,,,,-0.25,,,,,9,37,hit,,-142,+112
+20261207,nba,GS@NO,Yaxel Lendeborg,GS,Rebounds,7.5,O,6,,,,,0.83,,,,,9,26,held,,+122,-156
+20261207,nba,MIA@IND,Aaron Nesmith,IND,Rebounds,4.5,O,4,,,,,1.0,,,,,2,30,hit,,+124,-160
+20261207,nba,MIA@IND,Andrew Nembhard,IND,PTS + AST,21.5,U,5,,,,,-1.4,,,,,11,27,held,,-104,-128
+20261207,nba,MIA@IND,Andrew Nembhard,IND,PTS + AST + REB,23.5,U,5,,,,,-1.8,,,,,13,27,held,,-125,-102
+20261207,nba,MIA@IND,Andrew Nembhard,IND,PTS + REB,17.5,U,4,,,,,-0.5,,,,,7,27,held,,-115,-113
+20261207,nba,MIA@IND,Andrew Nembhard,IND,Points,14.5,U,4,,,,,-0.5,,,,,5,27,held,,-125,-104
+20261207,nba,MIA@IND,Obi Toppin,IND,Rebounds,3.5,U,4,,,,,-0.5,,,,,6,24,hit,,-102,-128
+20261207,nfl,DAL@SEA,AJ Barner,SEA,Receiving Yards,24.5,U,4,,,,,1.0,,,,,34,,hit,,-113,-113
+20261207,nfl,DAL@SEA,Dak Prescott,DAL,Passing Yards,252.5,O,4,,,,,-19.75,,,,,193,,hit,,-113,-113
