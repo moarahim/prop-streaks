@@ -776,3 +776,14 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261207,nba,MIA@IND,Obi Toppin,IND,Rebounds,3.5,U,4,,,,,-0.5,,,,,6,24,hit,,-102,-128
 20261207,nfl,DAL@SEA,AJ Barner,SEA,Receiving Yards,24.5,U,4,,,,,1.0,,,,,34,,hit,,-113,-113
 20261207,nfl,DAL@SEA,Dak Prescott,DAL,Passing Yards,252.5,O,4,,,,,-19.75,,,,,193,,hit,,-113,-113
+20261208,nba,BOS@ATL,Derrick White,BOS,PTS + AST,17.5,O,4,,,,,0.25,,,,,21,32,held,,-114,-114
+20261208,nba,BOS@ATL,Jalen Johnson,ATL,Points,20.5,O,5,,,,,0.0,,,,,14,37,hit,,-125,-104
+20261208,nba,BOS@ATL,Jayson Tatum,BOS,PTS + AST + REB,40.5,U,5,,,,,0.0,,,,,46,37,hit,,-122,-104
+20261208,nba,BOS@ATL,Jayson Tatum,BOS,PTS + REB,33.5,U,5,,,,,-0.2,,,,,43,37,hit,,-125,-104
+20261208,nba,BOS@ATL,Neemias Queta,BOS,PTS + AST + REB,19.5,U,4,,,,,0.0,,,,,17,27,held,,+100,-128
+20261208,nba,BOS@ATL,Neemias Queta,BOS,Points,9.5,O,4,,,,,-0.25,,,,,8,27,hit,,-132,+102
+20261208,nba,BOS@ATL,Neemias Queta,BOS,Rebounds,6.5,U,4,,,,,-1.0,,,,,6,27,held,,-142,+112
+20261208,nba,BOS@ATL,Nickeil Alexander-Walker,ATL,PTS + AST + REB,24.5,U,4,,,,,-2.0,,,,,30,36,hit,,-128,-102
+20261208,nba,SA@MEM,Cam Spencer,MEM,Assists,6.5,O,4,,,,,1.75,,,,,6,37,hit,,-152,+116
+20261208,nba,SA@MEM,Devin Vassell,SA,Rebounds,3.5,U,4,,,,,-0.5,,,,,3,35,held,,-130,+102
+20261208,nba,SA@MEM,Isaiah Stewart,MEM,Rebounds,4.5,O,4,,,,,0.25,,,,,6,20,held,,+106,-136
