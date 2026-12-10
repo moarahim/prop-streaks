@@ -48,8 +48,12 @@ GitHub's scheduler hasn't started any scheduled runs for this repo so far (Dec 2
 - Even the owner is limited to **24 manual runs a day, at least 10 minutes apart** (`streaks/gate.py`, log in `data/manual-runs.json`), which keeps SharpAPI well under its limits (a build is about 13 requests).
 - A build always saves the current pregame lines, so updating once shortly before tip-off keeps the line history close to closing lines.
 
+## On each card
+- **Season avg**: the player's average for that prop over every regular-season game he played before tonight (any team), with the game count.
+- **Vs tonight's line**: how many straight games, newest first, landed on the streak's side of tonight's line. It can be shorter than the streak when the line moved (0 means last game already beat tonight's line). A missed game or a result equal to tonight's line ends it.
+
 ## Favorites and saved picks
-- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, injury status). **★ Favorites** in the filters shows only those cards. Favorites are kept in that browser (per league and night).
+- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, season average, injury status). **★ Favorites** in the filters shows only those cards. Favorites are kept in that browser (per league and night).
 - Tick **Final** on the ones you're betting and press **Save final picks**. That opens a prefilled GitHub issue (`Picks NBA YYYY-MM-DD`); tap **Submit new issue**. The `save picks` workflow (`.github/workflows/picks.yml`) stores them in `data/picks/`, marks them on the page, comments and closes the issue. Saving again replaces that night's picks.
 - Only issues opened by the repo owner are processed. The issue text is parsed as JSON and every pick must match a prop on that night's page with the bet against the streak.
 - The next morning's grade scores them at the **line and price saved with them** (1 unit each, −110 if no price), writes `data/picks-ledger.csv`, and shows the record and units on the graded page and the index. Picks saved after their game started are graded but flagged late.

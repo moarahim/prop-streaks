@@ -69,3 +69,21 @@ def chart(seq, n):
             a.append(1)
         out.append(a)
     return out
+
+
+def season_avg(league, mkt, gl, date):
+    """(average, games) of the market's stat over every regular-season game the player played before
+    `date`, any team. ESPN's game log lists only games played."""
+    v = [stat(league, mkt, x['s']) for x in (gl or {}).values() if x.get('d') and x['d'] < date]
+    return (round(sum(v) / len(v), 2), len(v)) if v else (None, 0)
+
+
+def vs_line(seq, line, d):
+    """Straight games, newest first, whose result landed on side d ('O'/'U') of tonight's line.
+    Stored lines don't matter here; a missed game or a result equal to the line ends it, like the streak."""
+    n = 0
+    for q in seq:
+        if q['res'] is None or not (q['res'] > line if d == 'O' else q['res'] < line):
+            break
+        n += 1
+    return n

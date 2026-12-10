@@ -80,7 +80,7 @@ def build(league, date, lines, source='sharp', prev=None):
     gls = dict(zip(aids, pool(aids, lambda a: espn.gamelog(league, a, date))))
     scheds = dict(zip(tids, pool(tids, lambda t: espn.schedule(league, t, date))))
     inj_id, inj_nm = espn.injuries(league) if source == 'sharp' else ({}, {})
-    rows, fd, ids, capture = [], {}, {}, []
+    rows, fd, ids, sx, capture = [], {}, {}, {}, []
     now = now_utc()
     for p in props:
         ev, team = p['ev'], tbi[p['team_id']]['abbr']
@@ -103,6 +103,9 @@ def build(league, date, lines, source='sharp', prev=None):
         rows.append([g, p['name'], team, p['pos'], p['mkt'], p['line'], None, None, None, d, n,
                      compute.line_move(p['line'], seq, n), today, compute.chart(seq, n), status, ''])
         fd[f"{p['name']}|{p['mkt']}"] = [p['line'], p['over'], p['under']]
+        # Season average to date, games played, and straight games on the streak's side of tonight's line.
+        sa, gp = compute.season_avg(league, p['mkt'], gls[p['aid']], date)
+        sx[f"{p['name']}|{p['mkt']}"] = [sa, gp, compute.vs_line(seq, p['line'], d)]
         ids[f"{p['name']}|{team}"] = p['aid']
     # Keep props of games that already started from the previous build of this slate.
     state = {f"{e['away']}@{e['home']}": e['state'] for e in sb}
@@ -113,6 +116,8 @@ def build(league, date, lines, source='sharp', prev=None):
                 k = f'{r[1]}|{r[4]}'
                 if k in prev.get('fd', {}):
                     fd[k] = prev['fd'][k]
+                if k in prev.get('stats', {}):
+                    sx[k] = prev['stats'][k]
                 ik = f'{r[1]}|{r[2]}'
                 if ik in prev.get('ids', {}):
                     ids[ik] = prev['ids'][ik]
@@ -126,7 +131,7 @@ def build(league, date, lines, source='sharp', prev=None):
         'league': league, 'slate': date.replace('-', ''), 'date': f"{d0.strftime('%A, %b')} {d0.day}",
         'pulled': f"{pulled.strftime('%b')} {pulled.day}, {et_time(now)} ET", 'season': label, 'espn': {'season': s, 'label': label},
         'minStreak': MIN_STREAK, 'games': [[f"{e['away']}@{e['home']}", et_time(e['start'])] for e in sb],
-        'notes': [], 'gameNotes': {}, 'props': rows, 'fd': fd, 'ids': ids, 'source': source,
+        'notes': [], 'gameNotes': {}, 'props': rows, 'fd': fd, 'stats': sx, 'ids': ids, 'source': source,
         'freeData': True, 'state': state,
     }
     info.update(props=len(props), streaks=len(rows))

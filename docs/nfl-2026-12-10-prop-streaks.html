@@ -88,6 +88,7 @@ tr.stk td{background:var(--wash)}
 .card.flash{outline:2px solid var(--over);outline-offset:2px}
 #summary{margin:4px 0 14px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.tile .l{font-size:12px;color:var(--muted)}.tile .v{font-size:20px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}.tile .s{font-size:12px;color:var(--ink2);margin-top:2px}
+.sx{display:flex;flex-wrap:wrap;gap:1px 12px;margin-top:3px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}.sx b{color:var(--ink);font-weight:650}.sx .lg{color:var(--muted)}
 .fdp{margin-top:3px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.fdp b{color:var(--ink);font-weight:650}.fdp .lbl{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#1468d6;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}.fdp .bet{font-size:11px;color:var(--muted);margin-left:4px}
 .src{margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:8px;background:var(--surface);font-size:12.5px;color:var(--ink2)}.src b{color:var(--ink)}
 .nav{font-size:12.5px;margin:0 0 8px}.nav a{color:var(--over)}
@@ -112,7 +113,7 @@ tr.stk td{background:var(--wash)}
 @media (max-width:640px){.ft{min-width:0}.ft tr:first-child{display:none}
  .ft tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;padding:8px 2px;border-bottom:1px solid var(--grid)}
  .ft td{border:0;padding:0!important;text-align:left!important;width:auto!important}.ft td:first-child{align-self:center}
- .ft td:nth-child(2){flex:1 1 calc(100% - 60px)}.ft td:nth-child(3) .sm{display:inline;margin-left:4px}
+ .ft td:nth-child(2){flex:1 1 calc(100% - 60px)}.ft td:nth-child(3) .sm,.ft td[data-l] .sm{display:inline;margin-left:4px}
  .ft td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:11px}.ft td.nost{display:none}}
 .callh{font-size:13px;font-weight:650;margin:12px 0 0}.calls{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
 </style>
@@ -133,6 +134,7 @@ tr.stk td{background:var(--wash)}
     <span><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" rx="2" fill="var(--under-wash)"/></svg>Under streak (rebound watch)</span>
     <span><svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg>Played, no FanDuel line on file</span>
     <span><svg width="14" height="12" aria-hidden="true"><rect width="5" height="12" rx="2" fill="var(--moved)"/><rect x="5" width="9" height="12" rx="2" fill="var(--moved-wash)"/></svg>Line move 1+: tonight's line is 1+ past the streak's average line, in the streak's direction.</span>
+    <span>Season avg: every game he played this season before tonight. Vs tonight's line: straight games on the streak's side of tonight's line (a missed game or a push ends it).</span>
   </div>
   <div class="filters" role="toolbar" aria-label="Filters">
     <div class="seg" id="f-win" aria-label="Kickoff"></div>
@@ -152,7 +154,7 @@ tr.stk td{background:var(--wash)}
   <main id="list"></main>
 </div>
 <script>
-const PAGE = {"title":"NFL prop streaks · Thu Dec 10","league":"nfl","slate":"20261210","date":"Thursday, Dec 10","pulled":"Dec 10, 10:05 AM ET","season":"2026","espn":{"season":2026,"label":"2026"},"minStreak":4,"games":[["MIN@NE","8:15 PM"]],"notes":[],"gameNotes":{},"props":[["MIN@NE","Jordan Mason","MIN","RB","Rushing Yards",50.5,null,null,null,"O",4,2.75,"@NE",[["10/25","IND",47.5,68],["11/01","@DET",49.5,20],["11/09","BUF",47.5,35],["11/15","@GB",45.5,59],["11/22","SF",36.5,38,1],["11/29","ATL",54.5,58],["12/06","CAR",54.5,55]],"",""],["MIN@NE","Justin Jefferson","MIN","WR","Receptions",7.5,null,null,null,"O",4,0.75,"@NE",[["10/25","IND",5.5,4],["11/01","@DET",5.5,5],["11/09","BUF",6.5,3],["11/15","@GB",7.5,9],["11/22","SF",6.5,7,1],["11/29","ATL",6.5,8],["12/06","CAR",6.5,13]],"",""],["MIN@NE","Mack Hollins","NE","WR","Receiving Yards",29.5,null,null,null,"O",4,-1.5,"MIN",[["10/18","NYJ",null,null],["10/22","@CHI",null,null],["11/01","@MIA",null,null],["11/08","GB",32.5,36],["11/15","DET",35.5,48,1],["11/29","@LAC",30.5,32],["12/06","BUF",25.5,42]],"",""],["MIN@NE","Mack Hollins","NE","WR","Receptions",2.5,null,null,null,"O",4,0.0,"MIN",[["10/18","NYJ",null,null],["10/22","@CHI",null,null],["11/01","@MIA",null,null],["11/08","GB",2.5,3],["11/15","DET",2.5,5,1],["11/29","@LAC",2.5,3],["12/06","BUF",2.5,5]],"",""]],"fd":{"Mack Hollins|Receiving Yards":[29.5,"-114","-113"],"Mack Hollins|Receptions":[2.5,"-158","+118"],"Justin Jefferson|Receptions":[7.5,"+112","-148"],"Jordan Mason|Rushing Yards":[50.5,"-113","-113"]},"ids":{"Mack Hollins|NE":"2991662","Justin Jefferson|MIN":"4262921","Jordan Mason|MIN":"4360569"},"source":"sharp","freeData":true,"state":{"MIN@NE":"pre"},"repo":"moarahim/prop-streaks"};
+const PAGE = {"title":"NFL prop streaks · Thu Dec 10","league":"nfl","slate":"20261210","date":"Thursday, Dec 10","pulled":"Dec 10, 10:05 AM ET","season":"2026","espn":{"season":2026,"label":"2026"},"minStreak":4,"games":[["MIN@NE","8:15 PM"]],"notes":[],"gameNotes":{},"props":[["MIN@NE","Jordan Mason","MIN","RB","Rushing Yards",50.5,null,null,null,"O",4,2.75,"@NE",[["10/25","IND",47.5,68],["11/01","@DET",49.5,20],["11/09","BUF",47.5,35],["11/15","@GB",45.5,59],["11/22","SF",36.5,38,1],["11/29","ATL",54.5,58],["12/06","CAR",54.5,55]],"",""],["MIN@NE","Justin Jefferson","MIN","WR","Receptions",7.5,null,null,null,"O",4,0.75,"@NE",[["10/25","IND",5.5,4],["11/01","@DET",5.5,5],["11/09","BUF",6.5,3],["11/15","@GB",7.5,9],["11/22","SF",6.5,7,1],["11/29","ATL",6.5,8],["12/06","CAR",6.5,13]],"",""],["MIN@NE","Mack Hollins","NE","WR","Receiving Yards",29.5,null,null,null,"O",4,-1.5,"MIN",[["10/18","NYJ",null,null],["10/22","@CHI",null,null],["11/01","@MIA",null,null],["11/08","GB",32.5,36],["11/15","DET",35.5,48,1],["11/29","@LAC",30.5,32],["12/06","BUF",25.5,42]],"",""],["MIN@NE","Mack Hollins","NE","WR","Receptions",2.5,null,null,null,"O",4,0.0,"MIN",[["10/18","NYJ",null,null],["10/22","@CHI",null,null],["11/01","@MIA",null,null],["11/08","GB",2.5,3],["11/15","DET",2.5,5,1],["11/29","@LAC",2.5,3],["12/06","BUF",2.5,5]],"",""]],"fd":{"Mack Hollins|Receiving Yards":[29.5,"-114","-113"],"Mack Hollins|Receptions":[2.5,"-158","+118"],"Justin Jefferson|Receptions":[7.5,"+112","-148"],"Jordan Mason|Rushing Yards":[50.5,"-113","-113"]},"ids":{"Mack Hollins|NE":"2991662","Justin Jefferson|MIN":"4262921","Jordan Mason|MIN":"4360569"},"source":"sharp","freeData":true,"state":{"MIN@NE":"pre"},"repo":"moarahim/prop-streaks","stats":{"Jordan Mason|Rushing Yards":[49.0,8,2],"Justin Jefferson|Receptions":[6.18,11,2],"Mack Hollins|Receiving Yards":[45.88,8,4],"Mack Hollins|Receptions":[3.88,8,4]}};
 const NS = 'http://www.w3.org/2000/svg';
 const TIME = Object.fromEntries(PAGE.games.map(g => [g[0], g[1]]));
 const props = PAGE.props.map(r => ({
@@ -171,6 +173,9 @@ props.forEach(p => {
   if (p.side === 'V' && !(PAGE.finals || {})[p.g]) p.verdict = 'pending';
 });
 const KEY = p => p.name + '|' + p.mkt, byKey = Object.fromEntries(props.map(p => [KEY(p), p]));
+// PAGE.stats[name|mkt] = [season average to date, games played, straight games on the streak's side of tonight's line].
+props.forEach(p => { const s = (PAGE.stats || {})[KEY(p)]; if (s) { p.sa = s[0]; p.gp = s[1]; p.vt = s[2]; } });
+const DIRW = d => d === 'O' ? 'Over' : 'Under';
 // Favorites and final picks live in this browser (localStorage), per league and night.
 // Saved picks come back from the server in PAGE.picks once the GitHub issue is processed.
 const LS = (() => { try { const s = window.localStorage; s.setItem('ps:t', '1'); s.removeItem('ps:t'); return s; } catch (e) { return null; } })();
@@ -325,6 +330,14 @@ function card(p) {
     e.appendChild(el('span', 'bet', `bet the ${bet === 'U' ? 'Under' : 'Over'}`));
     c.appendChild(e);
   }
+  if (p.vt != null) {
+    const x = el('div', 'sx'), a = el('span'), v = el('span');
+    a.appendChild(document.createTextNode('Season avg ')); a.appendChild(el('b', null, fmt(p.sa))); a.appendChild(el('span', 'lg', ` · ${p.gp} game${p.gp === 1 ? '' : 's'}`));
+    v.appendChild(document.createTextNode(`Vs tonight's ${fmt(p.line)}: `)); v.appendChild(el('b', null, `${p.vt} straight ${DIRW(p.dir)}`));
+    const last = p.games.length ? p.games[p.games.length - 1] : null;
+    if (!p.vt && last && last.res != null) v.appendChild(el('span', 'lg', ` · last game ${fmt(last.res)}`));
+    x.appendChild(a); x.appendChild(v); c.appendChild(x);
+  }
   if (p.status) { const s = el('div', 'inj' + (OUTRE.test(p.status) ? ' out' : '')); s.appendChild(el('i')); s.appendChild(document.createTextNode(p.status)); c.appendChild(s); }
   if (GR) {
     let t = p.verdict === 'pending' ? 'Not final when graded' : p.verdict === 'void' ? 'Did not play · void' : p.verdict === 'push' ? `Push at ${fmt(p.line)}` : `${GD}: ${fmt(p.act)} · ${p.side === 'O' ? 'Over' : 'Under'} ${fmt(p.line)} · ${p.verdict === 'hit' ? (p.dir === 'O' ? 'letdown hit ✓' : 'rebound hit ✓') : 'streak held ✗'}`;
@@ -448,7 +461,7 @@ function renderFavs() {
   sec.appendChild(el('p', 'fs', GR ? 'Saved picks are graded at the price saved with them (1 unit each; −110 if no price was saved). Win = the streak broke.'
     : 'Tick the props you are betting, then save them. Columns use the games shown on each chart. Stored in this browser until you save.'));
   const tw = el('div', 'tw'), t = el('table', 'ft'), hr = el('tr');
-  [GR ? 'Pick' : 'Final', 'Player · prop', 'Bet', 'Streak', 'Line move', 'Bet side vs tonight’s line', `Avg last 5`, 'Status'].concat(GR ? ['Result'] : []).forEach(x => hr.appendChild(el('th', null, x)));
+  [GR ? 'Pick' : 'Final', 'Player · prop', 'Bet', 'Streak', 'Line move', 'Bet side vs tonight’s line', `Avg last 5`, 'Season avg', 'Status'].concat(GR ? ['Result'] : []).forEach(x => hr.appendChild(el('th', null, x)));
   t.appendChild(hr);
   keys.map(k => byKey[k]).sort((a, b) => (TIME[a.g] || '').localeCompare(TIME[b.g] || '') || b.k - a.k).forEach(p => {
     const k = KEY(p), a = analysis(p), tr = el('tr'), sp = SAVED[k];
@@ -461,11 +474,12 @@ function renderFavs() {
     const ln = sp ? sp.line : p.line, oo = sp ? sp.odds : betOdds(p);
     const c2 = el('td'); c2.appendChild(el('b', null, `${betOf(p) === 'U' ? 'Under' : 'Over'} ${fmt(ln)}`)); c2.appendChild(el('span', 'sm', od(oo))); tr.appendChild(c2);
     const td = (t, l) => { const x = el('td', null, t); if (l) x.dataset.l = l; tr.appendChild(x); return x; };
-    td(`${p.dir}${p.k}`, 'Streak');
+    const sc = td(`${p.dir}${p.k}`, 'Streak'); if (p.vt != null) sc.appendChild(el('span', 'sm', `${p.vt} straight vs tonight's line`));
     const mc = td(MOVED(p) ? '' : sign(p.mv), 'Line move');
     if (MOVED(p)) { mc.classList.add('mvc'); mc.appendChild(el('span', 'mvchip', `${sign(p.mv)} · 1+`)); }
     td(`${a.won} of ${a.n}`, 'Bet side won vs tonight’s line');
     td(a.avg == null ? '–' : fmt(a.avg), 'Avg last 5');
+    td(p.sa == null ? '–' : fmt(p.sa), 'Season avg');
     if (p.status) td(p.status, 'Status'); else td('–', 'Status').classList.add('nost');
     if (GR) {
       const v = sp ? sp.verdict : p.verdict, act = p.act;
