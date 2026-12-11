@@ -787,3 +787,59 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261208,nba,SA@MEM,Cam Spencer,MEM,Assists,6.5,O,4,,,,,1.75,,,,,6,37,hit,,-152,+116
 20261208,nba,SA@MEM,Devin Vassell,SA,Rebounds,3.5,U,4,,,,,-0.5,,,,,3,35,held,,-130,+102
 20261208,nba,SA@MEM,Isaiah Stewart,MEM,Rebounds,4.5,O,4,,,,,0.25,,,,,6,20,held,,+106,-136
+20261210,nba,CHI@ORL,Isaac Okoro,CHI,PTS + AST + REB,11.5,U,5,,,,,-3.0,,,,,14,34,hit,,-108,-122
+20261210,nba,CHI@ORL,Isaac Okoro,CHI,PTS + REB,9.5,U,4,,,,,-3.25,,,,,12,34,hit,,-113,-114
+20261210,nba,CHI@ORL,Isaac Okoro,CHI,Points,6.5,U,4,,,,,-2.75,,,,,9,34,hit,,-132,+100
+20261210,nba,CLE@MIA,Davion Mitchell,MIA,Rebounds,2.5,U,4,,,,,0.0,,,,,3,24,hit,,+100,-132
+20261210,nba,CLE@MIA,Jarrett Allen,CLE,REB + AST,10.5,O,4,,,,,-0.75,,,,,5,24,hit,,-112,-118
+20261210,nba,CLE@MIA,Jaylon Tyson,CLE,PTS + AST + REB,13.5,U,4,,,,,-4.25,,,,,15,29,hit,,-125,-106
+20261210,nba,CLE@MIA,Jaylon Tyson,CLE,PTS + REB,11.5,U,4,,,,,-3.5,,,,,13,29,hit,,-120,-110
+20261210,nba,CLE@MIA,Jaylon Tyson,CLE,Points,7.5,U,4,,,,,-3.25,,,,,10,29,hit,,-130,-102
+20261210,nba,CLE@MIA,Peyton Watson,CLE,REB + AST,6.5,U,4,,,,,0.0,,,,,5,22,held,,-112,-118
+20261210,nba,CLE@MIA,Peyton Watson,CLE,Rebounds,4.5,U,4,,,,,0.0,,,,,4,22,held,,+102,-136
+20261210,nba,DEN@GS,Cameron Johnson,DEN,Rebounds,3.5,U,5,,,,,0.0,,,,,1,21,held,,+134,-180
+20261210,nba,DEN@GS,Yaxel Lendeborg,GS,Rebounds,7.5,O,7,,,,,0.71,,,,,9,33,held,,-104,-128
+20261210,nba,DET@PHI,Daniss Jenkins,DET,Assists,5.5,U,5,,,,,-0.8,,,,,6,28,hit,,+128,-172
+20261210,nba,DET@PHI,Daniss Jenkins,DET,REB + AST,9.5,U,5,,,,,-0.6,,,,,7,28,held,,+108,-140
+20261210,nba,DET@PHI,John Collins,DET,Rebounds,5.5,U,4,,,,,-0.25,,,,,4,24,held,,-158,+118
+20261210,nba,HOU@LAC,Darius Garland,LAC,Assists,6.5,O,5,,,,,0.0,,,,,7,34,held,,+108,-144
+20261210,nba,HOU@LAC,Derrick Jones Jr.,LAC,PTS + REB,12.5,O,5,,,,,0.4,,,,,12,25,hit,,-114,-114
+20261210,nba,HOU@LAC,Derrick Jones Jr.,LAC,Points,8.5,O,5,,,,,0.2,,,,,6,25,hit,,-118,-112
+20261210,nba,HOU@LAC,Jabari Smith Jr.,HOU,Points,13.5,O,4,,,,,-0.25,,,,,17,30,held,,-108,-122
+20261210,nba,IND@WSH,Alex Sarr,WSH,PTS + REB,14.5,U,5,,,,,-1.4,,,,,11,29,held,,-128,-102
+20261210,nba,IND@WSH,Andrew Nembhard,IND,PTS + AST,19.5,U,6,,,,,-3.17,,,,,8,28,held,,-125,-106
+20261210,nba,IND@WSH,Andrew Nembhard,IND,PTS + AST + REB,22.5,U,6,,,,,-2.5,,,,,11,28,held,,-114,-114
+20261210,nba,IND@WSH,Andrew Nembhard,IND,PTS + REB,16.5,U,5,,,,,-1.4,,,,,7,28,held,,-106,-125
+20261210,nba,IND@WSH,Andrew Nembhard,IND,Points,13.5,U,5,,,,,-1.4,,,,,4,28,held,,-118,-112
+20261210,nba,IND@WSH,Bilal Coulibaly,WSH,Rebounds,3.5,U,6,,,,,-0.17,,,,,2,23,held,,-146,+110
+20261210,nba,IND@WSH,Kelly Oubre Jr.,IND,PTS + REB,16.5,O,4,,,,,0.5,,,,,21,33,held,,-112,-118
+20261210,nba,IND@WSH,Kelly Oubre Jr.,IND,Points,12.5,O,4,,,,,0.5,,,,,14,33,held,,-102,-130
+20261210,nba,MIN@SAC,Darius Acuff Jr.,SAC,Assists,6.5,U,4,,,,,-1.0,,,,,7,41,hit,,-118,-112
+20261210,nba,MIN@SAC,Jonathan Kuminga,MIN,Assists,2.5,O,4,,,,,0.25,,,,,2,28,hit,,-122,-108
+20261210,nba,NO@BKN,Egor Demin,BKN,Assists,2.5,O,4,,,,,0.0,,,,,2,17,hit,,-132,+100
+20261210,nba,NO@BKN,Noah Clowney,BKN,PTS + REB,13.5,O,4,,,,,1.5,,,,,12,31,hit,,-106,-125
+20261210,nba,NO@BKN,Noah Clowney,BKN,Points,9.5,O,4,,,,,1.5,,,,,9,31,hit,,+102,-136
+20261210,nba,NY@CHA,Brandon Miller,CHA,Rebounds,3.5,U,5,,,,,-0.8,,,,,5,32,hit,,-178,+132
+20261210,nba,NY@CHA,Coby White,CHA,Assists,3.5,U,4,,,,,-0.75,,,,,9,33,hit,,-154,+116
+20261210,nba,NY@CHA,Coby White,CHA,PTS + AST,23.5,O,4,,,,,1.5,,,,,30,33,held,,-104,-128
+20261210,nba,NY@CHA,Coby White,CHA,PTS + REB,22.5,O,4,,,,,1.75,,,,,26,33,held,,-112,-118
+20261210,nba,NY@CHA,Coby White,CHA,Points,19.5,O,4,,,,,2.0,,,,,21,33,held,,-102,-130
+20261210,nba,NY@CHA,Coby White,CHA,REB + AST,7.5,U,4,,,,,0.0,,,,,14,33,hit,,+106,-140
+20261210,nba,NY@CHA,Coby White,CHA,Rebounds,3.5,U,4,,,,,0.0,,,,,5,33,hit,,+120,-160
+20261210,nba,OKC@PHX,Isaiah Hartenstein,OKC,Assists,3.5,U,4,,,,,-0.5,,,,,2,29,held,,-154,+116
+20261210,nba,OKC@PHX,Isaiah Hartenstein,OKC,PTS + AST,12.5,U,4,,,,,-0.25,,,,,12,29,held,,-110,-120
+20261210,nba,OKC@PHX,Isaiah Hartenstein,OKC,PTS + AST + REB,23.5,U,4,,,,,-0.5,,,,,24,29,hit,,-128,-104
+20261210,nba,OKC@PHX,Isaiah Hartenstein,OKC,Rebounds,11.5,O,5,,,,,0.6,,,,,12,29,held,,-106,-125
+20261210,nba,OKC@PHX,Shai Gilgeous-Alexander,OKC,Assists,5.5,O,4,,,,,-0.25,,,,,2,33,hit,,-118,-112
+20261210,nba,POR@DAL,Cooper Flagg,DAL,Rebounds,6.5,O,4,,,,,0.0,,,,,8,37,held,,-128,-104
+20261210,nba,POR@DAL,Deni Avdija,POR,Rebounds,7.5,O,6,,,,,0.83,,,,,9,33,held,,-112,-118
+20261210,nba,POR@DAL,P.J. Washington,DAL,Rebounds,6.5,O,5,,,,,1.0,,,,Day-To-Day (illness),5,28,hit,,+102,-136
+20261210,nba,UTAH@LAL,Ace Bailey,UTAH,PTS + REB,18.5,O,4,,,,,-1.0,,,,,16,36,hit,,-112,-118
+20261210,nba,UTAH@LAL,Darryn Peterson,UTAH,Points,15.5,O,5,,,,,-2.2,,,,,6,34,hit,,-118,-112
+20261210,nba,UTAH@LAL,Jaxson Hayes,UTAH,Rebounds,6.5,O,5,,,,,1.4,,,,,2,26,hit,,+124,-166
+20261210,nba,UTAH@LAL,Quentin Grimes,LAL,Rebounds,3.5,U,6,,,,,0.67,,,,,2,39,held,,-118,-112
+20261210,nba,UTAH@LAL,Walker Kessler,LAL,Points,12.5,U,6,,,,,0.0,,,,,12,35,held,,-128,-104
+20261210,nfl,MIN@NE,Jordan Mason,MIN,Rushing Yards,50.5,O,4,,,,,2.75,,,,,38,,hit,,-113,-113
+20261210,nfl,MIN@NE,Justin Jefferson,MIN,Receptions,7.5,O,4,,,,,0.75,,,,,7,,hit,,+118,-158
+20261210,nfl,MIN@NE,Mack Hollins,NE,Receiving Yards,29.5,O,4,,,,,-1.5,,,,,14,,hit,,-114,-113
+20261210,nfl,MIN@NE,Mack Hollins,NE,Receptions,2.5,O,4,,,,,0.0,,,,,2,,hit,,-158,+118
