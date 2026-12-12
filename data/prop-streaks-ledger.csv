@@ -843,3 +843,7 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261210,nfl,MIN@NE,Justin Jefferson,MIN,Receptions,7.5,O,4,,,,,0.75,,,,,7,,hit,,+118,-158
 20261210,nfl,MIN@NE,Mack Hollins,NE,Receiving Yards,29.5,O,4,,,,,-1.5,,,,,14,,hit,,-114,-113
 20261210,nfl,MIN@NE,Mack Hollins,NE,Receptions,2.5,O,4,,,,,0.0,,,,,2,,hit,,-158,+118
+20261211,nba,SA@BOS,Devin Vassell,SA,Rebounds,3.5,U,5,,,,,-0.4,,,,,6,32,hit,,-148,+116
+20261211,nba,SA@BOS,Neemias Queta,BOS,PTS + AST + REB,17.5,U,5,,,,,-2.0,,,,,15,22,held,,-104,-122
+20261211,nba,SA@BOS,Neemias Queta,BOS,Rebounds,6.5,U,5,,,,,-0.8,,,,,5,22,held,,-114,-113
+20261211,nba,SA@BOS,Payton Pritchard,BOS,Points,13.5,O,4,,,,,0.0,,,,,7,27,hit,,-114,-113
