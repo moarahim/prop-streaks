@@ -847,3 +847,34 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261211,nba,SA@BOS,Neemias Queta,BOS,PTS + AST + REB,17.5,U,5,,,,,-2.0,,,,,15,22,held,,-104,-122
 20261211,nba,SA@BOS,Neemias Queta,BOS,Rebounds,6.5,U,5,,,,,-0.8,,,,,5,22,held,,-114,-113
 20261211,nba,SA@BOS,Payton Pritchard,BOS,Points,13.5,O,4,,,,,0.0,,,,,7,27,hit,,-114,-113
+20261212,nba,ATL@POR,Deni Avdija,POR,Rebounds,7.5,O,7,,,,,0.71,,,,,8,35,held,,-108,-122
+20261212,nba,ATL@POR,Ja Morant,POR,Assists,6.5,U,4,,,,,-0.25,,,,,7,39,hit,,+110,-146
+20261212,nba,ATL@POR,Ja Morant,POR,PTS + AST + REB,28.5,U,4,,,,,0.0,,,,,28,39,held,,-120,-110
+20261212,nba,ATL@POR,Ja Morant,POR,REB + AST,9.5,U,4,,,,,-0.25,,,,,8,39,held,,-113,-112
+20261212,nba,ATL@POR,Jalen Johnson,ATL,REB + AST,14.5,U,4,,,,,-1.75,,,,,,,void,,-122,-106
+20261212,nba,ATL@POR,Jalen Johnson,ATL,Rebounds,9.5,U,4,,,,,0.0,,,,,,,void,,+106,-140
+20261212,nba,CHA@WSH,Alex Sarr,WSH,PTS + REB,13.5,U,6,,,,,-2.17,,,,,17,27,hit,,-113,-113
+20261212,nba,CHA@WSH,Anthony Davis,WSH,Assists,2.5,O,4,,,,,0.25,,,,,2,32,hit,,-111,-115
+20261212,nba,CHA@WSH,Anthony Davis,WSH,Rebounds,10.5,O,4,,,,,0.25,,,,,11,32,held,,+118,-150
+20261212,nba,CHA@WSH,Bilal Coulibaly,WSH,Rebounds,3.5,U,7,,,,,-0.14,,,,,2,22,held,,+106,-136
+20261212,nba,CHA@WSH,Coby White,CHA,PTS + AST,25.5,O,5,,,,,3.2,,,,,24,33,hit,,-114,-114
+20261212,nba,CHA@WSH,Coby White,CHA,PTS + REB,24.5,O,5,,,,,3.4,,,,,18,33,hit,,-113,-113
+20261212,nba,CHA@WSH,Coby White,CHA,Points,20.5,O,5,,,,,2.6,,,,,16,33,hit,,-120,-106
+20261212,nba,DEN@UTAH,Cameron Johnson,DEN,Rebounds,2.5,U,6,,,,,-1.0,,,,,5,23,hit,,-188,+140
+20261212,nba,GS@CLE,Brandin Podziemski,GS,PTS + REB,20.5,O,4,,,,,-0.5,,,,,30,37,held,,-102,-130
+20261212,nba,GS@CLE,Peyton Watson,CLE,REB + AST,6.5,U,5,,,,,0.0,,,,,8,31,hit,,-104,-128
+20261212,nba,GS@CLE,Peyton Watson,CLE,Rebounds,4.5,U,5,,,,,0.0,,,,,4,31,held,,+102,-136
+20261212,nba,GS@CLE,Yaxel Lendeborg,GS,Rebounds,7.5,O,8,,,,,0.62,,,,,7,36,hit,,+104,-138
+20261212,nba,MIL@MEM,Cam Spencer,MEM,PTS + REB,20.5,O,4,,,,,4.25,,,,,28,29,held,,-112,-115
+20261212,nba,MIL@MEM,Isaiah Stewart,MEM,Rebounds,4.5,O,5,,,,,0.2,,,,,4,19,hit,,-132,+102
+20261212,nba,MIN@PHX,Ayo Dosunmu,MIN,Assists,4.5,U,4,,,,,0.0,,,,,8,36,hit,,+128,-172
+20261212,nba,MIN@PHX,Ayo Dosunmu,MIN,PTS + AST,23.5,U,4,,,,,-0.5,,,,,31,36,hit,,-112,-118
+20261212,nba,MIN@PHX,Ayo Dosunmu,MIN,REB + AST,8.5,U,4,,,,,-0.25,,,,,10,36,hit,,-102,-130
+20261212,nba,MIN@PHX,Dillon Brooks,PHX,PTS + AST,18.5,O,4,,,,,1.25,,,,,29,31,held,,-125,-106
+20261212,nba,MIN@PHX,Dillon Brooks,PHX,PTS + AST + REB,22.5,O,4,,,,,1.5,,,,,33,31,held,,-112,-118
+20261212,nba,MIN@PHX,Dillon Brooks,PHX,PTS + REB,20.5,O,4,,,,,2.0,,,,,32,31,held,,-106,-125
+20261212,nba,MIN@PHX,Dillon Brooks,PHX,Points,16.5,O,4,,,,,1.5,,,,,28,31,held,,-118,-112
+20261212,nba,MIN@PHX,Terrence Shannon Jr.,MIN,REB + AST,6.5,U,4,,,,,-0.75,,,,Day-To-Day (wrist),,,void,,-112,-118
+20261212,nba,MIN@PHX,Terrence Shannon Jr.,MIN,Rebounds,3.5,U,4,,,,,0.0,,,,Day-To-Day (wrist),,,void,,+104,-138
+20261212,nba,NY@MIA,Mikal Bridges,NY,PTS + AST,15.5,O,4,,,,,1.0,,,,,20,38,held,,-120,-110
+20261212,nba,NY@MIA,Mikal Bridges,NY,PTS + AST + REB,19.5,O,4,,,,,1.0,,,,,27,38,held,,-112,-118
