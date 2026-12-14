@@ -878,3 +878,61 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261212,nba,MIN@PHX,Terrence Shannon Jr.,MIN,Rebounds,3.5,U,4,,,,,0.0,,,,Day-To-Day (wrist),,,void,,+104,-138
 20261212,nba,NY@MIA,Mikal Bridges,NY,PTS + AST,15.5,O,4,,,,,1.0,,,,,20,38,held,,-120,-110
 20261212,nba,NY@MIA,Mikal Bridges,NY,PTS + AST + REB,19.5,O,4,,,,,1.0,,,,,27,38,held,,-112,-118
+20261213,nba,BOS@BKN,Danny Wolf,BKN,Rebounds,5.5,O,4,,,,,0.5,,,,,6,32,held,,-122,-104
+20261213,nba,BOS@BKN,Day'Ron Sharpe,BKN,PTS + AST + REB,20.5,U,4,,,,,-3.0,,,,,23,27,hit,,-115,-111
+20261213,nba,BOS@BKN,Derrick White,BOS,PTS + AST,21.5,O,6,,,,,4.33,,,,,26,36,held,,-108,-122
+20261213,nba,BOS@BKN,Derrick White,BOS,PTS + AST + REB,24.5,O,4,,,,,4.0,,,,,26,36,held,,-118,-108
+20261213,nba,BOS@BKN,Derrick White,BOS,PTS + REB,19.5,O,4,,,,,4.0,,,,,22,36,held,,-104,-122
+20261213,nba,BOS@BKN,Derrick White,BOS,Points,15.5,O,4,,,,,3.25,,,,,22,36,held,,-113,-113
+20261213,nba,DET@IND,Andrew Nembhard,IND,PTS + AST,18.5,U,7,,,,,-3.71,,,,,21,38,hit,,-112,-118
+20261213,nba,DET@IND,Andrew Nembhard,IND,PTS + AST + REB,21.5,U,7,,,,,-3.14,,,,,24,38,hit,,-108,-122
+20261213,nba,DET@IND,Andrew Nembhard,IND,PTS + REB,14.5,U,6,,,,,-3.17,,,,,14,38,held,,-128,-104
+20261213,nba,DET@IND,Andrew Nembhard,IND,Points,12.5,U,6,,,,,-2.17,,,,,11,38,held,,+100,-132
+20261213,nba,DET@IND,Daniss Jenkins,DET,REB + AST,7.5,U,6,,,,,-2.5,,,,,6,33,held,,-132,+100
+20261213,nba,DET@IND,Duncan Robinson,DET,Rebounds,2.5,U,4,,,,,0.5,,,,,3,32,hit,,-102,-130
+20261213,nba,DET@IND,John Collins,DET,Rebounds,5.5,U,5,,,,,-0.2,,,,,9,33,hit,,-132,+100
+20261213,nba,HOU@CHI,Alperen Sengun,HOU,Assists,6.5,O,4,,,,,0.0,,,,,11,33,held,,-122,-108
+20261213,nba,HOU@CHI,Alperen Sengun,HOU,PTS + AST,28.5,O,4,,,,,2.25,,,,,29,33,held,,-130,-102
+20261213,nba,HOU@CHI,Alperen Sengun,HOU,PTS + AST + REB,38.5,O,4,,,,,3.25,,,,,37,33,hit,,-112,-118
+20261213,nba,HOU@CHI,Alperen Sengun,HOU,PTS + REB,31.5,O,4,,,,,2.5,,,,,26,33,hit,,-114,-114
+20261213,nba,HOU@CHI,Jabari Smith Jr.,HOU,Points,13.5,O,5,,,,,-0.2,,,,,9,34,hit,,-114,-114
+20261213,nba,HOU@CHI,Matas Buzelis,CHI,Rebounds,5.5,U,4,,,,,0.0,,,,,8,37,hit,,+122,-162
+20261213,nba,HOU@CHI,Tre Jones,CHI,Rebounds,2.5,O,4,,,,,-0.25,,,,,0,25,hit,,-102,-130
+20261213,nba,LAC@SA,Darius Garland,LAC,Assists,6.5,O,6,,,,,0.0,,,,,7,38,held,,-112,-118
+20261213,nba,LAC@SA,Julian Champagnie,SA,Points,12.5,U,4,,,,,3.0,,,,,2,30,held,,-106,-125
+20261213,nba,NO@SAC,Keegan Murray,SAC,Rebounds,5.5,O,4,,,,,1.0,,,,Day-To-Day (ankle),,,void,,+110,-146
+20261213,nba,NO@SAC,Zion Williamson,NO,REB + AST,9.5,O,4,,,,,0.25,,,,,6,35,hit,,-111,-118
+20261213,nba,TOR@OKC,Isaiah Hartenstein,OKC,Assists,2.5,U,5,,,,,-1.4,,,,,,,void,,-174,+136
+20261213,nba,TOR@OKC,Isaiah Hartenstein,OKC,PTS + AST,11.5,U,5,,,,,-1.2,,,,,,,void,,-112,-118
+20261213,nba,TOR@OKC,Isaiah Hartenstein,OKC,REB + AST,13.5,U,4,,,,,-1.5,,,,,,,void,,-122,-104
+20261213,nba,TOR@OKC,Isaiah Hartenstein,OKC,Rebounds,10.5,O,6,,,,,-0.5,,,,,,,void,,-120,-108
+20261213,nba,TOR@OKC,Ja'Kobe Walter,TOR,PTS + REB,13.5,U,4,,,,,-2.25,,,,,27,36,hit,,-102,-128
+20261213,nba,TOR@OKC,Jakob Poeltl,TOR,Rebounds,8.5,O,4,,,,,0.5,,,,,13,33,held,,-104,-122
+20261213,nba,TOR@OKC,Kenrich Williams,OKC,Points,7.5,O,4,,,,,-0.75,,,,,6,25,hit,,-122,-106
+20261213,nba,TOR@OKC,Shai Gilgeous-Alexander,OKC,REB + AST,9.5,O,4,,,,,-0.25,,,,,5,36,hit,,-115,-111
+20261213,nba,TOR@OKC,Shai Gilgeous-Alexander,OKC,Rebounds,4.5,O,4,,,,,0.25,,,,,1,36,hit,,+108,-140
+20261213,nfl,ATL@CLE,Jerry Jeudy,CLE,Receptions,1.5,O,4,,,,,-0.25,,,,,4,,held,,+130,-174
+20261213,nfl,BUF@GB,Dawson Knox,BUF,Receptions,1.5,U,4,,,,,-0.25,,,,,2,,hit,,-108,-122
+20261213,nfl,BUF@GB,Tucker Kraft,GB,Receiving Yards,32.5,U,4,,,,,-5.75,,,,,47,,hit,,-113,-113
+20261213,nfl,BUF@GB,Tucker Kraft,GB,Receptions,3.5,U,4,,,,,-0.5,,,,,4,,hit,,+104,-138
+20261213,nfl,CHI@MIA,Caleb Williams,CHI,Pass TDs,1.5,O,4,,,,,0.0,,,,,2,,held,,-130,+100
+20261213,nfl,CHI@MIA,Caleb Williams,CHI,Rushing Yards,12.5,U,5,,,,,-7.8,,,,,20,,hit,,-120,-106
+20261213,nfl,CHI@MIA,Rome Odunze,CHI,Receptions,3.5,O,11,,,,,0.45,,,,,4,,held,,-140,+104
+20261213,nfl,DEN@NYJ,Bo Nix,DEN,Rushing Yards,8.5,U,5,,,,,-2.6,,,,,6,,held,,-113,-113
+20261213,nfl,IND@PHI,Laquon Treadwell,IND,Receiving Yards,18.5,U,7,,,,,-5.86,,,,,56,,hit,,-113,-113
+20261213,nfl,IND@PHI,Saquon Barkley,PHI,Receptions,1.5,U,6,,,,,-0.33,,,,,1,,held,,+182,-250
+20261213,nfl,KC@CIN,Chase Brown,CIN,Rushing Yards,28.5,U,4,,,,,-13.25,,,,,80,,hit,,-113,-113
+20261213,nfl,KC@CIN,Emmett Johnson,KC,Receptions,2.5,O,4,,,,,-0.5,,,,,0,,hit,,+120,-160
+20261213,nfl,LAC@LV,Jalen Nailor,LV,Receiving Yards,8.5,U,4,,,,,-9.0,,,,,7,,held,,-113,-113
+20261213,nfl,LAC@LV,Jalen Nailor,LV,Receptions,1.5,U,4,,,,,-0.25,,,,,1,,held,,+142,-192
+20261213,nfl,LAR@SF,Blake Corum,LAR,Rushing Yards,76.5,O,6,,,,,23.33,,,,,93,,held,,-113,-113
+20261213,nfl,LAR@SF,Kyren Williams,LAR,Receiving Yards,15.5,U,7,,,,,-6.71,,,,,0,,held,,-113,-113
+20261213,nfl,LAR@SF,Kyren Williams,LAR,Rushing Yards,22.5,U,5,,,,,-32.6,,,,,35,,hit,,-113,-113
+20261213,nfl,LAR@SF,Tyler Higbee,LAR,Receptions,2.5,U,6,,,,,-0.83,,,,,3,,hit,,-158,+114
+20261213,nfl,NO@CAR,Bryce Young,CAR,Rushing Yards,2.5,U,4,,,,,-3.5,,,,,-3,,held,,-115,-111
+20261213,nfl,NYG@SEA,Zach Charbonnet,SEA,Rushing Yards,72.5,O,4,,,,,16.25,,,,,65,,hit,,-113,-113
+20261213,nfl,TEN@DET,Cam Ward,TEN,Pass TDs,1.5,O,5,,,,,0.6,,,,,2,,held,,+102,-132
+20261213,nfl,TEN@DET,Cam Ward,TEN,Passing Yards,242.5,O,6,,,,,41.67,,,,,256,,held,,-113,-113
+20261213,nfl,TEN@DET,Jared Goff,DET,Passing Yards,287.5,O,4,,,,,23.5,,,,,286,,hit,,-113,-113
+20261213,nfl,TEN@DET,Jared Goff,DET,Rushing Yards,2.5,O,4,,,,,1.5,,,,,4,,held,,-120,-106
+20261213,nfl,TEN@DET,Sam LaPorta,DET,Receptions,4.5,U,4,,,,,0.5,,,,,3,,held,,+124,-168
