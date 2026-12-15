@@ -936,3 +936,50 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261213,nfl,TEN@DET,Jared Goff,DET,Passing Yards,287.5,O,4,,,,,23.5,,,,,286,,hit,,-113,-113
 20261213,nfl,TEN@DET,Jared Goff,DET,Rushing Yards,2.5,O,4,,,,,1.5,,,,,4,,held,,-120,-106
 20261213,nfl,TEN@DET,Sam LaPorta,DET,Receptions,4.5,U,4,,,,,0.5,,,,,3,,held,,+124,-168
+20261214,nba,ATL@PHX,Dillon Brooks,PHX,PTS + AST,20.5,O,5,,,,,3.0,,,,,20,31,hit,,-106,-125
+20261214,nba,ATL@PHX,Dillon Brooks,PHX,PTS + AST + REB,23.5,O,5,,,,,2.2,,,,,22,31,hit,,-120,-110
+20261214,nba,ATL@PHX,Dillon Brooks,PHX,PTS + REB,21.5,O,5,,,,,2.6,,,,,18,31,hit,,-118,-112
+20261214,nba,ATL@PHX,Dillon Brooks,PHX,Points,18.5,O,5,,,,,3.2,,,,,16,31,hit,,-104,-128
+20261214,nba,ATL@PHX,Dillon Brooks,PHX,REB + AST,5.5,U,6,,,,,0.0,,,,,6,31,hit,,-108,-122
+20261214,nba,BKN@DET,Daniss Jenkins,DET,PTS + AST,20.5,O,4,,,,,0.5,,,,,24,35,held,,-112,-118
+20261214,nba,BKN@DET,Daniss Jenkins,DET,PTS + AST + REB,23.5,O,4,,,,,-0.5,,,,,26,35,held,,-125,-104
+20261214,nba,BKN@DET,Daniss Jenkins,DET,PTS + REB,18.5,O,4,,,,,0.0,,,,,23,35,held,,-113,-113
+20261214,nba,BKN@DET,Daniss Jenkins,DET,Points,15.5,O,4,,,,,0.5,,,,,21,35,held,,-102,-125
+20261214,nba,BKN@DET,Daniss Jenkins,DET,REB + AST,8.5,U,7,,,,,-1.14,,,,,5,35,held,,-108,-120
+20261214,nba,BKN@DET,Daniss Jenkins,DET,Rebounds,3.5,U,4,,,,,0.0,,,,,2,35,held,,+118,-156
+20261214,nba,BKN@DET,Danny Wolf,BKN,Rebounds,6.5,O,5,,,,,1.4,,,,,3,15,hit,,+100,-128
+20261214,nba,BKN@DET,Julius Randle,BKN,PTS + AST,26.5,O,4,,,,,0.75,,,,,26,35,hit,,-108,-122
+20261214,nba,BKN@DET,Julius Randle,BKN,PTS + AST + REB,32.5,O,4,,,,,0.5,,,,,37,35,held,,-118,-111
+20261214,nba,GS@MEM,Brandin Podziemski,GS,PTS + REB,19.5,O,5,,,,,-1.4,,,,,10,30,hit,,-125,-102
+20261214,nba,GS@MEM,Cam Spencer,MEM,PTS + REB,20.5,O,5,,,,,3.4,,,,,13,35,hit,,-111,-115
+20261214,nba,GS@MEM,Cedric Coward,MEM,Rebounds,7.5,O,4,,,,,0.0,,,,,6,36,hit,,+102,-130
+20261214,nba,MIL@DAL,Cooper Flagg,DAL,Rebounds,6.5,O,5,,,,,0.0,,,,,7,38,held,,-138,+108
+20261214,nba,MIL@DAL,P.J. Washington,DAL,PTS + REB,22.5,O,4,,,,,4.5,,,,,21,27,hit,,-102,-125
+20261214,nba,MIL@DAL,Ryan Rollins,MIL,PTS + AST,18.5,U,4,,,,,-0.5,,,,,28,32,hit,,-125,-106
+20261214,nba,MIL@DAL,Ryan Rollins,MIL,PTS + AST + REB,23.5,U,4,,,,,0.0,,,,,31,32,hit,,-106,-120
+20261214,nba,MIL@DAL,Ryan Rollins,MIL,PTS + REB,18.5,U,4,,,,,0.25,,,,,27,32,hit,,+100,-128
+20261214,nba,MIL@DAL,Ryan Rollins,MIL,Points,13.5,U,4,,,,,-0.75,,,,,24,32,hit,,-115,-111
+20261214,nba,MIL@DAL,Zaccharie Risacher,DAL,PTS + REB,14.5,U,4,,,,,1.5,,,,,20,28,hit,,-111,-115
+20261214,nba,MIL@DAL,Zaccharie Risacher,DAL,Points,10.5,U,4,,,,,2.0,,,,,18,28,hit,,-104,-122
+20261214,nba,MIL@DAL,Zaccharie Risacher,DAL,Rebounds,4.5,U,4,,,,,0.0,,,,,2,28,held,,+138,-178
+20261214,nba,NO@LAL,Michael Porter Jr.,NO,Assists,2.5,U,4,,,,,0.0,,,,,1,33,held,,+138,-186
+20261214,nba,NO@LAL,Quentin Grimes,LAL,Rebounds,3.5,U,7,,,,,0.57,,,,,8,40,hit,,-118,-112
+20261214,nba,NO@LAL,Walker Kessler,LAL,Points,13.5,U,7,,,,,1.0,,,,,10,34,held,,-114,-114
+20261214,nba,NY@HOU,Alperen Sengun,HOU,Assists,6.5,O,5,,,,,0.0,,,,Day-To-Day (illness),,,void,,-136,+102
+20261214,nba,NY@HOU,Alperen Sengun,HOU,PTS + AST,25.5,O,5,,,,,-1.2,,,,Day-To-Day (illness),,,void,,-125,-106
+20261214,nba,NY@HOU,Alperen Sengun,HOU,REB + AST,15.5,O,4,,,,,-0.25,,,,Day-To-Day (illness),,,void,,-128,-104
+20261214,nba,NY@HOU,Josh Hart,NY,REB + AST,11.5,U,4,,,,,-0.5,,,,,16,27,hit,,-120,-110
+20261214,nba,NY@HOU,Mikal Bridges,NY,PTS + AST,16.5,O,5,,,,,1.8,,,,,33,41,held,,-108,-122
+20261214,nba,NY@HOU,Mikal Bridges,NY,PTS + AST + REB,19.5,O,5,,,,,0.8,,,,,36,41,held,,-130,-102
+20261214,nba,TOR@CHA,Jakob Poeltl,TOR,Rebounds,8.5,O,5,,,,,0.4,,,,,1,29,hit,,+108,-138
+20261214,nba,TOR@CHA,Moussa Diabate,CHA,PTS + REB,19.5,O,4,,,,,1.25,,,,,26,26,held,,-104,-122
+20261214,nba,TOR@CHA,Moussa Diabate,CHA,Points,8.5,O,4,,,,,0.5,,,,,10,26,held,,-132,+104
+20261214,nba,TOR@CHA,Naz Reid,CHA,Assists,2.5,U,4,,,,,0.0,,,,,3,33,hit,,+154,-200
+20261214,nba,WSH@BOS,AJ Dybantsa,WSH,Assists,3.5,U,4,,,,,0.25,,,,,4,34,hit,,+126,-162
+20261214,nba,WSH@BOS,AJ Dybantsa,WSH,Rebounds,7.5,O,4,,,,,0.75,,,,,4,34,hit,,+114,-146
+20261214,nba,WSH@BOS,Anthony Davis,WSH,Rebounds,10.5,O,5,,,,,0.2,,,,,13,33,held,,-102,-125
+20261214,nba,WSH@BOS,Bilal Coulibaly,WSH,Rebounds,3.5,U,8,,,,,-0.12,,,,,1,12,held,,-111,-115
+20261214,nba,WSH@BOS,Derrick White,BOS,PTS + AST,23.5,O,7,,,,,5.71,,,,,32,31,held,,-130,-102
+20261214,nba,WSH@BOS,Derrick White,BOS,PTS + AST + REB,28.5,O,5,,,,,7.2,,,,,36,31,held,,-102,-125
+20261214,nba,WSH@BOS,Derrick White,BOS,PTS + REB,21.5,O,5,,,,,5.2,,,,,27,31,held,,-115,-111
+20261214,nba,WSH@BOS,Derrick White,BOS,Points,17.5,O,5,,,,,4.6,,,,,23,31,held,,-113,-113
