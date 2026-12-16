@@ -983,3 +983,15 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261214,nba,WSH@BOS,Derrick White,BOS,PTS + AST + REB,28.5,O,5,,,,,7.2,,,,,36,31,held,,-102,-125
 20261214,nba,WSH@BOS,Derrick White,BOS,PTS + REB,21.5,O,5,,,,,5.2,,,,,27,31,held,,-115,-111
 20261214,nba,WSH@BOS,Derrick White,BOS,Points,17.5,O,5,,,,,4.6,,,,,23,31,held,,-113,-113
+20261215,nba,DEN@POR,Aaron Gordon,DEN,PTS + AST,11.5,U,4,,,,,-2.5,,,,,,,void,,-114,-114
+20261215,nba,DEN@POR,Aaron Gordon,DEN,PTS + REB,13.5,U,4,,,,,-3.25,,,,,,,void,,-130,-102
+20261215,nba,DEN@POR,Aaron Gordon,DEN,Points,9.5,U,4,,,,,-2.25,,,,,,,void,,-102,-130
+20261215,nba,DEN@POR,Deni Avdija,POR,Rebounds,7.5,O,8,,,,,0.62,,,,,,,void,,-104,-128
+20261215,nba,DEN@POR,Donovan Clingan,POR,PTS + AST,15.5,U,4,,,,,1.0,,,,,,,void,,-108,-122
+20261215,nba,DEN@POR,Ja Morant,POR,PTS + AST + REB,29.5,U,5,,,,,1.0,,,,,33,34,hit,,-122,-108
+20261215,nba,DEN@POR,Ja Morant,POR,REB + AST,9.5,U,5,,,,,-0.2,,,,,12,34,hit,,-125,-106
+20261215,nba,DEN@POR,Ja Morant,POR,Rebounds,3.5,U,4,,,,,0.0,,,,,7,34,hit,,+128,-172
+20261215,nba,DEN@POR,Jamal Murray,DEN,REB + AST,9.5,U,4,,,,,0.0,,,,,,,void,,+102,-136
+20261215,nba,SA@CLE,Julian Champagnie,SA,Points,11.5,U,5,,,,,1.4,,,,,6,32,held,,+100,-128
+20261215,nba,SA@CLE,Peyton Watson,CLE,Rebounds,4.5,U,6,,,,,0.0,,,,,2,21,held,,+106,-136
+20261215,nba,SA@CLE,Stephon Castle,SA,Assists,7.5,U,4,,,,,0.75,,,,,14,36,hit,,-142,+112
