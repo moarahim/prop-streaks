@@ -995,3 +995,58 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261215,nba,SA@CLE,Julian Champagnie,SA,Points,11.5,U,5,,,,,1.4,,,,,6,32,held,,+100,-128
 20261215,nba,SA@CLE,Peyton Watson,CLE,Rebounds,4.5,U,6,,,,,0.0,,,,,2,21,held,,+106,-136
 20261215,nba,SA@CLE,Stephon Castle,SA,Assists,7.5,U,4,,,,,0.75,,,,,14,36,hit,,-142,+112
+20261216,nba,CLE@ORL,Anthony Black,ORL,REB + AST,9.5,O,5,,,,,1.4,,,,,4,31,hit,,+100,-128
+20261216,nba,CLE@ORL,Goga Bitadze,ORL,PTS + REB,17.5,O,4,,,,,2.75,,,,,18,32,held,,+102,-130
+20261216,nba,CLE@ORL,Jalen Suggs,ORL,Rebounds,4.5,O,4,,,,,0.25,,,,,3,26,hit,,-130,+102
+20261216,nba,CLE@ORL,Peyton Watson,CLE,Rebounds,3.5,U,7,,,,,-1.0,,,,,4,18,hit,,-122,-104
+20261216,nba,DAL@BKN,Cooper Flagg,DAL,Assists,7.5,O,4,,,,,0.75,,,,,13,41,held,,-104,-122
+20261216,nba,DAL@BKN,Cooper Flagg,DAL,PTS + AST,34.5,O,4,,,,,2.25,,,,,48,41,held,,-110,-120
+20261216,nba,DAL@BKN,Cooper Flagg,DAL,PTS + AST + REB,41.5,O,4,,,,,2.25,,,,,55,41,held,,-104,-122
+20261216,nba,DAL@BKN,Cooper Flagg,DAL,PTS + REB,33.5,O,4,,,,,1.5,,,,,42,41,held,,-108,-118
+20261216,nba,DAL@BKN,Cooper Flagg,DAL,REB + AST,14.5,O,4,,,,,1.0,,,,,20,41,held,,+104,-132
+20261216,nba,DAL@BKN,Cooper Flagg,DAL,Rebounds,6.5,O,6,,,,,0.0,,,,,7,41,held,,-113,-113
+20261216,nba,DAL@BKN,Daniel Gafford,DAL,Rebounds,8.5,O,4,,,,,2.0,,,,,7,30,hit,,+116,-148
+20261216,nba,DAL@BKN,Julius Randle,BKN,Assists,3.5,U,4,,,,,-0.75,,,,,3,35,held,,-164,+128
+20261216,nba,DAL@BKN,Julius Randle,BKN,PTS + AST + REB,32.5,O,5,,,,,0.4,,,,,36,35,held,,-113,-113
+20261216,nba,DAL@BKN,Julius Randle,BKN,PTS + REB,28.5,O,4,,,,,0.25,,,,,33,35,held,,-111,-115
+20261216,nba,DAL@BKN,Julius Randle,BKN,Points,21.5,O,4,,,,,-0.25,,,,,28,35,held,,-115,-111
+20261216,nba,DAL@BKN,Zaccharie Risacher,DAL,Rebounds,4.5,U,5,,,,,0.0,,,,,3,26,held,,+124,-158
+20261216,nba,GS@IND,Aaron Nesmith,IND,PTS + AST + REB,20.5,O,4,,,,,2.0,,,,,16,23,hit,,-115,-111
+20261216,nba,GS@IND,Andrew Nembhard,IND,PTS + REB,14.5,U,7,,,,,-2.71,,,,,10,29,held,,-128,+100
+20261216,nba,GS@IND,Andrew Nembhard,IND,Points,12.5,U,7,,,,,-1.86,,,,,8,29,held,,-108,-118
+20261216,nba,GS@IND,Brandin Podziemski,GS,REB + AST,9.5,O,4,,,,,0.75,,,,,8,31,hit,,-106,-120
+20261216,nba,GS@IND,Brandin Podziemski,GS,Rebounds,5.5,O,4,,,,,0.75,,,,,4,31,hit,,+100,-128
+20261216,nba,GS@IND,Pascal Siakam,IND,PTS + AST,24.5,U,4,,,,,-1.0,,,,,16,23,held,,-120,-110
+20261216,nba,LAC@CHA,Darius Garland,LAC,Assists,6.5,O,7,,,,,0.0,,,,,6,23,hit,,+110,-140
+20261216,nba,LAC@CHA,Moussa Diabate,CHA,PTS + REB,20.5,O,5,,,,,2.0,,,,,20,25,hit,,-115,-111
+20261216,nba,LAC@CHA,Moussa Diabate,CHA,Points,9.5,O,5,,,,,1.4,,,,,10,25,held,,-128,+100
+20261216,nba,LAC@CHA,Naz Reid,CHA,REB + AST,10.5,O,4,,,,,0.5,,,,,9,32,hit,,-106,-120
+20261216,nba,LAC@CHA,Naz Reid,CHA,Rebounds,7.5,O,4,,,,,-0.25,,,,,6,32,hit,,-138,+108
+20261216,nba,LAL@MIN,Jonathan Kuminga,MIN,REB + AST,7.5,U,4,,,,,-0.75,,,,,7,34,held,,-113,-113
+20261216,nba,LAL@MIN,Walker Kessler,LAL,PTS + REB,23.5,U,4,,,,,-1.0,,,,,19,34,held,,-102,-125
+20261216,nba,LAL@MIN,Walker Kessler,LAL,Points,11.5,U,8,,,,,-1.12,,,,,7,34,held,,-122,-104
+20261216,nba,MIA@MEM,Jaylen Wells,MEM,Points,9.5,U,4,,,,,-0.5,,,,,11,24,hit,,+102,-130
+20261216,nba,MIL@HOU,Amen Thompson,HOU,Rebounds,7.5,O,4,,,,,1.0,,,,,4,21,hit,,+124,-156
+20261216,nba,MIL@HOU,Brayden Burries,MIL,Assists,2.5,O,4,,,,,0.25,,,,,6,27,held,,-125,-102
+20261216,nba,MIL@HOU,Kel'el Ware,MIL,PTS + REB,23.5,U,4,,,,,-0.5,,,,,16,28,held,,-106,-120
+20261216,nba,MIL@HOU,Kel'el Ware,MIL,Points,13.5,U,4,,,,,-0.25,,,,,7,28,held,,-122,-104
+20261216,nba,MIL@HOU,Kel'el Ware,MIL,Rebounds,9.5,U,4,,,,,-0.75,,,,,9,28,held,,-104,-122
+20261216,nba,MIL@HOU,Ryan Rollins,MIL,Assists,4.5,U,4,,,,,-0.25,,,,,5,23,hit,,-118,-108
+20261216,nba,NY@NO,Jeremiah Fears,NO,PTS + AST + REB,21.5,U,4,,,,,-3.25,,,,,22,29,hit,,-122,-104
+20261216,nba,NY@NO,Jeremiah Fears,NO,PTS + REB,16.5,U,4,,,,,-2.75,,,,,17,29,hit,,-122,-104
+20261216,nba,NY@NO,Mikal Bridges,NY,PTS + AST,16.5,O,6,,,,,1.5,,,,,8,32,hit,,-122,-108
+20261216,nba,NY@NO,Mikal Bridges,NY,PTS + AST + REB,20.5,O,6,,,,,1.67,,,,,9,32,hit,,-111,-115
+20261216,nba,NY@NO,Saddiq Bey,NO,PTS + REB,11.5,U,4,,,,,-4.75,,,,,20,24,hit,,-128,+100
+20261216,nba,NY@NO,Saddiq Bey,NO,Points,8.5,U,4,,,,,-4.0,,,,,15,24,hit,,-113,-113
+20261216,nba,PHX@DET,Daniss Jenkins,DET,PTS + AST,21.5,O,5,,,,,1.4,,,,,19,31,hit,,-114,-114
+20261216,nba,PHX@DET,Daniss Jenkins,DET,PTS + AST + REB,25.5,O,5,,,,,1.6,,,,,24,31,hit,,-102,-125
+20261216,nba,PHX@DET,Daniss Jenkins,DET,PTS + REB,19.5,O,5,,,,,1.0,,,,,19,31,hit,,-122,-104
+20261216,nba,PHX@DET,Daniss Jenkins,DET,Points,16.5,O,5,,,,,1.4,,,,,14,31,hit,,-104,-120
+20261216,nba,PHX@DET,Daniss Jenkins,DET,REB + AST,8.5,U,8,,,,,-1.0,,,,,10,31,hit,,-108,-118
+20261216,nba,PHX@DET,Daniss Jenkins,DET,Rebounds,3.5,U,5,,,,,0.0,,,,,5,31,hit,,+102,-130
+20261216,nba,PHX@DET,Devin Booker,PHX,Rebounds,2.5,U,4,,,,,-1.0,,,,,4,36,hit,,-174,+136
+20261216,nba,PHX@DET,Miles Bridges,PHX,Assists,2.5,U,4,,,,,0.0,,,,,3,25,hit,,-111,-115
+20261216,nba,SA@TOR,Scottie Barnes,TOR,Assists,5.5,O,4,,,,,0.0,,,,,3,27,hit,,-142,+112
+20261216,nba,SAC@OKC,Aday Mara,OKC,PTS + REB,20.5,O,4,,,,,3.25,,,,,29,31,held,,-125,-102
+20261216,nba,SAC@OKC,Aday Mara,OKC,Rebounds,8.5,O,4,,,,,1.25,,,,,8,31,hit,,-140,+110
+20261216,nba,WSH@BOS,Anthony Davis,WSH,Rebounds,10.5,O,6,,,,,0.17,,,,,19,38,held,,+112,-142
