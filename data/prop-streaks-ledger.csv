@@ -1050,3 +1050,27 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261216,nba,SAC@OKC,Aday Mara,OKC,PTS + REB,20.5,O,4,,,,,3.25,,,,,29,31,held,,-125,-102
 20261216,nba,SAC@OKC,Aday Mara,OKC,Rebounds,8.5,O,4,,,,,1.25,,,,,8,31,hit,,-140,+110
 20261216,nba,WSH@BOS,Anthony Davis,WSH,Rebounds,10.5,O,6,,,,,0.17,,,,,19,38,held,,+112,-142
+20261217,nba,ATL@DEN,Jamal Murray,DEN,REB + AST,9.5,U,5,,,,,0.0,,,,,15,39,hit,,-125,-102
+20261217,nba,DAL@PHI,Cooper Flagg,DAL,Assists,7.5,O,5,,,,,0.6,,,,,13,39,held,,-136,+106
+20261217,nba,DAL@PHI,Cooper Flagg,DAL,PTS + AST,36.5,O,5,,,,,3.8,,,,,32,39,hit,,-108,-122
+20261217,nba,DAL@PHI,Cooper Flagg,DAL,PTS + AST + REB,43.5,O,5,,,,,3.8,,,,,45,39,held,,-111,-115
+20261217,nba,DAL@PHI,Cooper Flagg,DAL,PTS + REB,35.5,O,5,,,,,3.2,,,,,32,39,hit,,-104,-122
+20261217,nba,DAL@PHI,Cooper Flagg,DAL,REB + AST,14.5,O,5,,,,,0.8,,,,,26,39,held,,-130,+102
+20261217,nba,DAL@PHI,Cooper Flagg,DAL,Rebounds,6.5,O,7,,,,,0.0,,,,,13,39,held,,-132,+104
+20261217,nba,DAL@PHI,LeBron James,PHI,Assists,5.5,U,4,,,,,-1.25,,,,,6,38,hit,,-162,+126
+20261217,nba,DAL@PHI,LeBron James,PHI,REB + AST,12.5,U,4,,,,,-1.0,,,,,13,38,hit,,-111,-115
+20261217,nba,DAL@PHI,Tyrese Maxey,PHI,Assists,4.5,U,4,,,,,-0.25,,,,,4,33,held,,-156,+122
+20261217,nba,DAL@PHI,Tyrese Maxey,PHI,REB + AST,8.5,U,4,,,,,-0.25,,,,,6,33,held,,+102,-130
+20261217,nba,DAL@PHI,VJ Edgecombe,PHI,Rebounds,5.5,U,5,,,,,-0.4,,,,,5,40,held,,+112,-142
+20261217,nba,DAL@PHI,Zaccharie Risacher,DAL,Rebounds,4.5,U,6,,,,,0.0,,,,,3,22,held,,-115,-111
+20261217,nba,POR@IND,Andrew Nembhard,IND,PTS + REB,15.5,U,8,,,,,-1.38,,,,,15,37,held,,-128,+100
+20261217,nba,POR@IND,Andrew Nembhard,IND,Points,13.5,U,8,,,,,-0.62,,,,,10,37,held,,-111,-115
+20261217,nba,POR@IND,Donovan Clingan,POR,PTS + AST + REB,26.5,U,4,,,,,-0.25,,,,,21,30,held,,-102,-125
+20261217,nba,POR@IND,Donovan Clingan,POR,PTS + REB,23.5,U,4,,,,,-1.0,,,,,18,30,held,,-113,-113
+20261217,nba,POR@IND,Pascal Siakam,IND,PTS + AST,24.5,U,5,,,,,-0.8,,,,,21,36,held,,-125,-106
+20261217,nba,POR@IND,Pascal Siakam,IND,PTS + AST + REB,30.5,U,4,,,,,-0.5,,,,,22,36,held,,-111,-115
+20261217,nba,POR@IND,Pascal Siakam,IND,PTS + REB,26.5,U,4,,,,,-1.5,,,,,19,36,held,,-122,-104
+20261217,nba,POR@IND,Pascal Siakam,IND,Points,21.5,U,4,,,,,-0.25,,,,,18,36,held,,-115,-111
+20261217,nba,POR@IND,Pascal Siakam,IND,REB + AST,8.5,U,4,,,,,-0.5,,,,,4,36,held,,-115,-111
+20261217,nba,POR@IND,Pascal Siakam,IND,Rebounds,5.5,U,4,,,,,-0.5,,,,,1,36,held,,+112,-142
+20261217,nfl,SF@LAC,George Kittle,SF,Receptions,4.5,U,4,,,,,0.25,,,,,4,,held,,+120,-160
