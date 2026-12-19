@@ -2,7 +2,7 @@
 from datetime import datetime
 
 from . import compute, espn, sharp
-from .config import MARKETS, MIN_STREAK, season
+from .config import MARKETS, MIN_STREAK, VIEW_MIN_STREAK, season
 from .util import et_date, et_time, log, match_name, now_utc, parse_utc, pool, to_et
 
 
@@ -95,17 +95,20 @@ def build(league, date, lines, source='sharp', prev=None):
             continue
         seq = compute.sequence(league, date, p['aid'], p['mkt'], scheds.get(p['team_id'], []), gls[p['aid']], lines)
         d, n = compute.streak(seq)
-        if n < MIN_STREAK:
+        if n < VIEW_MIN_STREAK:
             continue
         inj = inj_id.get(p['aid']) or inj_nm.get(_n(p['name']))
         status = f"{inj['st']}{' (' + inj['type'].lower() + ')' if inj['type'] else ''}" if inj and inj['st'] and inj['st'] != 'Active' else ''
         today = '@' + ev['home'] if team == ev['away'] else ev['away']
+        opp_id, opp = (ev['home_id'], ev['home']) if team == ev['away'] else (ev['away_id'], ev['away'])
         rows.append([g, p['name'], team, p['pos'], p['mkt'], p['line'], None, None, None, d, n,
                      compute.line_move(p['line'], seq, n), today, compute.chart(seq, n), status, ''])
         fd[f"{p['name']}|{p['mkt']}"] = [p['line'], p['over'], p['under']]
-        # Season average to date, games played, and straight games on the streak's side of tonight's line.
+        # [season average to date, games played, earlier streaks this season, last game vs tonight's opponent].
+        # Pages built before Dec 19, 2026 have a number at [2] (straight games vs tonight's line, dropped).
         sa, gp = compute.season_avg(league, p['mkt'], gls[p['aid']], date)
-        sx[f"{p['name']}|{p['mkt']}"] = [sa, gp, compute.vs_line(seq, p['line'], d)]
+        sx[f"{p['name']}|{p['mkt']}"] = [sa, gp, compute.prev_streaks(seq, n, VIEW_MIN_STREAK),
+                                         compute.last_vs(league, p['mkt'], p['aid'], date, opp_id, opp, seq, gls[p['aid']], lines)]
         ids[f"{p['name']}|{team}"] = p['aid']
     # Keep props of games that already started from the previous build of this slate.
     state = {f"{e['away']}@{e['home']}": e['state'] for e in sb}
@@ -130,12 +133,14 @@ def build(league, date, lines, source='sharp', prev=None):
         'title': f"{league.upper()} prop streaks · {d0.strftime('%a %b')} {d0.day}",
         'league': league, 'slate': date.replace('-', ''), 'date': f"{d0.strftime('%A, %b')} {d0.day}",
         'pulled': f"{pulled.strftime('%b')} {pulled.day}, {et_time(now)} ET", 'season': label, 'espn': {'season': s, 'label': label},
-        'minStreak': MIN_STREAK, 'games': [[f"{e['away']}@{e['home']}", et_time(e['start'])] for e in sb],
+        'minStreak': MIN_STREAK, 'viewMin': VIEW_MIN_STREAK, 'games': [[f"{e['away']}@{e['home']}", et_time(e['start'])] for e in sb],
         'notes': [], 'gameNotes': {}, 'props': rows, 'fd': fd, 'stats': sx, 'ids': ids, 'source': source,
         'freeData': True, 'state': state,
     }
-    info.update(props=len(props), streaks=len(rows))
-    log(f"{league} {date}: {len(props)} props, {len(rows)} streaks of {MIN_STREAK}+, {len(capture)} lines to capture"
+    nk = sum(r[10] >= MIN_STREAK for r in rows)
+    info.update(props=len(props), streaks=nk, short=len(rows) - nk)
+    log(f"{league} {date}: {len(props)} props, {nk} streaks of {MIN_STREAK}+ and {len(rows) - nk} of {VIEW_MIN_STREAK}-{MIN_STREAK - 1}, "
+        f"{len(capture)} lines to capture"
         + (f", {len(info['unmatched'])} unmatched" if info.get('unmatched') else ''))
     return page, capture, info
 

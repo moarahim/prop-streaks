@@ -10,7 +10,7 @@ import os
 
 from . import espn, page as P, picks as PK
 from .compute import clean, stat
-from .config import LEDGER, MIN_STREAK, PICKS_LEDGER
+from .config import LEDGER, MIN_STREAK, PICKS_LEDGER, VIEW_MIN_STREAK
 from .util import log, pool
 
 OLD_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'line', 'streak', 'length', 'pick', 'projection', 'rating', 'edge',
@@ -149,9 +149,12 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
         w.writerows(rows)
     os.replace(tmp, ledger)
     pick_tiles, pick_notes = grade_picks(league, date, page, G, picks_ledger)
-    # Records count only streaks of the current minimum length; shorter ones stay in the file as history.
-    hist = [x for x in csv.DictReader(open(ledger, encoding='utf-8')) if x['league'] == league and not int(x.get('filler') or 0)
-            and int(x['length'] or 0) >= MIN_STREAK]
+    # Records count only streaks of the current minimum length; shorter ones (the page's 2+ view) stay in
+    # the file and get their own tiles, which the page shows only in that view (4th item '2').
+    allh = [x for x in csv.DictReader(open(ledger, encoding='utf-8')) if x['league'] == league and not int(x.get('filler') or 0)]
+    hist = [x for x in allh if int(x['length'] or 0) >= MIN_STREAK]
+    G4 = [x for x in G if int(x['length'] or 0) >= MIN_STREAK]
+    Gs = [x for x in G if int(x['length'] or 0) < MIN_STREAK]
     nights = len({x['date'] for x in hist})
     new = [x for x in hist if x['date'] >= '20261202']
     tiles = pick_tiles + [
@@ -159,8 +162,15 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
         ['Since the switch to free data (Dec 2)', rec(new), 'FanDuel via SharpAPI'],
         ['Line moved 1+ toward the streak, to date', rec([x for x in hist if moved(x)]), ''],
         ['5+ game streaks, to date', rec([x for x in hist if int(x['length'] or 0) >= 5]), ''],
-        ['Tonight', rec(G), 'a win = the streak broke' + extra(G)],
+        ['Tonight', rec(G4), f'{MIN_STREAK}+ game streaks · a win = the streak broke' + extra(G4)],
     ]
+    for n in range(VIEW_MIN_STREAK, MIN_STREAK):
+        gn = [x for x in G if int(x['length'] or 0) == n]
+        hn = [x for x in allh if int(x['length'] or 0) == n]
+        nn = len({x['date'] for x in hn})
+        if gn or hn:
+            tiles += [[f'{n}-game streaks tonight', rec(gn), 'a win = the streak broke' + extra(gn), '2'],
+                      [f'{n}-game streaks, to date', rec(hn), f"{nn} {league.upper()} night{'s' if nn != 1 else ''}", '2']]
     mo, d = page['slate'][4:6], page['slate'][6:]
     fin = {g: sb[g]['score'].replace('-', '–') for g, _ in page['games'] if g not in notfinal and g in sb}
     notes = ['Graded against the last FanDuel line shown on this page before each game started; FanDuel\'s closing line may differ.',
@@ -178,5 +188,5 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
                 title=page.get('title', 'Prop streaks').replace(' · graded', '') + ' · graded')
     out = P.page_path(league, date, graded=True)
     P.write(page, out)
-    log(f'graded {league} {date}: tonight {rec(G, "wl")}; season {tiles[len(pick_tiles)][1]}' + (f'; not final: {notfinal}' if notfinal else ''))
+    log(f'graded {league} {date}: tonight {rec(G4, "wl")} ({MIN_STREAK}+), {rec(Gs, "wl")} (shorter); season {tiles[len(pick_tiles)][1]}' + (f'; not final: {notfinal}' if notfinal else ''))
     return {'pending': len(notfinal), 'rows': len(G)}

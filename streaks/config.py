@@ -14,6 +14,9 @@ TEMPLATE = ROOT / 'streaks' / 'template.html'
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'moarahim/prop-streaks'
 
 MIN_STREAK = 4          # raised from 3 on Dec 3, 2026: 3-game streaks broke 51.1% (NBA), below break-even
+# Shortest streak put on the page at all (Dec 19, 2026). Streaks under MIN_STREAK show only in the page's
+# "2+ streaks" view; they are graded into the ledger, but every record and the default view stay MIN_STREAK+.
+VIEW_MIN_STREAK = 2
 CHART_GAMES = 7          # games shown on each chart (more if the streak is longer, max 10)
 CHART_MAX = 10
 

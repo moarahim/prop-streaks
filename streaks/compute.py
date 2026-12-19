@@ -78,12 +78,49 @@ def season_avg(league, mkt, gl, date):
     return (round(sum(v) / len(v), 2), len(v)) if v else (None, 0)
 
 
-def vs_line(seq, line, d):
-    """Straight games, newest first, whose result landed on side d ('O'/'U') of tonight's line.
-    Stored lines don't matter here; a missed game or a result equal to the line ends it, like the streak."""
-    n = 0
-    for q in seq:
-        if q['res'] is None or not (q['res'] > line if d == 'O' else q['res'] < line):
-            break
-        n += 1
-    return n
+def prev_streaks(seq, n, min_len=2):
+    """Streaks this season before the current one, newest first: [dir, games, first 'MM/DD', last 'MM/DD'].
+
+    Same rules as the current streak: each game against that game's own stored line, and a missed
+    game, a game with no stored line or a push ends a streak. seq[:n] is the current streak, so the
+    walk starts at seq[n], the game that came just before it. Runs shorter than min_len are not streaks."""
+    out, run = [], []
+
+    def close():
+        if len(run) >= min_len:
+            out.append([run[0]['st'], len(run), run[-1]['d'][5:].replace('-', '/'), run[0]['d'][5:].replace('-', '/')])
+        run.clear()
+
+    for q in seq[n:]:
+        if q['st'] not in ('O', 'U'):
+            close()
+            continue
+        if run and q['st'] != run[0]['st']:
+            close()
+        run.append(q)
+    close()
+    return out
+
+
+def last_vs(league, mkt, aid, date, opp_id, opp_abbr, seq, gl, lines):
+    """How the line did in the player's last game this season against tonight's opponent:
+    ['MM/DD', 'BOS' or '@BOS', that game's stored line or None, result, 'O'/'U'/'P' vs that line or None].
+
+    Any team he played for, from the game log's opponent when ESPN gives one there; otherwise from his
+    current team's schedule (seq). Games he missed are skipped. None if he hasn't played them this season."""
+    gl = gl or {}
+    tagged = [v for v in gl.values() if v.get('d') and v.get('opp_id')]
+    if tagged:
+        hits = [v for v in tagged if v['d'] < date and (v['opp_id'] == str(opp_id) or (opp_abbr and v.get('opp') == opp_abbr))]
+        if not hits:
+            return None
+        v = max(hits, key=lambda x: x['d'])
+        d, opp, away, res = v['d'], v.get('opp') or opp_abbr, v.get('at') == '@', clean(stat(league, mkt, v['s']))
+    else:
+        q = next((q for q in seq if q['opp'] == opp_abbr and q['res'] is not None), None)
+        if not q:
+            return None
+        d, opp, away, res = q['d'], q['opp'], not q['home'] and not q['neutral'], q['res']
+    line = lines.line(aid, mkt, d)
+    st = None if line is None else 'O' if res > line else 'U' if res < line else 'P'
+    return [d[5:].replace('-', '/'), ('@' if away else '') + opp, line, res, st]

@@ -8,6 +8,8 @@ Builds the nightly NBA and NFL player-prop streak pages with no SportsLine:
 
 Every verified streak of 4+ games is listed (3-game streaks were dropped on Dec 3, 2026: they broke only 51.1% of the time in the NBA, below the 52.4% break-even), sorted by streak length within each game, games in tip-off order. The bet is always the other side of the streak (over streak = bet the Under).
 
+Since Dec 19, 2026 each page also carries every 2- and 3-game streak. They show only in the **2+ streaks** view (the switch at the left of the filters; the page opens in the 4+ view unless that browser last chose 2+). They are graded into the ledger like the rest, and graded pages show their own 2-game and 3-game tiles in that view, but every record (the index, the season tiles, line move, 5+) still counts only 4+ streaks. The shortest streak on the page is `VIEW_MIN_STREAK` in `streaks/config.py`.
+
 ## Markets
 - NBA: Points, Rebounds, Assists, PTS + REB, PTS + AST, REB + AST, PTS + AST + REB.
 - NFL: Receiving Yards, Receptions, Rushing Yards, Passing Yards, Pass TDs, Rush + Rec Yards.
@@ -50,10 +52,11 @@ GitHub's scheduler hasn't started any scheduled runs for this repo so far (Dec 2
 
 ## On each card
 - **Season avg**: the player's average for that prop over every regular-season game he played before tonight (any team), with the game count.
-- **Vs tonight's line**: how many straight games, newest first, landed on the streak's side of tonight's line. It can be shorter than the streak when the line moved (0 means last game already beat tonight's line). A missed game or a result equal to tonight's line ends it.
+- **Last vs**: the player's last game this season against tonight's opponent (with any team, games he missed skipped): the result, that game's FanDuel line and whether it went Over or Under. "No line on file" when that game has no stored line; "none this season" when they haven't met. Only this season, since stored lines start with it.
+- **Earlier streaks**: this season's streaks of 2+ games before the current one, newest first (O5 = five straight Overs), each game against its own FanDuel line with the same rules as the streak itself: a missed game, a push or a game with no stored line ends one. The streak's own side is in bold, with the longest earlier one on that side; "none" if there wasn't one. (This replaced "Vs tonight's line" on Dec 19, 2026, which counted the current streak against tonight's line.)
 
 ## Favorites and saved picks
-- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, season average, injury status). **★ Favorites** in the filters shows only those cards. Favorites are kept in that browser (per league and night).
+- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak with the longest earlier one on its side, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, season average, last game vs tonight's opponent, injury status). **★ Favorites** in the filters shows only those cards, in either view. Favorites are kept in that browser (per league and night).
 - Tick **Final** on the ones you're betting and press **Save final picks**. That opens a prefilled GitHub issue (`Picks NBA YYYY-MM-DD`); tap **Submit new issue**. The `save picks` workflow (`.github/workflows/picks.yml`) stores them in `data/picks/`, marks them on the page, comments and closes the issue. Saving again replaces that night's picks.
 - Only issues opened by the repo owner are processed. The issue text is parsed as JSON and every pick must match a prop on that night's page with the bet against the streak.
 - The next morning's grade scores them at the **line and price saved with them** (1 unit each, −110 if no price), writes `data/picks-ledger.csv`, and shows the record and units on the graded page and the index. Picks saved after their game started are graded but flagged late.

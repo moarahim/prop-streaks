@@ -111,7 +111,8 @@ def roster(league, team_id):
 
 
 def gamelog(league, aid, date):
-    """{event_id: {'d': ET date, 's': {stat: value}}} for the regular season of `date`'s season."""
+    """{event_id: {'d': ET date, 's': {stat: value}, 'opp_id', 'opp', 'at'}} for the regular season of
+    `date`'s season. opp_id / opp (abbreviation) / at ('@' or 'vs') are '' when ESPN leaves them out."""
     s, label = season(league, date)
     g = _get(f'{web(league)}/athletes/{aid}/gamelog?season={s}')
     if g is None:
@@ -124,7 +125,9 @@ def gamelog(league, aid, date):
             for e in c.get('events', []) or []:
                 ev = g.get('events', {}).get(e['eventId'])
                 stats = dict(zip(nm, e.get('stats', [])))
-                out[e['eventId']] = {'d': et_date(ev['gameDate']) if ev else None, 's': stats}
+                op = (ev or {}).get('opponent') or {}
+                out[e['eventId']] = {'d': et_date(ev['gameDate']) if ev else None, 's': stats, 'opp_id': str(op.get('id') or ''),
+                                     'opp': op.get('abbreviation') or '', 'at': (ev or {}).get('atVs') or ''}
     return out
 
 
