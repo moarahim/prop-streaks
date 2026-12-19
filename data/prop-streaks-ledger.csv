@@ -1074,3 +1074,61 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261217,nba,POR@IND,Pascal Siakam,IND,REB + AST,8.5,U,4,,,,,-0.5,,,,,4,36,held,,-115,-111
 20261217,nba,POR@IND,Pascal Siakam,IND,Rebounds,5.5,U,4,,,,,-0.5,,,,,1,36,held,,+112,-142
 20261217,nfl,SF@LAC,George Kittle,SF,Receptions,4.5,U,4,,,,,0.25,,,,,4,,held,,+120,-160
+20261218,nba,CHI@SA,Isaac Okoro,CHI,PTS + AST,9.5,O,4,,,,,-0.25,,,,,19,35,held,,+102,-136
+20261218,nba,CHI@SA,Isaac Okoro,CHI,PTS + AST + REB,12.5,O,4,,,,,-0.25,,,,,20,35,held,,+104,-132
+20261218,nba,CHI@SA,Isaac Okoro,CHI,PTS + REB,10.5,O,4,,,,,-0.25,,,,,15,35,held,,-104,-122
+20261218,nba,CHI@SA,Isaac Okoro,CHI,Points,7.5,O,4,,,,,-0.5,,,,,14,35,held,,-106,-120
+20261218,nba,CHI@SA,Jalen Smith,CHI,REB + AST,9.5,O,4,,,,,0.25,,,,,5,28,hit,,-102,-125
+20261218,nba,CHI@SA,Julian Champagnie,SA,Points,9.5,U,7,,,,,-0.86,,,,,14,31,hit,,-132,+104
+20261218,nba,CLE@DET,Peyton Watson,CLE,PTS + AST + REB,14.5,U,4,,,,,-3.0,,,,,20,30,hit,,+100,-128
+20261218,nba,CLE@DET,Peyton Watson,CLE,PTS + REB,12.5,U,4,,,,,-3.0,,,,,20,30,hit,,-113,-113
+20261218,nba,CLE@DET,Peyton Watson,CLE,Points,8.5,U,4,,,,,-2.25,,,,,17,30,hit,,-125,-102
+20261218,nba,GS@TOR,Brandin Podziemski,GS,Assists,3.5,O,4,,,,,0.0,,,,,4,37,held,,-136,+106
+20261218,nba,GS@TOR,Gui Santos,GS,Rebounds,4.5,U,4,,,,,0.25,,,,,4,27,held,,+122,-156
+20261218,nba,GS@TOR,Immanuel Quickley,TOR,Points,18.5,U,5,,,,,1.8,,,,,30,38,hit,,-122,-104
+20261218,nba,GS@TOR,Immanuel Quickley,TOR,Rebounds,4.5,O,5,,,,,1.0,,,,,1,38,hit,,+124,-158
+20261218,nba,HOU@MEM,Cedric Coward,MEM,PTS + AST,24.5,O,4,,,,,2.25,,,,,11,24,hit,,-112,-118
+20261218,nba,HOU@MEM,Cedric Coward,MEM,PTS + AST + REB,32.5,O,4,,,,,2.25,,,,,16,24,hit,,-104,-122
+20261218,nba,HOU@MEM,Cedric Coward,MEM,PTS + REB,27.5,O,4,,,,,1.25,,,,,16,24,hit,,-125,-102
+20261218,nba,HOU@MEM,Cedric Coward,MEM,Points,20.5,O,4,,,,,2.25,,,,,11,24,hit,,-104,-122
+20261218,nba,HOU@MEM,Cedric Coward,MEM,REB + AST,11.5,O,4,,,,,0.25,,,,,5,24,hit,,-108,-118
+20261218,nba,HOU@MEM,Marcus Smart,HOU,Assists,2.5,O,4,,,,,-0.25,,,,,3,23,held,,+112,-142
+20261218,nba,LAC@MIA,Brook Lopez,LAC,PTS + REB,13.5,U,4,,,,,-1.5,,,,,11,18,held,,-125,-102
+20261218,nba,LAC@MIA,Brook Lopez,LAC,Points,9.5,U,4,,,,,-0.75,,,,,9,18,held,,-104,-122
+20261218,nba,LAC@MIA,Giannis Antetokounmpo,MIA,PTS + REB,40.5,U,4,,,,,-0.25,,,,,44,32,hit,,-108,-120
+20261218,nba,LAC@MIA,Giannis Antetokounmpo,MIA,Points,27.5,U,4,,,,,-0.75,,,,,30,32,hit,,-115,-111
+20261218,nba,LAL@MIN,Austin Reaves,LAL,PTS + AST,30.5,O,4,,,,,-1.0,,,,,43,38,held,,-108,-122
+20261218,nba,LAL@MIN,Austin Reaves,LAL,PTS + AST + REB,34.5,O,4,,,,,-1.25,,,,,50,38,held,,-113,-113
+20261218,nba,LAL@MIN,Austin Reaves,LAL,PTS + REB,29.5,O,4,,,,,-1.0,,,,,42,38,held,,-102,-125
+20261218,nba,LAL@MIN,Austin Reaves,LAL,Points,24.5,O,4,,,,,-1.25,,,,,35,38,held,,-120,-106
+20261218,nba,LAL@MIN,Ayo Dosunmu,MIN,PTS + REB,23.5,O,4,,,,,1.5,,,,,20,39,hit,,-111,-115
+20261218,nba,LAL@MIN,Jaden McDaniels,MIN,Assists,3.5,O,4,,,,,0.0,,,,,4,39,held,,-132,+104
+20261218,nba,LAL@MIN,Jonathan Kuminga,MIN,REB + AST,7.5,U,5,,,,,-0.6,,,,,8,37,hit,,-111,-115
+20261218,nba,LAL@MIN,Walker Kessler,LAL,PTS + REB,21.5,U,5,,,,,-2.8,,,,,20,30,held,,-120,-106
+20261218,nba,LAL@MIN,Walker Kessler,LAL,Points,10.5,U,9,,,,,-2.0,,,,,12,30,hit,,-120,-106
+20261218,nba,NY@WSH,Kyshawn George,WSH,PTS + AST,21.5,U,4,,,,,1.5,,,,,24,34,hit,,-106,-125
+20261218,nba,OKC@CHA,Aday Mara,OKC,PTS + REB,18.5,O,5,,,,,0.6,,,,,10,26,hit,,-115,-111
+20261218,nba,OKC@CHA,Brandon Miller,CHA,REB + AST,8.5,O,4,,,,,1.25,,,,,9,17,held,,+112,-142
+20261218,nba,OKC@CHA,Jared McCain,OKC,Points,14.5,O,4,,,,,0.25,,,,,23,31,held,,+106,-136
+20261218,nba,OKC@CHA,Moussa Diabate,CHA,Points,8.5,O,6,,,,,0.17,,,,,7,16,hit,,-113,-113
+20261218,nba,OKC@CHA,Shai Gilgeous-Alexander,OKC,PTS + AST + REB,40.5,U,4,,,,,-0.5,,,,,26,35,held,,-115,-111
+20261218,nba,OKC@CHA,Shai Gilgeous-Alexander,OKC,PTS + REB,35.5,U,4,,,,,0.75,,,,,22,35,held,,-111,-115
+20261218,nba,ORL@BKN,Goga Bitadze,ORL,PTS + REB,19.5,O,5,,,,,4.2,,,,,23,34,held,,-115,-111
+20261218,nba,ORL@BKN,Julius Randle,BKN,Assists,3.5,U,5,,,,,-0.6,,,,,3,37,held,,-162,+126
+20261218,nba,ORL@BKN,Julius Randle,BKN,PTS + AST + REB,32.5,O,6,,,,,0.33,,,,,36,37,held,,-104,-122
+20261218,nba,ORL@BKN,Julius Randle,BKN,PTS + REB,28.5,O,5,,,,,0.2,,,,,33,37,held,,-102,-125
+20261218,nba,ORL@BKN,Julius Randle,BKN,Points,21.5,O,5,,,,,-0.2,,,,,24,37,held,,-115,-111
+20261218,nba,ORL@BKN,Mikel Brown Jr.,BKN,PTS + AST,19.5,O,4,,,,,0.0,,,,,24,32,held,,-130,-102
+20261218,nba,ORL@BKN,Mikel Brown Jr.,BKN,PTS + AST + REB,22.5,O,4,,,,,0.5,,,,,26,32,held,,-113,-113
+20261218,nba,ORL@BKN,Mikel Brown Jr.,BKN,PTS + REB,18.5,O,4,,,,,0.75,,,,,22,32,held,,-111,-115
+20261218,nba,ORL@BKN,Mikel Brown Jr.,BKN,Points,15.5,O,4,,,,,0.25,,,,,20,32,held,,-128,+100
+20261218,nba,PHX@MIL,Kel'el Ware,MIL,PTS + REB,24.5,U,5,,,,,0.6,,,,,35,36,hit,,-115,-111
+20261218,nba,PHX@MIL,Kel'el Ware,MIL,Points,14.5,U,5,,,,,0.8,,,,,27,36,hit,,-113,-113
+20261218,nba,PHX@MIL,Kel'el Ware,MIL,Rebounds,10.5,U,5,,,,,0.4,,,,,8,36,held,,+116,-148
+20261218,nba,PHX@MIL,Ryan Rollins,MIL,REB + AST,9.5,U,4,,,,,0.5,,,,,12,33,hit,,+106,-136
+20261218,nba,PHX@MIL,Ryan Rollins,MIL,Rebounds,4.5,U,4,,,,,0.5,,,,,5,33,hit,,+112,-142
+20261218,nba,SAC@NO,Domantas Sabonis,SAC,Assists,3.5,U,4,,,,,-1.0,,,,,3,37,held,,-138,+108
+20261218,nba,SAC@NO,Domantas Sabonis,SAC,PTS + AST,16.5,U,4,,,,,-1.75,,,,,25,37,hit,,-118,-114
+20261218,nba,SAC@NO,Domantas Sabonis,SAC,PTS + AST + REB,28.5,U,4,,,,,-1.25,,,,,44,37,hit,,-106,-120
+20261218,nba,SAC@NO,Domantas Sabonis,SAC,PTS + REB,24.5,U,4,,,,,-0.5,,,,,41,37,hit,,-104,-122
+20261218,nba,SAC@NO,Zion Williamson,NO,Rebounds,5.5,U,4,,,,,0.0,,,,,6,36,hit,,-136,+106
