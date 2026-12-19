@@ -89,6 +89,7 @@ tr.stk td{background:var(--wash)}
 #summary{margin:4px 0 14px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.tile .l{font-size:12px;color:var(--muted)}.tile .v{font-size:20px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}.tile .s{font-size:12px;color:var(--ink2);margin-top:2px}
 .sx{display:flex;flex-wrap:wrap;gap:1px 12px;margin-top:3px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}.sx b{color:var(--ink);font-weight:650}.sx .lg{color:var(--muted)}
+.sx .ps{color:var(--muted)}.sx .ps.same{color:var(--ink);font-weight:650}.sx .O{color:var(--over)}.sx .U{color:var(--under)}
 .fdp{margin-top:3px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.fdp b{color:var(--ink);font-weight:650}.fdp .lbl{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#1468d6;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}.fdp .bet{font-size:11px;color:var(--muted);margin-left:4px}
 .src{margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:8px;background:var(--surface);font-size:12.5px;color:var(--ink2)}.src b{color:var(--ink)}
 .nav{font-size:12.5px;margin:0 0 8px}.nav a{color:var(--over)}
@@ -102,7 +103,7 @@ tr.stk td{background:var(--wash)}
 #favs{margin:4px 0 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
 #favs h2{font-size:15px;font-weight:650;margin:0 0 2px}#favs .fs{font-size:12.5px;color:var(--ink2);margin:0 0 8px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
-.ft{min-width:640px;font-size:12.5px}.ft td,.ft th{vertical-align:top;padding:5px 6px}.ft td:nth-child(2),.ft th:nth-child(2){text-align:left}
+.ft{min-width:720px;font-size:12.5px}.ft td,.ft th{vertical-align:top;padding:5px 6px}.ft td:nth-child(2),.ft th:nth-child(2){text-align:left}
 .ft td:first-child,.ft th:first-child{text-align:center;width:44px}.ft .pl{font-weight:650;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--grid);text-underline-offset:2px}
 .ft .sm{display:block;color:var(--muted);font-size:11.5px;font-weight:400}.ft input{width:18px;height:18px;accent-color:var(--warn)}
 .ft .w{color:var(--good-ink);font-weight:650}.ft .l{color:var(--bad-ink);font-weight:650}
@@ -134,9 +135,12 @@ tr.stk td{background:var(--wash)}
     <span><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" rx="2" fill="var(--under-wash)"/></svg>Under streak (rebound watch)</span>
     <span><svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg>Played, no FanDuel line on file</span>
     <span><svg width="14" height="12" aria-hidden="true"><rect width="5" height="12" rx="2" fill="var(--moved)"/><rect x="5" width="9" height="12" rx="2" fill="var(--moved-wash)"/></svg>Line move 1+: tonight's line is 1+ past the streak's average line, in the streak's direction.</span>
-    <span>Season avg: every game he played this season before tonight. Vs tonight's line: straight games on the streak's side of tonight's line (a missed game or a push ends it).</span>
+    <span>Season avg: every game he played this season before tonight. Earlier streaks: this season's streaks of 2+ games before the current one, newest first, each game against its own FanDuel line (a missed game, a push or a game with no line ends one); the streak's own side in bold. Last vs: the player's last game this season against tonight's opponent, and how it did against that game's FanDuel line.</span>
   </div>
   <div class="filters" role="toolbar" aria-label="Filters">
+    <div class="seg" id="f-view" aria-label="Streak length" hidden>
+      <button data-v="main" aria-pressed="true" id="f-view-main"></button><button data-v="all" aria-pressed="false" id="f-view-all"></button>
+    </div>
     <div class="seg" id="f-win" aria-label="Kickoff"></div>
     <div class="seg" id="f-type" aria-label="Streak type">
       <button data-v="all" aria-pressed="true">All</button><button data-v="O" aria-pressed="false">Over streaks</button><button data-v="U" aria-pressed="false">Under streaks</button>
@@ -154,7 +158,7 @@ tr.stk td{background:var(--wash)}
   <main id="list"></main>
 </div>
 <script>
-const PAGE = {"title":"NFL prop streaks · Sat Dec 19","league":"nfl","slate":"20261219","date":"Saturday, Dec 19","pulled":"Dec 19, 2:38 PM ET","season":"2026","espn":{"season":2026,"label":"2026"},"minStreak":4,"games":[["SEA@PHI","5:00 PM"],["CHI@BUF","8:20 PM"]],"notes":[],"gameNotes":{},"props":[["SEA@PHI","Saquon Barkley","PHI","RB","Receptions",0.5,null,null,null,"U",7,-1.29,"SEA",[["10/18","CAR",null,null],["10/26","DAL",2.5,2],["11/01","@WSH",2.5,1],["11/08","NYG",1.5,0],["11/22","PIT",1.5,0],["11/26","@DAL",1.5,0],["12/06","@ARI",1.5,1],["12/13","IND",1.5,1]],"",""],["SEA@PHI","Joe Milton III","PHI","QB","Rushing Yards",18.5,null,null,null,"U",4,-9.25,"SEA",[["10/26","DAL",null,null],["11/01","@WSH",null,null],["11/08","NYG",25.5,64],["11/22","PIT",34.5,7],["11/26","@DAL",31.5,15],["12/06","@ARI",25.5,-4],["12/13","IND",19.5,12]],"",""],["CHI@BUF","Rome Odunze","CHI","WR","Receptions",4.5,null,null,null,"O",12,1.42,"@BUF",[["10/04","NYJ",2.5,6],["10/11","@GB",2.5,3],["10/18","@ATL",2.5,3],["10/22","NE",3.5,4],["11/02","@SEA",3.5,4],["11/08","TB",3.5,4],["11/22","NO",3.5,4],["11/26","@DET",3.5,6],["12/06","JAX",3.5,5],["12/13","@MIA",3.5,4]],"",""],["CHI@BUF","Caleb Williams","CHI","QB","Pass TDs",1.5,null,null,null,"O",5,0.0,"@BUF",[["10/22","NE",1.5,2],["11/02","@SEA",1.5,1],["11/08","TB",1.5,2],["11/22","NO",1.5,2],["11/26","@DET",1.5,2],["12/06","JAX",1.5,3],["12/13","@MIA",1.5,2]],"",""]],"fd":{"Saquon Barkley|Receptions":[0.5,"-270","+194"],"Joe Milton III|Rushing Yards":[18.5,"-113","-113"],"Caleb Williams|Pass TDs":[1.5,"-152","+112"],"Rome Odunze|Receptions":[4.5,"-102","-130"]},"stats":{"Saquon Barkley|Receptions":[0.82,11,0],"Joe Milton III|Rushing Yards":[18.8,5,4],"Caleb Williams|Pass TDs":[1.7,10,5],"Rome Odunze|Receptions":[3.92,13,0]},"ids":{"Saquon Barkley|PHI":"3929630","Joe Milton III|PHI":"4360698","Caleb Williams|CHI":"4431611","Rome Odunze|CHI":"4431299"},"source":"sharp","freeData":true,"state":{"SEA@PHI":"pre","CHI@BUF":"pre"},"repo":"moarahim/prop-streaks"};
+const PAGE = {"title":"NFL prop streaks · Sat Dec 19","league":"nfl","slate":"20261219","date":"Saturday, Dec 19","pulled":"Dec 19, 4:02 PM ET","season":"2026","espn":{"season":2026,"label":"2026"},"minStreak":4,"viewMin":2,"games":[["SEA@PHI","5:00 PM"],["CHI@BUF","8:20 PM"]],"notes":[],"gameNotes":{},"props":[["SEA@PHI","Saquon Barkley","PHI","RB","Receptions",0.5,null,null,null,"U",7,-1.29,"SEA",[["10/18","CAR",null,null],["10/26","DAL",2.5,2],["11/01","@WSH",2.5,1],["11/08","NYG",1.5,0],["11/22","PIT",1.5,0],["11/26","@DAL",1.5,0],["12/06","@ARI",1.5,1],["12/13","IND",1.5,1]],"",""],["SEA@PHI","Joe Milton III","PHI","QB","Rushing Yards",18.5,null,null,null,"U",4,-9.25,"SEA",[["10/26","DAL",null,null],["11/01","@WSH",null,null],["11/08","NYG",25.5,64],["11/22","PIT",34.5,7],["11/26","@DAL",31.5,15],["12/06","@ARI",25.5,-4],["12/13","IND",19.5,12]],"",""],["SEA@PHI","AJ Barner","SEA","TE","Receptions",2.5,null,null,null,"U",2,0.0,"@PHI",[["10/25","KC",2.5,4],["11/02","CHI",3.5,2],["11/08","ARI",2.5,2],["11/15","@LV",2.5,3],["11/29","@SF",2.5,4],["12/07","DAL",2.5,1],["12/13","NYG",2.5,1]],"",""],["SEA@PHI","Cooper Kupp","SEA","WR","Receiving Yards",16.5,null,null,null,"U",2,-5.5,"@PHI",[["10/25","KC",24.5,20],["11/02","CHI",29.5,7],["11/08","ARI",24.5,32],["11/15","@LV",18.5,34],["11/29","@SF",20.5,38],["12/07","DAL",24.5,12],["12/13","NYG",19.5,2]],"",""],["SEA@PHI","Cooper Kupp","SEA","WR","Receptions",1.5,null,null,null,"U",2,-1.0,"@PHI",[["10/25","KC",2.5,2],["11/02","CHI",2.5,1],["11/08","ARI",2.5,3],["11/15","@LV",1.5,1],["11/29","@SF",2.5,4],["12/07","DAL",2.5,1],["12/13","NYG",2.5,1]],"",""],["SEA@PHI","DeVonta Smith","PHI","WR","Receiving Yards",59.5,null,null,null,"U",2,-11.0,"SEA",[["10/26","DAL",null,null],["11/01","@WSH",null,null],["11/08","NYG",null,null],["11/22","PIT",53.5,41],["11/26","@DAL",66.5,200],["12/06","@ARI",71.5,60],["12/13","IND",69.5,0]],"",""],["SEA@PHI","DeVonta Smith","PHI","WR","Receptions",5.5,null,null,null,"U",2,0.0,"SEA",[["10/26","DAL",null,null],["11/01","@WSH",null,null],["11/08","NYG",null,null],["11/22","PIT",4.5,5],["11/26","@DAL",5.5,11],["12/06","@ARI",5.5,4],["12/13","IND",5.5,0]],"",""],["SEA@PHI","Emanuel Wilson","SEA","RB","Rushing Yards",37.5,null,null,null,"O",2,15.0,"@PHI",[["10/25","KC",51.5,100],["11/02","CHI",19.5,0],["11/08","ARI",null,null],["11/15","@LV",null,null],["11/29","@SF",null,null],["12/07","DAL",20.5,87],["12/13","NYG",24.5,72]],"",""],["SEA@PHI","Joe Milton III","PHI","QB","Passing Yards",163.5,null,null,null,"U",2,-46.0,"SEA",[["10/26","DAL",null,null],["11/01","@WSH",null,null],["11/08","NYG",184.5,169],["11/22","PIT",184.5,141],["11/26","@DAL",200.5,331],["12/06","@ARI",210.5,155],["12/13","IND",208.5,69]],"",""],["SEA@PHI","Rashid Shaheed","SEA","WR","Receptions",1.5,null,null,null,"O",2,0.0,"@PHI",[["10/25","KC",2.5,2],["11/02","CHI",null,null],["11/08","ARI",null,null],["11/15","@LV",1.5,1],["11/29","@SF",1.5,0],["12/07","DAL",1.5,2],["12/13","NYG",1.5,2]],"",""],["SEA@PHI","Saquon Barkley","PHI","RB","Receiving Yards",4.5,null,null,null,"O",2,-1.5,"SEA",[["10/26","DAL",13.5,9],["11/01","@WSH",12.5,24],["11/08","NYG",9.5,0],["11/22","PIT",9.5,0],["11/26","@DAL",7.5,0],["12/06","@ARI",5.5,8],["12/13","IND",6.5,8]],"",""],["SEA@PHI","Tory Horton","SEA","WR","Receiving Yards",0.5,null,null,null,"U",2,-5.0,"@PHI",[["10/25","KC",null,0],["11/02","CHI",null,26],["11/08","ARI",null,22],["11/15","@LV",null,0],["11/29","@SF",null,0],["12/07","DAL",6.5,0],["12/13","NYG",4.5,0]],"",""],["SEA@PHI","Zach Charbonnet","SEA","RB","Receiving Yards",10.5,null,null,null,"O",2,-2.5,"@PHI",[["10/25","KC",null,null],["11/02","CHI",null,6],["11/08","ARI",null,9],["11/15","@LV",null,0],["11/29","@SF",null,12],["12/07","DAL",13.5,14],["12/13","NYG",12.5,24]],"",""],["SEA@PHI","Zach Charbonnet","SEA","RB","Receptions",1.5,null,null,null,"U",2,-1.0,"@PHI",[["10/25","KC",null,null],["11/02","CHI",1.5,3],["11/08","ARI",1.5,1],["11/15","@LV",1.5,0],["11/29","@SF",1.5,3],["12/07","DAL",2.5,2],["12/13","NYG",2.5,2]],"",""],["CHI@BUF","Rome Odunze","CHI","WR","Receptions",4.5,null,null,null,"O",12,1.42,"@BUF",[["10/04","NYJ",2.5,6],["10/11","@GB",2.5,3],["10/18","@ATL",2.5,3],["10/22","NE",3.5,4],["11/02","@SEA",3.5,4],["11/08","TB",3.5,4],["11/22","NO",3.5,4],["11/26","@DET",3.5,6],["12/06","JAX",3.5,5],["12/13","@MIA",3.5,4]],"",""],["CHI@BUF","Caleb Williams","CHI","QB","Pass TDs",1.5,null,null,null,"O",5,0.0,"@BUF",[["10/22","NE",1.5,2],["11/02","@SEA",1.5,1],["11/08","TB",1.5,2],["11/22","NO",1.5,2],["11/26","@DET",1.5,2],["12/06","JAX",1.5,3],["12/13","@MIA",1.5,2]],"",""],["CHI@BUF","James Cook III","BUF","RB","Receiving Yards",8.5,null,null,null,"O",3,1.33,"CHI",[["11/01","BAL",9.5,21],["11/09","@MIN",9.5,0],["11/15","@NYJ",7.5,0],["11/22","MIA",8.5,3],["11/26","KC",7.5,8],["12/06","@NE",7.5,10],["12/13","@GB",6.5,21]],"",""],["CHI@BUF","Josh Allen","BUF","QB","Rushing Yards",40.5,null,null,null,"O",3,8.67,"CHI",[["11/01","BAL",36.5,30],["11/09","@MIN",31.5,15],["11/15","@NYJ",28.5,5],["11/22","MIA",22.5,0],["11/26","KC",38.5,43],["12/06","@NE",25.5,70],["12/13","@GB",31.5,49]],"",""],["CHI@BUF","Kyle Monangai","CHI","RB","Receiving Yards",7.5,null,null,null,"O",3,1.33,"@BUF",[["10/22","NE",null,null],["11/02","@SEA",null,null],["11/08","TB",null,null],["11/22","NO",5.5,0],["11/26","@DET",4.5,14],["12/06","JAX",4.5,13],["12/13","@MIA",9.5,10]],"",""],["CHI@BUF","Rome Odunze","CHI","WR","Receiving Yards",62.5,null,null,null,"O",3,12.67,"@BUF",[["10/22","NE",44.5,69],["11/02","@SEA",38.5,87],["11/08","TB",48.5,60],["11/22","NO",45.5,45],["11/26","@DET",48.5,87],["12/06","JAX",49.5,129],["12/13","@MIA",51.5,63]],"",""],["CHI@BUF","Ty Johnson","BUF","RB","Receiving Yards",14.5,null,null,null,"U",3,-2.33,"CHI",[["11/01","BAL",14.5,19],["11/09","@MIN",14.5,36],["11/15","@NYJ",14.5,4],["11/22","MIA",13.5,55],["11/26","KC",16.5,12],["12/06","@NE",18.5,11],["12/13","@GB",15.5,0]],"",""],["CHI@BUF","Ty Johnson","BUF","RB","Receptions",1.5,null,null,null,"U",3,-1.0,"CHI",[["11/01","BAL",2.5,3],["11/09","@MIN",1.5,2],["11/15","@NYJ",1.5,1],["11/22","MIA",1.5,7],["11/26","KC",2.5,2],["12/06","@NE",2.5,1],["12/13","@GB",2.5,1]],"",""],["CHI@BUF","DJ Moore","BUF","WR","Receptions",4.5,null,null,null,"O",2,0.5,"CHI",[["11/01","BAL",4.5,4],["11/09","@MIN",3.5,3],["11/15","@NYJ",3.5,4],["11/22","MIA",3.5,8],["11/26","KC",3.5,2],["12/06","@NE",3.5,4],["12/13","@GB",4.5,7]],"",""],["CHI@BUF","Dalton Kincaid","BUF","TE","Receiving Yards",39.5,null,null,null,"O",2,4.0,"CHI",[["11/01","BAL",43.5,86],["11/09","@MIN",39.5,28],["11/15","@NYJ",41.5,58],["11/22","MIA",null,null],["11/26","KC",33.5,13],["12/06","@NE",36.5,41],["12/13","@GB",34.5,38]],"",""],["CHI@BUF","Dalton Kincaid","BUF","TE","Receptions",3.5,null,null,null,"O",2,0.5,"CHI",[["11/01","BAL",3.5,4],["11/09","@MIN",3.5,3],["11/15","@NYJ",3.5,2],["11/22","MIA",null,null],["11/26","KC",3.5,2],["12/06","@NE",3.5,4],["12/13","@GB",2.5,4]],"",""],["CHI@BUF","James Cook III","BUF","RB","Receptions",1.5,null,null,null,"O",2,0.0,"CHI",[["11/01","BAL",1.5,2],["11/09","@MIN",1.5,0],["11/15","@NYJ",1.5,0],["11/22","MIA",1.5,2],["11/26","KC",1.5,1],["12/06","@NE",1.5,2],["12/13","@GB",1.5,3]],"",""],["CHI@BUF","Josh Allen","BUF","QB","Pass TDs",1.5,null,null,null,"O",2,0.0,"CHI",[["11/01","BAL",1.5,2],["11/09","@MIN",1.5,1],["11/15","@NYJ",1.5,1],["11/22","MIA",1.5,1],["11/26","KC",1.5,0],["12/06","@NE",1.5,2],["12/13","@GB",1.5,4]],"",""],["CHI@BUF","Khalil Shakir","BUF","WR","Receiving Yards",55.5,null,null,null,"O",2,15.0,"CHI",[["11/01","BAL",41.5,64],["11/09","@MIN",39.5,58],["11/15","@NYJ",43.5,26],["11/22","MIA",37.5,101],["11/26","KC",36.5,33],["12/06","@NE",39.5,90],["12/13","@GB",41.5,68]],"",""],["CHI@BUF","Khalil Shakir","BUF","WR","Receptions",4.5,null,null,null,"O",2,1.0,"CHI",[["11/01","BAL",3.5,5],["11/09","@MIN",3.5,4],["11/15","@NYJ",3.5,2],["11/22","MIA",3.5,5],["11/26","KC",3.5,3],["12/06","@NE",3.5,5],["12/13","@GB",3.5,9]],"",""],["CHI@BUF","Kyle Monangai","CHI","RB","Receptions",1.5,null,null,null,"U",2,0.0,"@BUF",[["10/22","NE",null,null],["11/02","@SEA",null,null],["11/08","TB",null,null],["11/22","NO",0.5,0],["11/26","@DET",0.5,1],["12/06","JAX",1.5,1],["12/13","@MIA",1.5,1]],"",""],["CHI@BUF","Kyle Monangai","CHI","RB","Rush + Rec Yards",49.5,null,null,null,"O",2,-15.5,"@BUF",[["10/22","NE",null,null],["11/02","@SEA",null,null],["11/08","TB",null,null],["11/22","NO",null,18],["11/26","@DET",null,29],["12/06","JAX",39.5,68],["12/13","@MIA",90.5,92]],"",""],["CHI@BUF","Kyle Monangai","CHI","RB","Rushing Yards",38.5,null,null,null,"O",2,-15.5,"@BUF",[["10/22","NE",null,null],["11/02","@SEA",null,null],["11/08","TB",null,null],["11/22","NO",44.5,18],["11/26","@DET",33.5,15],["12/06","JAX",31.5,55],["12/13","@MIA",76.5,82]],"",""],["CHI@BUF","Sam Roush","CHI","TE","Receptions",2.5,null,null,null,"U",2,0.5,"@BUF",[["10/22","NE",null,0],["11/02","@SEA",null,0],["11/08","TB",null,2],["11/22","NO",null,1],["11/26","@DET",null,5],["12/06","JAX",2.5,0],["12/13","@MIA",1.5,1]],"",""]],"fd":{"Joe Milton III|Passing Yards":[163.5,"-113","-113"],"Zach Charbonnet|Receiving Yards":[10.5,"-113","-113"],"Cooper Kupp|Receiving Yards":[16.5,"-113","-113"],"Tory Horton|Receiving Yards":[0.5,"-102","-125"],"Saquon Barkley|Receiving Yards":[4.5,"-115","-111"],"DeVonta Smith|Receiving Yards":[59.5,"-113","-113"],"AJ Barner|Receptions":[2.5,"+112","-148"],"Rashid Shaheed|Receptions":[1.5,"-146","+112"],"Saquon Barkley|Receptions":[0.5,"-270","+194"],"DeVonta Smith|Receptions":[5.5,"+124","-166"],"Cooper Kupp|Receptions":[1.5,"-138","+104"],"Zach Charbonnet|Receptions":[1.5,"-168","+140"],"Joe Milton III|Rushing Yards":[18.5,"-113","-113"],"Emanuel Wilson|Rushing Yards":[37.5,"-113","-113"],"Josh Allen|Pass TDs":[1.5,"-122","-106"],"Caleb Williams|Pass TDs":[1.5,"-152","+112"],"Dalton Kincaid|Receiving Yards":[39.5,"-113","-113"],"James Cook III|Receiving Yards":[8.5,"-113","-113"],"Rome Odunze|Receiving Yards":[62.5,"-113","-113"],"Kyle Monangai|Receiving Yards":[7.5,"-102","-125"],"Khalil Shakir|Receiving Yards":[55.5,"-113","-113"],"Ty Johnson|Receiving Yards":[14.5,"-113","-113"],"Dalton Kincaid|Receptions":[3.5,"+102","-130"],"Rome Odunze|Receptions":[4.5,"-102","-130"],"Sam Roush|Receptions":[2.5,"+106","-140"],"DJ Moore|Receptions":[4.5,"+108","-136"],"Kyle Monangai|Receptions":[1.5,"+134","-180"],"Ty Johnson|Receptions":[1.5,"-146","+118"],"Khalil Shakir|Receptions":[4.5,"-108","-122"],"James Cook III|Receptions":[1.5,"-102","-130"],"Kyle Monangai|Rush + Rec Yards":[49.5,"-113","-113"],"Josh Allen|Rushing Yards":[40.5,"-113","-113"],"Kyle Monangai|Rushing Yards":[38.5,"-113","-113"]},"stats":{"Joe Milton III|Passing Yards":[173.0,5,[["U",2,"11/08","11/22"]],null],"Zach Charbonnet|Receiving Yards":[10.83,6,[],null],"Cooper Kupp|Receiving Yards":[24.92,13,[["O",3,"11/08","11/29"],["U",2,"10/25","11/02"],["U",2,"10/04","10/11"]],null],"Tory Horton|Receiving Yards":[9.58,12,[],null],"Saquon Barkley|Receiving Yards":[5.18,11,[["U",3,"11/08","11/26"],["U",2,"09/28","10/04"]],null],"DeVonta Smith|Receiving Yards":[76.38,8,[],null],"AJ Barner|Receptions":[2.46,13,[["O",2,"11/15","11/29"],["U",2,"11/02","11/08"],["U",2,"09/09","09/20"]],null],"Rashid Shaheed|Receptions":[1.91,11,[["U",2,"11/15","11/29"],["U",2,"09/27","10/04"]],null],"Saquon Barkley|Receptions":[0.82,11,[["U",4,"09/13","10/04"]],null],"DeVonta Smith|Receptions":[5.75,8,[["O",2,"11/22","11/26"],["O",2,"09/20","09/28"]],null],"Cooper Kupp|Receptions":[2.23,13,[["U",2,"10/25","11/02"],["U",2,"10/04","10/11"],["U",2,"09/09","09/20"]],null],"Zach Charbonnet|Receptions":[1.83,6,[["U",2,"11/08","11/15"]],null],"Joe Milton III|Rushing Yards":[18.8,5,[],null],"Emanuel Wilson|Rushing Yards":[56.2,10,[],null],"Josh Allen|Pass TDs":[1.54,13,[["U",4,"11/09","11/26"],["O",2,"10/18","11/01"],["U",3,"09/27","10/12"],["O",2,"09/13","09/17"]],null],"Caleb Williams|Pass TDs":[1.7,10,[],null],"Dalton Kincaid|Receiving Yards":[48.25,12,[["U",4,"09/27","10/18"],["O",2,"09/13","09/17"]],null],"James Cook III|Receiving Yards":[11.69,13,[["U",3,"11/09","11/22"],["O",2,"10/18","11/01"],["U",3,"09/13","09/27"]],null],"Rome Odunze|Receiving Yards":[65.54,13,[["O",3,"10/22","11/08"],["O",5,"09/13","10/11"]],null],"Kyle Monangai|Receiving Yards":[9.5,8,[["U",2,"09/28","10/04"],["O",2,"09/13","09/20"]],null],"Khalil Shakir|Receiving Yards":[56.15,13,[["O",2,"11/01","11/09"],["O",2,"10/04","10/12"],["U",2,"09/17","09/27"]],null],"Ty Johnson|Receiving Yards":[26.55,11,[["O",4,"10/12","11/09"]],null],"Dalton Kincaid|Receptions":[3.5,12,[["U",2,"11/09","11/15"],["O",2,"10/18","11/01"],["U",3,"09/27","10/12"],["O",2,"09/13","09/17"]],null],"Rome Odunze|Receptions":[3.92,13,[],null],"Sam Roush|Receptions":[0.92,13,[],null],"DJ Moore|Receptions":[4.0,11,[["O",2,"11/15","11/22"],["U",2,"11/01","11/09"]],null],"Kyle Monangai|Receptions":[1.0,8,[["O",2,"09/13","09/20"]],null],"Ty Johnson|Receptions":[2.64,11,[["O",2,"11/01","11/09"],["O",2,"10/04","10/12"]],null],"Khalil Shakir|Receptions":[4.23,13,[["O",2,"11/01","11/09"],["U",2,"10/12","10/18"],["U",2,"09/17","09/27"]],null],"James Cook III|Receptions":[1.54,13,[["U",2,"11/09","11/15"],["O",2,"10/18","11/01"],["U",2,"09/17","09/27"]],null],"Kyle Monangai|Rush + Rec Yards":[71.25,8,[],null],"Josh Allen|Rushing Yards":[34.77,13,[["U",5,"10/18","11/22"],["U",2,"09/27","10/04"]],null],"Kyle Monangai|Rushing Yards":[61.75,8,[["U",2,"11/22","11/26"],["O",2,"09/13","09/20"]],null]},"ids":{"Joe Milton III|PHI":"4360698","Zach Charbonnet|SEA":"4426385","Cooper Kupp|SEA":"2977187","Tory Horton|SEA":"4597703","Saquon Barkley|PHI":"3929630","DeVonta Smith|PHI":"4241478","AJ Barner|SEA":"4576297","Rashid Shaheed|SEA":"4032473","Emanuel Wilson|SEA":"4887558","Josh Allen|BUF":"3918298","Caleb Williams|CHI":"4431611","Dalton Kincaid|BUF":"4385690","James Cook III|BUF":"4379399","Rome Odunze|CHI":"4431299","Kyle Monangai|CHI":"4608686","Khalil Shakir|BUF":"4373678","Ty Johnson|BUF":"3915411","Sam Roush|CHI":"4685504","DJ Moore|BUF":"3915416"},"source":"sharp","freeData":true,"state":{"SEA@PHI":"pre","CHI@BUF":"pre"},"repo":"moarahim/prop-streaks"};
 const NS = 'http://www.w3.org/2000/svg';
 const TIME = Object.fromEntries(PAGE.games.map(g => [g[0], g[1]]));
 const props = PAGE.props.map(r => ({
@@ -173,8 +177,10 @@ props.forEach(p => {
   if (p.side === 'V' && !(PAGE.finals || {})[p.g]) p.verdict = 'pending';
 });
 const KEY = p => p.name + '|' + p.mkt, byKey = Object.fromEntries(props.map(p => [KEY(p), p]));
-// PAGE.stats[name|mkt] = [season average to date, games played, straight games on the streak's side of tonight's line].
-props.forEach(p => { const s = (PAGE.stats || {})[KEY(p)]; if (s) { p.sa = s[0]; p.gp = s[1]; p.vt = s[2]; } });
+// PAGE.stats[name|mkt] = [season average to date, games played, earlier streaks, last game vs tonight's opponent].
+// Earlier streaks: [[dir, games, first MM/DD, last MM/DD], ...] newest first. Last vs: [MM/DD, opp ('@BOS' if away), line, result, O/U/P].
+// Pages built before Dec 19, 2026 have a number at [2] (straight games vs tonight's line, dropped) and nothing at [3].
+props.forEach(p => { const s = (PAGE.stats || {})[KEY(p)]; if (s) { p.hs = true; p.sa = s[0]; p.gp = s[1]; if (Array.isArray(s[2])) { p.prev = s[2]; p.lv = s.length > 3 ? s[3] : undefined; } } });
 const DIRW = d => d === 'O' ? 'Over' : 'Under';
 // Favorites and final picks live in this browser (localStorage), per league and night.
 // Saved picks come back from the server in PAGE.picks once the GitHub issue is processed.
@@ -194,6 +200,11 @@ const betOdds = p => { const f = (PAGE.fd || {})[KEY(p)]; return f ? (betOf(p) =
 const fmt = v => v == null ? '–' : (Math.round(v * 10) / 10).toString();
 const sign = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
 const vsLabel = t => t.startsWith('@') ? 'at ' + t.slice(1) : 'vs ' + t;
+const OPP = p => p.today.replace(/^@/, '');
+const VM = PAGE.viewMin || 2;
+// Longest earlier streak on the current streak's side (0 if none of VM+ games).
+const longest = p => (p.prev || []).filter(x => x[0] === p.dir).reduce((m, x) => Math.max(m, x[1]), 0);
+const lvShort = lv => !lv ? 'none this season' : lv[2] == null ? `${fmt(lv[3])} · no line` : `${fmt(lv[3])} on ${fmt(lv[2])} · ${lv[4] === 'P' ? 'Push' : DIRW(lv[4])}`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const svText = (parent, x, y, cls, text) => { const t = sv('text', {x, y, class: cls}, parent); t.textContent = text; return t; };
@@ -310,7 +321,7 @@ function draw(box, p) {
 
 function card(p) {
   const c = el('article', 'card');
-  c.dataset.win = TIME[p.g] || ''; c.dataset.res = GR ? p.verdict : ''; c.dataset.type = p.dir; c.dataset.game = p.g; c.dataset.q = p.name.toLowerCase(); c.dataset.key = KEY(p);
+  c.dataset.win = TIME[p.g] || ''; c.dataset.res = GR ? p.verdict : ''; c.dataset.type = p.dir; c.dataset.game = p.g; c.dataset.q = p.name.toLowerCase(); c.dataset.key = KEY(p); c.dataset.k = p.k;
   const h = el('div', 'head');
   const who = el('div'); who.appendChild(el('span', 'name', p.name)); who.appendChild(el('span', 'meta', p.pos ? `${p.team} · ${p.pos}` : p.team));
   if (SAVED[KEY(p)]) who.appendChild(el('span', 'rkchip', 'Saved pick'));
@@ -330,13 +341,40 @@ function card(p) {
     e.appendChild(el('span', 'bet', `bet the ${bet === 'U' ? 'Under' : 'Over'}`));
     c.appendChild(e);
   }
-  if (p.vt != null) {
-    const x = el('div', 'sx'), a = el('span'), v = el('span');
+  if (p.hs) {
+    const x = el('div', 'sx'), a = el('span');
     a.appendChild(document.createTextNode('Season avg ')); a.appendChild(el('b', null, fmt(p.sa))); a.appendChild(el('span', 'lg', ` · ${p.gp} game${p.gp === 1 ? '' : 's'}`));
-    v.appendChild(document.createTextNode(`Vs tonight's ${fmt(p.line)}: `)); v.appendChild(el('b', null, `${p.vt} straight ${DIRW(p.dir)}`));
-    const last = p.games.length ? p.games[p.games.length - 1] : null;
-    if (!p.vt && last && last.res != null) v.appendChild(el('span', 'lg', ` · last game ${fmt(last.res)}`));
-    x.appendChild(a); x.appendChild(v); c.appendChild(x);
+    x.appendChild(a);
+    if (p.lv !== undefined) {
+      // How the line did in his last game this season against tonight's opponent.
+      const v = el('span'), lv = p.lv;
+      v.appendChild(document.createTextNode(`Last vs ${OPP(p)}`));
+      if (!lv) v.appendChild(el('span', 'lg', ': none this season'));
+      else {
+        v.appendChild(el('span', 'lg', ` (${lv[0]}${lv[1].startsWith('@') ? ', away' : ''})`)); v.appendChild(document.createTextNode(': '));
+        v.appendChild(el('b', null, fmt(lv[3])));
+        if (lv[2] == null) v.appendChild(el('span', 'lg', ' · no line on file'));
+        else { v.appendChild(document.createTextNode(` on a ${fmt(lv[2])} line · `)); v.appendChild(el('b', lv[4], lv[4] === 'P' ? 'Push' : DIRW(lv[4]))); }
+      }
+      x.appendChild(v);
+    }
+    c.appendChild(x);
+  }
+  if (p.prev) {
+    // Lengths of this season's earlier streaks (before the current one), newest first.
+    const x = el('div', 'sx'), v = el('span'), w = el('span'), MAXP = 8;
+    v.appendChild(document.createTextNode('Earlier streaks: '));
+    if (!p.prev.length) v.appendChild(el('span', 'lg', `none of ${VM}+ games this season`));
+    p.prev.slice(0, MAXP).forEach((s, i) => {
+      if (i) v.appendChild(document.createTextNode(' · '));
+      const t = el('span', 'ps' + (s[0] === p.dir ? ' same' : ''), `${s[0]}${s[1]}`); t.title = `${DIRW(s[0])} ${s[1]} straight, ${s[2]}–${s[3]}`; v.appendChild(t);
+    });
+    if (p.prev.length > MAXP) v.appendChild(el('span', 'lg', ` · ${p.prev.length - MAXP} more`));
+    x.appendChild(v);
+    const L = longest(p);
+    w.appendChild(document.createTextNode(`Longest earlier ${DIRW(p.dir)}: `)); w.appendChild(el('b', null, L ? String(L) : 'none'));
+    if (L && p.k > L) w.appendChild(el('span', 'lg', ` · this ${p.dir}${p.k} is longer than any earlier one`));
+    x.appendChild(w); c.appendChild(x);
   }
   if (p.status) { const s = el('div', 'inj' + (OUTRE.test(p.status) ? ' out' : '')); s.appendChild(el('i')); s.appendChild(document.createTextNode(p.status)); c.appendChild(s); }
   if (GR) {
@@ -371,7 +409,9 @@ document.getElementById('title').textContent = PAGE.title || 'Prop streaks';
 document.title = PAGE.title || 'Prop Streaks';
 const MS = PAGE.minStreak || 3, NK = props.filter(p => p.k >= MS).length, NF = props.length - NK;
 const NM = props.filter(MOVED).length;
-const CNT = `${NK} verified streak${NK === 1 ? '' : 's'} of ${MS}+ · ${NM} with line move 1+`;
+// Streaks shorter than MS (down to PAGE.viewMin) show only in the "2+ streaks" view; the default view and every record are MS+.
+const HAS2 = NF > 0;
+const CNT = `${NK} verified streak${NK === 1 ? '' : 's'} of ${MS}+ · ${NM} with line move 1+` + (HAS2 ? ` · ${NF} more of ${VM}–${MS - 1} games in the ${VM}+ view` : '');
 document.getElementById('sub').textContent = GR ? `${PAGE.date} · ${CNT} · graded against ESPN's final box scores and the last FanDuel line shown before each game` : `${PAGE.date} · ${CNT} · each ${PAGE.season} game vs that game's own FanDuel line, results from ESPN · updated ${PAGE.pulled}`;
 if (GR && PAGE.summary) {
   const sm = document.getElementById('summary'), tl = el('div', 'tiles');
@@ -382,7 +422,7 @@ if (GR && PAGE.summary) {
     'the highlighted cards' + (vp ? ` · ${vp} void/push` : '') + (pend ? ` · ${pend} not final` : '')];
   const ti = tiles.findIndex(x => /^Line moved 1\+/.test(x[0]));
   tiles.splice(ti >= 0 ? ti + 1 : tiles.length, 0, mt);
-  tiles.forEach(x => { const d = el('div', 'tile'); d.appendChild(el('div', 'l', x[0])); d.appendChild(el('div', 'v', x[1])); if (x[2]) d.appendChild(el('div', 's', x[2])); tl.appendChild(d); });
+  tiles.forEach(x => { const d = el('div', 'tile'); d.dataset.view = x[3] || ''; d.appendChild(el('div', 'l', x[0])); d.appendChild(el('div', 'v', x[1])); if (x[2]) d.appendChild(el('div', 's', x[2])); tl.appendChild(d); });
   sm.appendChild(tl);
   if ((PAGE.summary.calls || []).length) { sm.appendChild(el('div', 'callh', PAGE.summary.callsTitle || 'Strongest reads')); const ul = el('ul', 'calls'); PAGE.summary.calls.forEach(x => ul.appendChild(el('li', null, x))); sm.appendChild(ul); }
   sm.hidden = false;
@@ -401,8 +441,12 @@ PAGE.games.forEach(([g]) => {
   const ps = props.filter(p => p.g === g); if (!ps.length) return;
   ps.sort((a, b) => b.k - a.k || a.name.localeCompare(b.name) || a.mkt.localeCompare(b.mkt));
   const s = el('section', 'game'); s.dataset.game = g;
-  const gg = ps.filter(p => p.verdict === 'hit' || p.verdict === 'held'), hh = gg.filter(p => p.verdict === 'hit').length;
-  const h2 = el('h2', null, g.replace('@', ' @ ')); h2.appendChild(el('span', 't', GR ? ((PAGE.finals || {})[g] ? `Final ${PAGE.finals[g]} · ${hh} of ${gg.length} streaks broke` : 'Not final when graded') : `${TIME[g] || ''} · ${ps.length} prop${ps.length > 1 ? 's' : ''}`)); s.appendChild(h2);
+  const h2 = el('h2', null, g.replace('@', ' @ ')), ht = el('span', 't'); h2.appendChild(ht); s.appendChild(h2);
+  // Header counts follow the view (MS+ only, or every streak).
+  s._hdr = () => {
+    const pv = ps.filter(p => state.view === 'all' || p.k >= MS), gg = pv.filter(p => p.verdict === 'hit' || p.verdict === 'held'), hh = gg.filter(p => p.verdict === 'hit').length;
+    ht.textContent = GR ? ((PAGE.finals || {})[g] ? `Final ${PAGE.finals[g]} · ${hh} of ${gg.length} streaks broke` : 'Not final when graded') : `${TIME[g] || ''} · ${pv.length} prop${pv.length === 1 ? '' : 's'}`;
+  };
   const gn = (PAGE.gameNotes || {})[g];
   if (gn && gn.length) { const dt = el('details', 'gnotes'); dt.appendChild(el('summary', null, `Notes (${gn.length})`)); const ul = el('ul'); gn.forEach(t => ul.appendChild(el('li', null, t))); dt.appendChild(ul); s.appendChild(dt); }
   const grid = el('div', 'grid'); s.appendChild(grid);
@@ -418,7 +462,11 @@ if (times.length < 2) fw.hidden = true;
 if (sections.length < 2) sel.hidden = true;
 const ro = new ResizeObserver(entries => entries.forEach(en => { const ch = charts.find(c => c.box === en.target); const w = Math.round(en.contentRect.width); if (ch && w && w !== ch.w) { ch.w = w; draw(ch.box, ch.p); } }));
 charts.forEach(ch => ro.observe(ch.box));
-const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'};
+const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all', view: HAS2 && LS && LS.getItem('ps:view') === 'all' ? 'all' : 'main'};
+function setView(v) {
+  state.view = v; document.querySelectorAll('#f-view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
+  try { if (LS && HAS2) LS.setItem('ps:view', v); } catch (e) {}
+}
 const od = v => v ? String(v).replace('-', '−') : '–';
 const units = u => u == null || u === '' ? '' : (u > 0 ? '+' : u < 0 ? '−' : '') + Math.abs(u).toFixed(2) + 'u';
 function analysis(p) {
@@ -428,7 +476,7 @@ function analysis(p) {
 }
 function jump(p) {
   const ch = charts.find(x => x.p === p); if (!ch) return;
-  if (ch.card.hidden) resetFilters();
+  if (ch.card.hidden) { resetFilters(); if (ch.card.hidden) { setView('all'); apply(); } }
   ch.card.scrollIntoView({behavior: 'smooth', block: 'center'}); ch.card.classList.add('flash'); setTimeout(() => ch.card.classList.remove('flash'), 1600);
 }
 function toggleFav(k) {
@@ -461,7 +509,7 @@ function renderFavs() {
   sec.appendChild(el('p', 'fs', GR ? 'Saved picks are graded at the price saved with them (1 unit each; −110 if no price was saved). Win = the streak broke.'
     : 'Tick the props you are betting, then save them. Columns use the games shown on each chart. Stored in this browser until you save.'));
   const tw = el('div', 'tw'), t = el('table', 'ft'), hr = el('tr');
-  [GR ? 'Pick' : 'Final', 'Player · prop', 'Bet', 'Streak', 'Line move', 'Bet side vs tonight’s line', `Avg last 5`, 'Season avg', 'Status'].concat(GR ? ['Result'] : []).forEach(x => hr.appendChild(el('th', null, x)));
+  [GR ? 'Pick' : 'Final', 'Player · prop', 'Bet', 'Streak', 'Line move', 'Bet side vs tonight’s line', `Avg last 5`, 'Season avg', 'Last vs opp', 'Status'].concat(GR ? ['Result'] : []).forEach(x => hr.appendChild(el('th', null, x)));
   t.appendChild(hr);
   keys.map(k => byKey[k]).sort((a, b) => (TIME[a.g] || '').localeCompare(TIME[b.g] || '') || b.k - a.k).forEach(p => {
     const k = KEY(p), a = analysis(p), tr = el('tr'), sp = SAVED[k];
@@ -474,12 +522,13 @@ function renderFavs() {
     const ln = sp ? sp.line : p.line, oo = sp ? sp.odds : betOdds(p);
     const c2 = el('td'); c2.appendChild(el('b', null, `${betOf(p) === 'U' ? 'Under' : 'Over'} ${fmt(ln)}`)); c2.appendChild(el('span', 'sm', od(oo))); tr.appendChild(c2);
     const td = (t, l) => { const x = el('td', null, t); if (l) x.dataset.l = l; tr.appendChild(x); return x; };
-    const sc = td(`${p.dir}${p.k}`, 'Streak'); if (p.vt != null) sc.appendChild(el('span', 'sm', `${p.vt} straight vs tonight's line`));
+    const sc = td(`${p.dir}${p.k}`, 'Streak'); if (p.prev) { const L = longest(p); sc.appendChild(el('span', 'sm', L ? `longest earlier ${p.dir}${L}` : `no earlier ${p.dir} streak`)); }
     const mc = td(MOVED(p) ? '' : sign(p.mv), 'Line move');
     if (MOVED(p)) { mc.classList.add('mvc'); mc.appendChild(el('span', 'mvchip', `${sign(p.mv)} · 1+`)); }
     td(`${a.won} of ${a.n}`, 'Bet side won vs tonight’s line');
     td(a.avg == null ? '–' : fmt(a.avg), 'Avg last 5');
     td(p.sa == null ? '–' : fmt(p.sa), 'Season avg');
+    const lc = td(p.lv === undefined ? '–' : lvShort(p.lv), `Last vs ${OPP(p)}`); if (p.lv) lc.appendChild(el('span', 'sm', p.lv[0]));
     if (p.status) td(p.status, 'Status'); else td('–', 'Status').classList.add('nost');
     if (GR) {
       const v = sp ? sp.verdict : p.verdict, act = p.act;
@@ -505,23 +554,32 @@ function renderFavs() {
 function apply() {
   let n = 0;
   charts.forEach(({card: c}) => {
-    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res) && (state.fav === 'all' || FAV.has(c.dataset.key) || (GR && SAVED[c.dataset.key]));
+    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res) && (state.fav === 'all' || FAV.has(c.dataset.key) || (GR && SAVED[c.dataset.key]))
+      // The ★ Favorites filter shows every favorite, whatever the view.
+      && (state.view === 'all' || state.fav === 'fav' || +c.dataset.k >= MS);
     c.hidden = !ok; if (ok) n++;
   });
-  sections.forEach(s => { s.hidden = ![...s.querySelectorAll('.card')].some(c => !c.hidden); });
+  sections.forEach(s => { s.hidden = ![...s.querySelectorAll('.card')].some(c => !c.hidden); s._hdr(); });
+  document.querySelectorAll('#summary .tile').forEach(t => { t.hidden = t.dataset.view === '2' && state.view !== 'all'; });
   empty.hidden = n > 0;
   empty.textContent = state.fav === 'fav' && !FAV.size ? 'No favorites yet. Tap ☆ on a card to add it.' : 'No props match these filters.';
-  document.getElementById('count').textContent = `${n} of ${props.length} props`;
+  document.getElementById('count').textContent = `${n} of ${state.view === 'all' || state.fav === 'fav' ? props.length : NK} props`;
   const sh = document.querySelector('#favs .fact .fbtn'); if (sh) sh.textContent = state.fav === 'fav' ? 'Show all cards' : 'Show only these cards';
 }
 function resetFilters() {
   Object.assign(state, {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'});
-  document.querySelectorAll('.seg').forEach(w => w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false')));
+  document.querySelectorAll('.seg:not(#f-view)').forEach(w => w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false')));
   sel.value = 'all'; document.getElementById('f-q').value = ''; apply();
 }
 function seg(id, key) {
   const wrap = document.getElementById(id);
   wrap.addEventListener('click', e => { const btn = e.target.closest('button'); if (!btn) return; wrap.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')); state[key] = btn.dataset.v; apply(); });
+}
+if (HAS2) {
+  document.getElementById('f-view-main').textContent = `${MS}+ streaks (${NK})`;
+  document.getElementById('f-view-all').textContent = `${VM}+ streaks (${props.length})`;
+  document.getElementById('f-view').hidden = false; setView(state.view);
+  document.getElementById('f-view').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setView(b.dataset.v); apply(); } });
 }
 seg('f-win', 'win'); seg('f-type', 'type'); seg('f-fav', 'fav'); renderFavs(); if (GR) { document.getElementById('f-res').hidden = false; seg('f-res', 'res'); }
 sel.addEventListener('change', () => { state.game = sel.value; apply(); });
