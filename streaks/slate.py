@@ -24,8 +24,13 @@ def props_from_sharp(league, date, sb):
     """Tonight's FanDuel props from SharpAPI, matched to ESPN events, teams and athletes."""
     raw = sharp.props(league)
     paired, one_sided = sharp.pair_props(raw, league)
-    out, unmatched, other_day = [], [], 0
+    out, unmatched, other_day, no_start = [], [], 0, set()
     for p in paired:
+        # No start time on any of the event's rows: the night can't be told, so leave it out rather than
+        # guess (a later game between the same teams would land on tonight's page).
+        if not p['start']:
+            no_start.add(p['event_id'])
+            continue
         if et_date(p['start']) != date:
             other_day += 1
             continue
@@ -43,7 +48,9 @@ def props_from_sharp(league, date, sb):
         out.append({'ev': ev, 'aid': ath['id'], 'name': ath['name'], 'team_id': ath['team_id'], 'pos': ath['pos'], 'mkt': p['mkt'],
                     'line': p['line'], 'over': p['over_odds'], 'under': p['under_odds'], 'updated': p['updated'], 'sharp_name': p['player']})
     unmatched = sorted(set(unmatched))
-    return out, {'one_sided': one_sided, 'unmatched': unmatched, 'rows': len(raw)}
+    if no_start:
+        log(f'  SharpAPI: {len(no_start)} event(s) with no start time, their props left out')
+    return out, {'one_sided': one_sided, 'unmatched': unmatched, 'rows': len(raw), 'no_start': len(no_start)}
 
 
 def props_from_history(league, date, sb, lines):
