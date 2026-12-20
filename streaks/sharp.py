@@ -77,6 +77,13 @@ def _start(r):
     return r.get('event_start_time') or r.get('start_time') or r.get('eventStartTime') or ''
 
 
+def _team(r, side):
+    """{'name', 'mascot'} for the row's home or away team: the structured ref when present (SharpAPI calls it
+    optional), else the plain home_team / away_team name."""
+    t = r.get(side) if isinstance(r.get(side), dict) else {}
+    return {'name': t.get('name') or r.get(f'{side}_team') or '', 'mascot': t.get('mascot') or ''}
+
+
 def pair_props(rows, league):
     """Collapse over/under rows into one prop per (event, player, market). Keeps only props with
     both an Over and an Under price at the same line. Returns (props, one_sided_count).
@@ -86,6 +93,10 @@ def pair_props(rows, league):
     for r in rows:
         if _start(r) and r.get('event_id'):
             starts.setdefault(r['event_id'], _start(r))
+    missing = next((r for r in rows if not _start(r)), None)
+    if missing is not None:
+        # Field names only (no values), so the log shows what the rows carry now.
+        log('  SharpAPI rows without a start time have fields: ' + ', '.join(sorted(missing)))
     for r in rows:
         m = mk.get(r.get('market_type'))
         if not m or r.get('sportsbook') != 'fanduel' or r.get('is_live') or not r.get('player_name'):
@@ -96,7 +107,7 @@ def pair_props(rows, league):
             continue
         k = (r['event_id'], r['player_name'], m)
         d = by.setdefault(k, {'event_id': r['event_id'], 'start': starts.get(r['event_id'], ''), 'player': r['player_name'], 'mkt': m,
-                              'home': r.get('home') or {}, 'away': r.get('away') or {}, 'over': {}, 'under': {}, 'updated': ''})
+                              'home': _team(r, 'home'), 'away': _team(r, 'away'), 'over': {}, 'under': {}, 'updated': ''})
         side = r.get('selection_type')
         if side in ('over', 'under') and r.get('line') is not None:
             d[side][float(r['line'])] = r.get('odds_american')

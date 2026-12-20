@@ -1,4 +1,5 @@
 """Build one league's slate: tonight's props -> verified streaks -> PAGE data for the template."""
+from collections import Counter
 from datetime import datetime
 
 from . import compute, espn, sharp
@@ -24,19 +25,33 @@ def props_from_sharp(league, date, sb):
     """Tonight's FanDuel props from SharpAPI, matched to ESPN events, teams and athletes."""
     raw = sharp.props(league)
     paired, one_sided = sharp.pair_props(raw, league)
-    out, unmatched, other_day, no_start = [], [], 0, set()
+    # Games in the feed with the same home and away teams, for placing games that have no start time.
+    teams = {}
     for p in paired:
-        # No start time on any of the event's rows: the night can't be told, so leave it out rather than
-        # guess (a later game between the same teams would land on tonight's page).
-        if not p['start']:
-            no_start.add(p['event_id'])
-            continue
-        if et_date(p['start']) != date:
+        teams.setdefault(p['event_id'], (p['home'].get('name', ''), p['away'].get('name', '')))
+    same_pair = Counter(teams.values())
+    out, unmatched, other_day, placed, not_tonight, ambiguous = [], [], 0, set(), set(), set()
+    for p in paired:
+        if p['start'] and et_date(p['start']) != date:
             other_day += 1
             continue
         h = espn.find_team(league, p['home'].get('name', ''), p['home'].get('mascot', ''))
         a = espn.find_team(league, p['away'].get('name', ''), p['away'].get('mascot', ''))
-        ev = next((e for e in sb if h and a and {e['away_id'], e['home_id']} == {a['id'], h['id']}), None)
+        if p['start']:
+            ev = next((e for e in sb if h and a and {e['away_id'], e['home_id']} == {a['id'], h['id']}), None)
+        elif same_pair[teams[p['event_id']]] > 1:
+            # No start time and two games in the feed with this home and away team: can't tell which is tonight's.
+            ambiguous.add(p['event_id'])
+            continue
+        else:
+            # No start time (SharpAPI from Dec 20, 2026): tonight's game is the one ESPN lists today with the same
+            # home and away teams. Anything else is another night's game.
+            ev = next((e for e in sb if h and a and e['home_id'] == h['id'] and e['away_id'] == a['id']), None)
+            if ev:
+                placed.add(p['event_id'])
+            elif h and a:
+                not_tonight.add(p['event_id'])
+                continue
         if not ev:
             unmatched.append(f"{p['player']}: no ESPN game for {p['away'].get('name')} @ {p['home'].get('name')}")
             continue
@@ -48,9 +63,10 @@ def props_from_sharp(league, date, sb):
         out.append({'ev': ev, 'aid': ath['id'], 'name': ath['name'], 'team_id': ath['team_id'], 'pos': ath['pos'], 'mkt': p['mkt'],
                     'line': p['line'], 'over': p['over_odds'], 'under': p['under_odds'], 'updated': p['updated'], 'sharp_name': p['player']})
     unmatched = sorted(set(unmatched))
-    if no_start:
-        log(f'  SharpAPI: {len(no_start)} event(s) with no start time, their props left out')
-    return out, {'one_sided': one_sided, 'unmatched': unmatched, 'rows': len(raw), 'no_start': len(no_start)}
+    if placed or not_tonight or ambiguous:
+        log(f'  SharpAPI: no start time on {len(placed) + len(not_tonight) + len(ambiguous)} event(s): {len(placed)} matched to tonight\'s ESPN games '
+            f'by home and away team, {len(not_tonight)} not on tonight\'s slate, {len(ambiguous)} left out (two games with the same home and away team)')
+    return out, {'one_sided': one_sided, 'unmatched': unmatched, 'rows': len(raw), 'no_start': len(placed) + len(not_tonight) + len(ambiguous)}
 
 
 def props_from_history(league, date, sb, lines):
