@@ -1132,3 +1132,129 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261218,nba,SAC@NO,Domantas Sabonis,SAC,PTS + AST + REB,28.5,U,4,,,,,-1.25,,,,,44,37,hit,,-106,-120
 20261218,nba,SAC@NO,Domantas Sabonis,SAC,PTS + REB,24.5,U,4,,,,,-0.5,,,,,41,37,hit,,-104,-122
 20261218,nba,SAC@NO,Zion Williamson,NO,Rebounds,5.5,U,4,,,,,0.0,,,,,6,36,hit,,-136,+106
+20261219,nba,CHI@DAL,Caleb Martin,DAL,Assists,2.5,U,2,,,,,-0.5,,,,,5,28,hit,,-136,+106
+20261219,nba,CHI@DAL,Caleb Martin,DAL,REB + AST,6.5,U,2,,,,,-0.5,,,,,8,28,hit,,-125,-102
+20261219,nba,CHI@DAL,Cooper Flagg,DAL,Assists,8.5,O,6,,,,,1.5,,,,,8,33,hit,,-115,-111
+20261219,nba,CHI@DAL,Cooper Flagg,DAL,PTS + AST + REB,46.5,O,6,,,,,6.17,,,,,63,33,held,,-108,-118
+20261219,nba,CHI@DAL,Cooper Flagg,DAL,REB + AST,16.5,O,6,,,,,2.67,,,,,15,33,hit,,+100,-128
+20261219,nba,CHI@DAL,Cooper Flagg,DAL,Rebounds,7.5,O,8,,,,,1.0,,,,,7,33,hit,,+104,-132
+20261219,nba,CHI@DAL,Isaac Okoro,CHI,PTS + REB,12.5,O,5,,,,,1.8,,,,,6,24,hit,,+102,-130
+20261219,nba,CHI@DAL,Isaac Okoro,CHI,Points,9.5,O,5,,,,,1.6,,,,,2,24,hit,,+102,-130
+20261219,nba,CHI@DAL,Isaac Okoro,CHI,Rebounds,2.5,U,2,,,,,-0.5,,,,,4,24,hit,,-146,+114
+20261219,nba,CHI@DAL,Josh Giddey,CHI,REB + AST,15.5,O,2,,,,,1.0,,,,,10,24,hit,,-115,-111
+20261219,nba,CHI@DAL,Josh Giddey,CHI,Rebounds,7.5,O,3,,,,,1.0,,,,,4,24,hit,,+118,-150
+20261219,nba,CHI@DAL,Matas Buzelis,CHI,Rebounds,5.5,U,3,,,,,0.33,,,,,3,25,held,,+122,-156
+20261219,nba,CHI@DAL,Naji Marshall,DAL,Points,12.5,O,2,,,,,2.5,,,,,10,23,hit,,-113,-113
+20261219,nba,CHI@DAL,Norman Powell,CHI,Rebounds,2.5,U,2,,,,,0.0,,,,,4,26,hit,,-128,+100
+20261219,nba,CHI@DAL,Patrick Williams,CHI,Rebounds,3.5,O,2,,,,,1.0,,,,,6,27,held,,+120,-154
+20261219,nba,CHI@DAL,Santi Aldama,DAL,Points,10.5,O,2,,,,,3.5,,,,,7,25,hit,,-104,-122
+20261219,nba,CHI@DAL,Tre Jones,CHI,Assists,3.5,O,2,,,,,-0.5,,,,,5,21,held,,-172,+134
+20261219,nba,CHI@DAL,Tre Jones,CHI,PTS + AST,15.5,O,2,,,,,0.0,,,,,28,21,held,,-108,-122
+20261219,nba,CHI@DAL,Tre Jones,CHI,Points,10.5,O,2,,,,,-1.0,,,,,23,21,held,,-122,-104
+20261219,nba,CHI@DAL,Zaccharie Risacher,DAL,Points,10.5,O,3,,,,,0.33,,,,,15,33,held,,-125,-102
+20261219,nba,CHI@DAL,Zaccharie Risacher,DAL,Rebounds,4.5,U,7,,,,,0.0,,,,,5,33,hit,,-106,-120
+20261219,nba,LAL@DEN,Austin Reaves,LAL,PTS + AST,35.5,O,5,,,,,4.2,,,,,35,36,hit,,-112,-118
+20261219,nba,LAL@DEN,Austin Reaves,LAL,PTS + AST + REB,40.5,O,5,,,,,5.0,,,,,39,36,hit,,-106,-120
+20261219,nba,LAL@DEN,Austin Reaves,LAL,PTS + REB,32.5,O,5,,,,,2.2,,,,,31,36,hit,,-115,-111
+20261219,nba,LAL@DEN,Austin Reaves,LAL,Points,28.5,O,5,,,,,3.0,,,,,27,36,hit,,+102,-130
+20261219,nba,LAL@DEN,Austin Reaves,LAL,REB + AST,11.5,O,3,,,,,1.67,,,,,12,36,held,,-130,+102
+20261219,nba,LAL@DEN,Austin Reaves,LAL,Rebounds,4.5,O,2,,,,,0.0,,,,,4,36,hit,,-122,-104
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,Assists,2.5,U,2,,,,,0.0,,,,,0,29,held,,+126,-162
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,PTS + AST,13.5,U,2,,,,,-1.0,,,,,14,29,hit,,-118,-112
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,PTS + AST + REB,16.5,U,2,,,,,-1.0,,,,,19,29,hit,,-125,-102
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,PTS + REB,14.5,U,2,,,,,-1.0,,,,,19,29,hit,,-111,-115
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,Points,11.5,U,2,,,,,-0.5,,,,,14,29,hit,,+100,-128
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,REB + AST,5.5,U,2,,,,,0.0,,,,,5,29,held,,-106,-120
+20261219,nba,LAL@DEN,Cameron Johnson,DEN,Rebounds,3.5,U,2,,,,,0.0,,,,,5,29,hit,,+128,-164
+20261219,nba,LAL@DEN,Christian Braun,DEN,PTS + AST,14.5,U,2,,,,,-0.5,,,,,13,33,held,,-108,-122
+20261219,nba,LAL@DEN,Christian Braun,DEN,PTS + AST + REB,18.5,U,2,,,,,-1.0,,,,,18,33,held,,-128,+100
+20261219,nba,LAL@DEN,Christian Braun,DEN,PTS + REB,16.5,U,2,,,,,-0.5,,,,,14,33,held,,-108,-118
+20261219,nba,LAL@DEN,Christian Braun,DEN,Points,11.5,U,2,,,,,-0.5,,,,,9,33,held,,-122,-104
+20261219,nba,LAL@DEN,DeMar DeRozan,DEN,Points,9.5,O,2,,,,,-1.0,,,,,4,13,hit,,-115,-111
+20261219,nba,LAL@DEN,Jake LaRavia,LAL,Rebounds,4.5,U,2,,,,,0.0,,,,,2,37,held,,-140,+110
+20261219,nba,LAL@DEN,Nikola Jokic,DEN,PTS + AST,34.5,O,2,,,,,-0.5,,,,,25,37,hit,,-125,-106
+20261219,nba,LAL@DEN,Nikola Jokic,DEN,Points,25.5,O,2,,,,,0.0,,,,,18,37,hit,,-118,-108
+20261219,nba,LAL@DEN,Nikola Jokic,DEN,REB + AST,20.5,U,4,,,,,-0.25,,,,,11,37,held,,-113,-113
+20261219,nba,LAL@DEN,Nikola Jokic,DEN,Rebounds,11.5,U,4,,,,,0.0,,,,,4,37,held,,-106,-120
+20261219,nba,LAL@DEN,Walker Kessler,LAL,PTS + REB,24.5,U,6,,,,,0.67,,,,,25,35,hit,,-118,-108
+20261219,nba,ORL@ATL,Anthony Black,ORL,PTS + AST,18.5,U,2,,,,,-1.5,,,,,8,26,held,,-130,-102
+20261219,nba,ORL@ATL,Anthony Black,ORL,PTS + AST + REB,23.5,U,2,,,,,-1.5,,,,,13,26,held,,-113,-113
+20261219,nba,ORL@ATL,Anthony Black,ORL,PTS + REB,18.5,U,2,,,,,-1.5,,,,,9,26,held,,-122,-104
+20261219,nba,ORL@ATL,Anthony Black,ORL,Points,14.5,U,2,,,,,-0.5,,,,,4,26,held,,-102,-125
+20261219,nba,ORL@ATL,Desmond Bane,ORL,PTS + AST + REB,27.5,U,3,,,,,-1.0,,,,,28,35,hit,,-115,-111
+20261219,nba,ORL@ATL,Dyson Daniels,ATL,Assists,6.5,O,2,,,,,-0.5,,,,,7,33,held,,-128,+100
+20261219,nba,ORL@ATL,Dyson Daniels,ATL,PTS + AST,17.5,O,2,,,,,-0.5,,,,,15,33,hit,,-130,-102
+20261219,nba,ORL@ATL,Dyson Daniels,ATL,PTS + AST + REB,26.5,O,2,,,,,0.0,,,,,24,33,hit,,-111,-115
+20261219,nba,ORL@ATL,Dyson Daniels,ATL,PTS + REB,19.5,O,2,,,,,0.0,,,,,17,33,hit,,-111,-115
+20261219,nba,ORL@ATL,Dyson Daniels,ATL,REB + AST,15.5,O,2,,,,,0.5,,,,,16,33,held,,-104,-122
+20261219,nba,ORL@ATL,Dyson Daniels,ATL,Rebounds,8.5,O,2,,,,,0.5,,,,,9,33,held,,+100,-128
+20261219,nba,ORL@ATL,Goga Bitadze,ORL,PTS + REB,18.5,O,6,,,,,2.5,,,,,16,23,hit,,-115,-111
+20261219,nba,ORL@ATL,Goga Bitadze,ORL,Points,9.5,O,3,,,,,0.33,,,,,4,23,hit,,-111,-115
+20261219,nba,ORL@ATL,Goga Bitadze,ORL,Rebounds,8.5,O,2,,,,,0.0,,,,,12,23,held,,-125,-102
+20261219,nba,ORL@ATL,Jalen Suggs,ORL,Assists,5.5,O,4,,,,,0.5,,,,,3,32,hit,,+100,-128
+20261219,nba,ORL@ATL,Kingston Flemings,ATL,Assists,6.5,U,2,,,,,0.0,,,,,6,33,held,,+108,-138
+20261219,nba,ORL@ATL,Kingston Flemings,ATL,PTS + AST,19.5,O,3,,,,,3.0,,,,,18,33,hit,,-114,-114
+20261219,nba,ORL@ATL,Kingston Flemings,ATL,PTS + AST + REB,23.5,O,3,,,,,3.0,,,,,20,33,hit,,-106,-120
+20261219,nba,ORL@ATL,Kingston Flemings,ATL,PTS + REB,16.5,O,3,,,,,2.33,,,,,14,33,hit,,-120,-106
+20261219,nba,ORL@ATL,Kingston Flemings,ATL,Points,12.5,O,3,,,,,2.33,,,,,12,33,hit,,-128,+100
+20261219,nba,ORL@ATL,Kingston Flemings,ATL,REB + AST,9.5,U,2,,,,,-1.0,,,,,8,33,held,,-140,+110
+20261219,nba,ORL@ATL,Nickeil Alexander-Walker,ATL,Assists,3.5,O,2,,,,,1.0,,,,,6,32,held,,+104,-132
+20261219,nba,ORL@ATL,Onyeka Okongwu,ATL,Assists,2.5,U,2,,,,,0.0,,,,,3,26,hit,,-142,+112
+20261219,nba,ORL@ATL,Onyeka Okongwu,ATL,PTS + AST,17.5,O,4,,,,,0.75,,,,,12,26,hit,,-130,-102
+20261219,nba,ORL@ATL,Onyeka Okongwu,ATL,Points,14.5,O,4,,,,,0.75,,,,,9,26,hit,,-128,+100
+20261219,nba,ORL@ATL,Onyeka Okongwu,ATL,REB + AST,10.5,U,3,,,,,-0.33,,,,,11,26,hit,,+100,-128
+20261219,nba,ORL@ATL,Tristan da Silva,ORL,PTS + AST + REB,19.5,U,2,,,,,-1.5,,,,,23,36,hit,,-120,-106
+20261219,nba,ORL@ATL,Tristan da Silva,ORL,PTS + REB,17.5,U,2,,,,,-1.5,,,,,21,36,hit,,-128,+100
+20261219,nba,ORL@ATL,Tristan da Silva,ORL,Points,13.5,U,2,,,,,-1.5,,,,,17,36,hit,,-120,-106
+20261219,nba,ORL@ATL,Tristan da Silva,ORL,Rebounds,4.5,U,2,,,,,0.0,,,,,4,36,held,,+134,-172
+20261219,nba,POR@CHA,Brandon Miller,CHA,Assists,2.5,O,3,,,,,-0.67,,,,,4,38,held,,-150,+118
+20261219,nba,POR@CHA,Brandon Miller,CHA,Rebounds,4.5,O,2,,,,,0.0,,,,,2,38,hit,,-115,-111
+20261219,nba,POR@CHA,Deni Avdija,POR,PTS + REB,31.5,U,3,,,,,-1.33,,,,,28,40,held,,-104,-122
+20261219,nba,POR@CHA,Donovan Clingan,POR,PTS + AST + REB,23.5,U,5,,,,,-3.2,,,,,15,31,held,,-104,-122
+20261219,nba,POR@CHA,Donovan Clingan,POR,PTS + REB,20.5,U,5,,,,,-3.8,,,,,14,31,held,,-120,-106
+20261219,nba,POR@CHA,Donovan Clingan,POR,REB + AST,12.5,U,2,,,,,-2.0,,,,,11,31,held,,-113,-113
+20261219,nba,POR@CHA,Donovan Clingan,POR,Rebounds,10.5,U,2,,,,,-1.5,,,,,10,31,held,,+102,-130
+20261219,nba,POR@CHA,Grayson Allen,CHA,Rebounds,2.5,U,3,,,,,-1.0,,,,,4,39,hit,,-170,+132
+20261219,nba,POR@CHA,Ja Morant,POR,PTS + REB,23.5,O,2,,,,,0.0,,,,,34,39,held,,-106,-120
+20261219,nba,POR@CHA,Ja Morant,POR,Points,19.5,O,3,,,,,0.0,,,,,31,39,held,,-118,-108
+20261219,nba,POR@CHA,Ja Morant,POR,Rebounds,3.5,O,2,,,,,0.0,,,,,3,39,hit,,+106,-136
+20261219,nba,POR@CHA,Moussa Diabate,CHA,PTS + AST + REB,20.5,U,2,,,,,-1.0,,,,,18,36,held,,-122,-104
+20261219,nba,POR@CHA,Moussa Diabate,CHA,PTS + REB,18.5,U,2,,,,,-1.0,,,,,14,36,held,,-115,-111
+20261219,nba,POR@CHA,Naz Reid,CHA,PTS + AST + REB,26.5,U,4,,,,,-1.0,,,,,39,43,hit,,-102,-125
+20261219,nba,POR@CHA,Naz Reid,CHA,Points,16.5,U,4,,,,,-0.25,,,,,28,43,hit,,+102,-130
+20261219,nba,POR@CHA,Naz Reid,CHA,Rebounds,7.5,U,2,,,,,-0.5,,,,,8,43,hit,,-106,-120
+20261219,nba,POR@CHA,Scoot Henderson,POR,PTS + AST + REB,15.5,U,2,,,,,-5.5,,,,,24,29,hit,,-102,-125
+20261219,nba,POR@CHA,Sidy Cissoko,POR,Rebounds,2.5,O,3,,,,,-1.0,,,,,2,14,hit,,-158,+124
+20261219,nfl,CHI@BUF,Caleb Williams,CHI,Pass TDs,1.5,O,5,,,,,0.0,,,,,1,,hit,,-144,+108
+20261219,nfl,CHI@BUF,DJ Moore,BUF,Receptions,4.5,O,2,,,,,0.5,,,,,6,,held,,+104,-136
+20261219,nfl,CHI@BUF,Dalton Kincaid,BUF,Receiving Yards,39.5,O,2,,,,,4.0,,,,,6,,hit,,-113,-113
+20261219,nfl,CHI@BUF,Dalton Kincaid,BUF,Receptions,3.5,O,2,,,,,0.5,,,,,1,,hit,,-102,-130
+20261219,nfl,CHI@BUF,James Cook III,BUF,Receiving Yards,9.5,O,3,,,,,2.33,,,,,0,,hit,,-114,-113
+20261219,nfl,CHI@BUF,James Cook III,BUF,Receptions,1.5,O,2,,,,,0.0,,,,,0,,hit,,+102,-136
+20261219,nfl,CHI@BUF,Josh Allen,BUF,Pass TDs,1.5,O,2,,,,,0.0,,,,,4,,held,,-120,-108
+20261219,nfl,CHI@BUF,Josh Allen,BUF,Rushing Yards,40.5,O,3,,,,,8.67,,,,,47,,held,,-113,-113
+20261219,nfl,CHI@BUF,Khalil Shakir,BUF,Receiving Yards,55.5,O,2,,,,,15.0,,,,,130,,held,,-113,-113
+20261219,nfl,CHI@BUF,Khalil Shakir,BUF,Receptions,4.5,O,2,,,,,1.0,,,,,5,,held,,-108,-122
+20261219,nfl,CHI@BUF,Kyle Monangai,CHI,Receiving Yards,7.5,O,3,,,,,1.33,,,,,17,,held,,-102,-125
+20261219,nfl,CHI@BUF,Kyle Monangai,CHI,Receptions,1.5,U,2,,,,,0.0,,,,,1,,held,,+134,-180
+20261219,nfl,CHI@BUF,Kyle Monangai,CHI,Rush + Rec Yards,49.5,O,2,,,,,-15.5,,,,,59,,held,,-113,-113
+20261219,nfl,CHI@BUF,Kyle Monangai,CHI,Rushing Yards,38.5,O,2,,,,,-15.5,,,,,42,,held,,-113,-113
+20261219,nfl,CHI@BUF,Rome Odunze,CHI,Receiving Yards,62.5,O,3,,,,,12.67,,,,,102,,held,,-113,-113
+20261219,nfl,CHI@BUF,Rome Odunze,CHI,Receptions,4.5,O,12,,,,,1.42,,,,,5,,held,,+100,-130
+20261219,nfl,CHI@BUF,Sam Roush,CHI,Receptions,2.5,U,2,,,,,0.5,,,,,3,,hit,,+106,-140
+20261219,nfl,CHI@BUF,Ty Johnson,BUF,Receiving Yards,14.5,U,3,,,,,-2.33,,,,,24,,hit,,-113,-113
+20261219,nfl,CHI@BUF,Ty Johnson,BUF,Receptions,1.5,U,3,,,,,-1.0,,,,,2,,hit,,-154,+118
+20261219,nfl,SEA@PHI,AJ Barner,SEA,Receptions,2.5,U,2,,,,,0.0,,,,,3,,hit,,+112,-148
+20261219,nfl,SEA@PHI,Cooper Kupp,SEA,Receiving Yards,16.5,U,2,,,,,-5.5,,,,,46,,hit,,-113,-113
+20261219,nfl,SEA@PHI,Cooper Kupp,SEA,Receptions,1.5,U,2,,,,,-1.0,,,,,6,,hit,,-138,+104
+20261219,nfl,SEA@PHI,DeVonta Smith,PHI,Receiving Yards,59.5,U,2,,,,,-11.0,,,,,99,,hit,,-113,-113
+20261219,nfl,SEA@PHI,DeVonta Smith,PHI,Receptions,5.5,U,2,,,,,0.0,,,,,4,,held,,+124,-166
+20261219,nfl,SEA@PHI,Emanuel Wilson,SEA,Rushing Yards,37.5,O,2,,,,,15.0,,,,,49,,held,,-113,-113
+20261219,nfl,SEA@PHI,Joe Milton III,PHI,Passing Yards,163.5,U,2,,,,,-46.0,,,,,235,,hit,,-113,-113
+20261219,nfl,SEA@PHI,Joe Milton III,PHI,Rushing Yards,18.5,U,4,,,,,-9.25,,,,,34,,hit,,-113,-113
+20261219,nfl,SEA@PHI,Rashid Shaheed,SEA,Receptions,1.5,O,2,,,,,0.0,,,,,0,,hit,,-146,+112
+20261219,nfl,SEA@PHI,Saquon Barkley,PHI,Receiving Yards,4.5,O,2,,,,,-1.5,,,,,19,,held,,-115,-111
+20261219,nfl,SEA@PHI,Saquon Barkley,PHI,Receptions,0.5,U,7,,,,,-1.29,,,,,2,,hit,,-270,+194
+20261219,nfl,SEA@PHI,Tory Horton,SEA,Receiving Yards,0.5,U,2,,,,,-5.0,,,,,9,,hit,,-102,-125
+20261219,nfl,SEA@PHI,Zach Charbonnet,SEA,Receiving Yards,10.5,O,2,,,,,-2.5,,,,,7,,hit,,-113,-113
+20261219,nfl,SEA@PHI,Zach Charbonnet,SEA,Receptions,1.5,U,2,,,,,-1.0,,,,,1,,held,,-168,+140
