@@ -1,0 +1,88 @@
+{
+ "league": "nfl",
+ "date": "2026-12-20",
+ "issue": "71",
+ "saved_utc": "2026-12-20T15:56:35Z",
+ "saved_et": "10:56 AM ET",
+ "picks": [
+  {
+   "k": "Cam Ward|Passing Yards",
+   "g": "IND@TEN",
+   "player": "Cam Ward",
+   "team": "TEN",
+   "mkt": "Passing Yards",
+   "bet": "U",
+   "line": 238.5,
+   "odds": "-113",
+   "streak": "O",
+   "length": 7,
+   "late": false
+  },
+  {
+   "k": "Cam Ward|Pass TDs",
+   "g": "IND@TEN",
+   "player": "Cam Ward",
+   "team": "TEN",
+   "mkt": "Pass TDs",
+   "bet": "U",
+   "line": 1.5,
+   "odds": "-132",
+   "streak": "O",
+   "length": 6,
+   "late": false
+  },
+  {
+   "k": "Jacoby Brissett|Passing Yards",
+   "g": "BAL@PIT",
+   "player": "Jacoby Brissett",
+   "team": "BAL",
+   "mkt": "Passing Yards",
+   "bet": "U",
+   "line": 233.5,
+   "odds": "-113",
+   "streak": "O",
+   "length": 4,
+   "late": false
+  },
+  {
+   "k": "Zay Flowers|Receiving Yards",
+   "g": "BAL@PIT",
+   "player": "Zay Flowers",
+   "team": "BAL",
+   "mkt": "Receiving Yards",
+   "bet": "U",
+   "line": 80.5,
+   "odds": "-113",
+   "streak": "O",
+   "length": 4,
+   "late": false
+  },
+  {
+   "k": "Tetairoa McMillan|Receiving Yards",
+   "g": "CIN@CAR",
+   "player": "Tetairoa McMillan",
+   "team": "CAR",
+   "mkt": "Receiving Yards",
+   "bet": "U",
+   "line": 65.5,
+   "odds": "-113",
+   "streak": "O",
+   "length": 4,
+   "late": false
+  },
+  {
+   "k": "Jakobi Meyers|Receptions",
+   "g": "JAX@HOU",
+   "player": "Jakobi Meyers",
+   "team": "JAX",
+   "mkt": "Receptions",
+   "bet": "U",
+   "line": 3.5,
+   "odds": "-148",
+   "streak": "O",
+   "length": 4,
+   "late": false
+  }
+ ],
+ "rejected": []
+}
