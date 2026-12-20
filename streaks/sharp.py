@@ -71,19 +71,31 @@ def props(league, max_pages=25):
     return rows
 
 
+def _start(r):
+    """A row's event start (ISO 8601), or '' when the row has none. SharpAPI's odds rows carry it as
+    event_start_time, which its own SDKs treat as optional: rows without it reached us on Dec 20, 2026."""
+    return r.get('event_start_time') or r.get('start_time') or r.get('eventStartTime') or ''
+
+
 def pair_props(rows, league):
     """Collapse over/under rows into one prop per (event, player, market). Keeps only props with
-    both an Over and an Under price at the same line. Returns (props, one_sided_count)."""
+    both an Over and an Under price at the same line. Returns (props, one_sided_count).
+    A prop's start comes from any of its event's rows; it stays '' if none of them has one."""
     mk = SHARP_MARKETS[league]
-    by = {}
+    by, starts = {}, {}
+    for r in rows:
+        if _start(r) and r.get('event_id'):
+            starts.setdefault(r['event_id'], _start(r))
     for r in rows:
         m = mk.get(r.get('market_type'))
         if not m or r.get('sportsbook') != 'fanduel' or r.get('is_live') or not r.get('player_name'):
             continue
         if r.get('is_main_line') is False or r.get('is_alternate_line'):
             continue
+        if not r.get('event_id'):
+            continue
         k = (r['event_id'], r['player_name'], m)
-        d = by.setdefault(k, {'event_id': r['event_id'], 'start': r['event_start_time'], 'player': r['player_name'], 'mkt': m,
+        d = by.setdefault(k, {'event_id': r['event_id'], 'start': starts.get(r['event_id'], ''), 'player': r['player_name'], 'mkt': m,
                               'home': r.get('home') or {}, 'away': r.get('away') or {}, 'over': {}, 'under': {}, 'updated': ''})
         side = r.get('selection_type')
         if side in ('over', 'under') and r.get('line') is not None:
