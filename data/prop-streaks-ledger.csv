@@ -1258,3 +1258,408 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261219,nfl,SEA@PHI,Tory Horton,SEA,Receiving Yards,0.5,U,2,,,,,-5.0,,,,,9,,hit,,-102,-125
 20261219,nfl,SEA@PHI,Zach Charbonnet,SEA,Receiving Yards,10.5,O,2,,,,,-2.5,,,,,7,,hit,,-113,-113
 20261219,nfl,SEA@PHI,Zach Charbonnet,SEA,Receptions,1.5,U,2,,,,,-1.0,,,,,1,,held,,-168,+140
+20261220,nba,DET@BOS,Ausar Thompson,DET,Assists,5.5,U,4,,,,,-0.25,,,,,7,30,hit,,+106,-136
+20261220,nba,DET@BOS,Ausar Thompson,DET,PTS + AST,16.5,O,2,,,,,-0.5,,,,,19,30,held,,-125,-106
+20261220,nba,DET@BOS,Ausar Thompson,DET,PTS + AST + REB,25.5,O,3,,,,,0.0,,,,,27,30,held,,-102,-125
+20261220,nba,DET@BOS,Ausar Thompson,DET,PTS + REB,19.5,O,3,,,,,0.0,,,,,20,30,held,,-113,-113
+20261220,nba,DET@BOS,Ausar Thompson,DET,Points,11.5,O,2,,,,,0.0,,,,,12,30,held,,-102,-125
+20261220,nba,DET@BOS,Ausar Thompson,DET,REB + AST,13.5,O,3,,,,,0.0,,,,,15,30,held,,-111,-115
+20261220,nba,DET@BOS,Ausar Thompson,DET,Rebounds,8.5,O,3,,,,,1.0,,,,,8,30,hit,,+120,-154
+20261220,nba,DET@BOS,Daniss Jenkins,DET,Assists,4.5,O,2,,,,,0.0,,,,,4,31,hit,,-128,+100
+20261220,nba,DET@BOS,Daniss Jenkins,DET,PTS + AST,20.5,U,2,,,,,-1.0,,,,,27,31,hit,,-110,-122
+20261220,nba,DET@BOS,Daniss Jenkins,DET,PTS + AST + REB,23.5,U,2,,,,,-1.5,,,,,28,31,hit,,-120,-106
+20261220,nba,DET@BOS,Daniss Jenkins,DET,PTS + REB,18.5,U,2,,,,,-1.0,,,,,24,31,hit,,-120,-106
+20261220,nba,DET@BOS,Daniss Jenkins,DET,Points,15.5,U,2,,,,,-1.0,,,,,23,31,hit,,-106,-120
+20261220,nba,DET@BOS,Jayson Tatum,BOS,PTS + AST,32.5,O,2,,,,,-2.5,,,,,39,36,held,,-122,-108
+20261220,nba,DET@BOS,Jayson Tatum,BOS,PTS + AST + REB,41.5,O,2,,,,,-1.0,,,,,48,36,held,,-104,-122
+20261220,nba,DET@BOS,Jayson Tatum,BOS,PTS + REB,34.5,O,2,,,,,-1.5,,,,,44,36,held,,-118,-108
+20261220,nba,DET@BOS,Jayson Tatum,BOS,Points,26.5,O,2,,,,,-1.5,,,,,35,36,held,,-115,-111
+20261220,nba,DET@BOS,Jayson Tatum,BOS,Rebounds,7.5,U,2,,,,,0.0,,,,,9,36,hit,,-136,+108
+20261220,nba,DET@BOS,John Collins,DET,Points,12.5,O,2,,,,,0.0,,,,,16,30,held,,-113,-113
+20261220,nba,GS@MIL,Brandin Podziemski,GS,Assists,4.5,O,5,,,,,1.0,,,,,3,34,hit,,+102,-130
+20261220,nba,GS@MIL,Charles Bassey,GS,PTS + REB,18.5,U,2,,,,,0.5,,,,,26,29,hit,,-113,-113
+20261220,nba,GS@MIL,Charles Bassey,GS,Points,10.5,U,2,,,,,0.5,,,,,13,29,hit,,-113,-113
+20261220,nba,GS@MIL,Charles Bassey,GS,Rebounds,7.5,U,2,,,,,0.0,,,,,13,29,hit,,-125,-102
+20261220,nba,GS@MIL,Kel'el Ware,MIL,Rebounds,9.5,U,6,,,,,-0.67,,,,,6,32,held,,-118,-108
+20261220,nba,GS@MIL,Ryan Rollins,MIL,Assists,4.5,O,2,,,,,0.0,,,,,5,29,held,,-156,+122
+20261220,nba,GS@MIL,Ryan Rollins,MIL,PTS + AST,20.5,O,3,,,,,1.33,,,,,29,29,held,,-108,-122
+20261220,nba,GS@MIL,Ryan Rollins,MIL,PTS + AST + REB,24.5,O,3,,,,,0.67,,,,,36,29,held,,-111,-115
+20261220,nba,GS@MIL,Ryan Rollins,MIL,PTS + REB,19.5,O,3,,,,,0.67,,,,,31,29,held,,+100,-128
+20261220,nba,GS@MIL,Ryan Rollins,MIL,Points,15.5,O,3,,,,,1.33,,,,,24,29,held,,+100,-128
+20261220,nba,GS@MIL,Yaxel Lendeborg,GS,PTS + AST,24.5,U,3,,,,,1.0,,,,,30,34,hit,,-125,-106
+20261220,nba,GS@MIL,Yaxel Lendeborg,GS,PTS + AST + REB,32.5,U,3,,,,,1.0,,,,,36,34,hit,,-113,-113
+20261220,nba,GS@MIL,Yaxel Lendeborg,GS,PTS + REB,27.5,U,3,,,,,1.0,,,,,32,34,hit,,-108,-118
+20261220,nba,GS@MIL,Yaxel Lendeborg,GS,Points,19.5,U,3,,,,,0.33,,,,,26,34,hit,,-115,-111
+20261220,nba,GS@MIL,Yaxel Lendeborg,GS,REB + AST,12.5,U,3,,,,,0.67,,,,,10,34,held,,-108,-118
+20261220,nba,GS@MIL,Yaxel Lendeborg,GS,Rebounds,7.5,U,2,,,,,0.0,,,,,6,34,held,,+102,-130
+20261220,nba,HOU@TOR,Alperen Sengun,HOU,Rebounds,8.5,U,2,,,,,-0.5,,,,,10,36,hit,,-113,-113
+20261220,nba,HOU@TOR,Amen Thompson,HOU,Rebounds,6.5,U,2,,,,,-0.5,,,,,8,31,hit,,-113,-113
+20261220,nba,HOU@TOR,Fred VanVleet,HOU,PTS + AST,15.5,U,2,,,,,-2.0,,,,,25,34,hit,,-118,-112
+20261220,nba,HOU@TOR,Fred VanVleet,HOU,Points,10.5,U,2,,,,,-1.0,,,,,22,34,hit,,-115,-111
+20261220,nba,HOU@TOR,Fred VanVleet,HOU,Rebounds,2.5,O,2,,,,,0.0,,,,,3,34,held,,-106,-120
+20261220,nba,HOU@TOR,Immanuel Quickley,TOR,Assists,6.5,U,3,,,,,-0.67,,,,,7,29,hit,,-136,+106
+20261220,nba,HOU@TOR,Ja'Kobe Walter,TOR,PTS + REB,14.5,O,2,,,,,0.5,,,,,20,32,held,,-128,+100
+20261220,nba,HOU@TOR,Ja'Kobe Walter,TOR,Points,11.5,O,2,,,,,1.0,,,,,17,32,held,,-102,-125
+20261220,nba,HOU@TOR,Kevin Durant,HOU,REB + AST,8.5,U,2,,,,,-0.5,,,,,3,35,held,,+114,-146
+20261220,nba,HOU@TOR,Kevin Durant,HOU,Rebounds,4.5,U,2,,,,,-0.5,,,,,1,35,held,,-125,-102
+20261220,nba,IND@LAC,Aaron Nesmith,IND,Assists,2.5,U,2,,,,,0.0,,,,,2,31,held,,+124,-158
+20261220,nba,IND@LAC,Aaron Nesmith,IND,REB + AST,6.5,U,2,,,,,0.0,,,,,6,31,held,,-115,-111
+20261220,nba,IND@LAC,Aaron Nesmith,IND,Rebounds,4.5,U,2,,,,,0.5,,,,,4,31,held,,+112,-142
+20261220,nba,IND@LAC,Andrew Nembhard,IND,PTS + AST,21.5,U,2,,,,,2.0,,,,,31,33,hit,,-112,-118
+20261220,nba,IND@LAC,Andrew Nembhard,IND,PTS + REB,16.5,U,9,,,,,-0.22,,,,,26,33,hit,,-113,-113
+20261220,nba,IND@LAC,Andrew Nembhard,IND,Points,13.5,U,9,,,,,-0.56,,,,,21,33,hit,,-104,-122
+20261220,nba,IND@LAC,Brandon Ingram,LAC,Assists,3.5,U,2,,,,,-1.0,,,,,2,30,held,,-146,+114
+20261220,nba,IND@LAC,Brandon Ingram,LAC,PTS + AST,23.5,U,2,,,,,-2.0,,,,,24,30,hit,,-106,-125
+20261220,nba,IND@LAC,Brandon Ingram,LAC,PTS + AST + REB,28.5,U,2,,,,,-2.0,,,,,27,30,held,,-115,-111
+20261220,nba,IND@LAC,Brandon Ingram,LAC,PTS + REB,24.5,U,2,,,,,-2.0,,,,,25,30,hit,,-115,-111
+20261220,nba,IND@LAC,Brandon Ingram,LAC,Points,19.5,U,2,,,,,-1.0,,,,,22,30,hit,,-102,-125
+20261220,nba,IND@LAC,Brandon Ingram,LAC,REB + AST,9.5,U,2,,,,,0.0,,,,,5,30,held,,+102,-130
+20261220,nba,IND@LAC,Brandon Ingram,LAC,Rebounds,5.5,U,2,,,,,0.0,,,,,3,30,held,,+110,-140
+20261220,nba,IND@LAC,Brook Lopez,LAC,PTS + REB,15.5,U,5,,,,,0.8,,,,,29,28,hit,,+100,-128
+20261220,nba,IND@LAC,Brook Lopez,LAC,Points,10.5,U,5,,,,,0.4,,,,,21,28,hit,,-104,-122
+20261220,nba,IND@LAC,Brook Lopez,LAC,Rebounds,4.5,U,4,,,,,0.0,,,,,8,28,hit,,-122,-104
+20261220,nba,IND@LAC,Darius Garland,LAC,PTS + AST,25.5,U,2,,,,,0.0,,,,,31,37,hit,,-106,-125
+20261220,nba,IND@LAC,Darius Garland,LAC,PTS + AST + REB,27.5,U,2,,,,,-1.0,,,,,34,37,hit,,-120,-106
+20261220,nba,IND@LAC,Darius Garland,LAC,PTS + REB,21.5,U,2,,,,,0.0,,,,,21,37,held,,-102,-125
+20261220,nba,IND@LAC,Darius Garland,LAC,Points,18.5,U,2,,,,,-0.5,,,,,18,37,held,,-111,-115
+20261220,nba,IND@LAC,Darius Garland,LAC,Rebounds,2.5,U,2,,,,,0.0,,,,,3,37,hit,,-102,-125
+20261220,nba,IND@LAC,Ivica Zubac,IND,Assists,2.5,U,2,,,,,0.0,,,,,1,29,held,,+126,-162
+20261220,nba,IND@LAC,Ivica Zubac,IND,REB + AST,13.5,U,2,,,,,0.0,,,,,14,29,hit,,-130,+102
+20261220,nba,IND@LAC,Ivica Zubac,IND,Rebounds,11.5,U,2,,,,,0.0,,,,,13,29,hit,,-113,-113
+20261220,nba,IND@LAC,Keaton Wagler,LAC,Assists,2.5,U,2,,,,,0.0,,,,,2,28,held,,-115,-111
+20261220,nba,IND@LAC,Keaton Wagler,LAC,PTS + AST,15.5,O,2,,,,,3.0,,,,,11,28,hit,,+100,-132
+20261220,nba,IND@LAC,Keaton Wagler,LAC,PTS + AST + REB,18.5,O,2,,,,,2.5,,,,,14,28,hit,,-120,-106
+20261220,nba,IND@LAC,Keaton Wagler,LAC,PTS + REB,15.5,O,2,,,,,2.5,,,,,12,28,hit,,-122,-104
+20261220,nba,IND@LAC,Keaton Wagler,LAC,Points,12.5,O,2,,,,,2.0,,,,,9,28,hit,,-102,-125
+20261220,nba,IND@LAC,Keaton Wagler,LAC,Rebounds,3.5,O,2,,,,,0.5,,,,,3,28,hit,,+102,-130
+20261220,nba,IND@LAC,Kelly Oubre Jr.,IND,Rebounds,4.5,U,2,,,,,0.0,,,,,1,26,held,,+102,-130
+20261220,nba,IND@LAC,Max Strus,LAC,Assists,2.5,U,4,,,,,0.0,,,,,2,36,held,,+106,-136
+20261220,nba,IND@LAC,Max Strus,LAC,PTS + AST,11.5,U,2,,,,,1.0,,,,,27,36,hit,,-108,-122
+20261220,nba,IND@LAC,Max Strus,LAC,PTS + AST + REB,15.5,U,4,,,,,1.25,,,,,32,36,hit,,-115,-111
+20261220,nba,IND@LAC,Max Strus,LAC,PTS + REB,12.5,U,2,,,,,0.5,,,,,30,36,hit,,-128,+100
+20261220,nba,IND@LAC,Max Strus,LAC,Points,8.5,U,4,,,,,1.25,,,,,25,36,hit,,-120,-106
+20261220,nba,IND@LAC,Max Strus,LAC,REB + AST,6.5,U,2,,,,,-0.5,,,,,7,36,hit,,-115,-111
+20261220,nba,IND@LAC,Max Strus,LAC,Rebounds,4.5,U,2,,,,,0.5,,,,,5,36,hit,,+126,-162
+20261220,nba,IND@LAC,Pascal Siakam,IND,Assists,3.5,U,2,,,,,0.0,,,,,3,36,held,,+120,-154
+20261220,nba,IND@LAC,Pascal Siakam,IND,PTS + AST,25.5,U,6,,,,,0.33,,,,,27,36,hit,,-128,-104
+20261220,nba,IND@LAC,Pascal Siakam,IND,PTS + AST + REB,31.5,U,5,,,,,0.6,,,,,32,36,hit,,-115,-111
+20261220,nba,IND@LAC,Pascal Siakam,IND,PTS + REB,28.5,U,5,,,,,0.8,,,,,29,36,hit,,-106,-120
+20261220,nba,IND@LAC,Pascal Siakam,IND,Points,22.5,U,5,,,,,0.8,,,,,24,36,hit,,-113,-113
+20261220,nba,IND@LAC,Pascal Siakam,IND,REB + AST,8.5,U,5,,,,,-0.4,,,,,8,36,held,,-136,+106
+20261220,nba,IND@LAC,Pascal Siakam,IND,Rebounds,5.5,U,5,,,,,-0.4,,,,,5,36,held,,-113,-113
+20261220,nba,IND@LAC,T.J. McConnell,IND,Points,7.5,U,2,,,,,-1.0,,,,,13,16,hit,,-128,+100
+20261220,nba,OKC@ATL,Aday Mara,OKC,Rebounds,8.5,U,2,,,,,0.5,,,,,7,25,held,,-120,-106
+20261220,nba,OKC@ATL,Corey Kispert,ATL,PTS + REB,17.5,O,2,,,,,3.5,,,,,11,21,hit,,-106,-120
+20261220,nba,OKC@ATL,Corey Kispert,ATL,Points,13.5,O,2,,,,,2.5,,,,,9,21,hit,,-113,-113
+20261220,nba,OKC@ATL,Dyson Daniels,ATL,Assists,6.5,O,3,,,,,-0.33,,,,,7,34,held,,-113,-113
+20261220,nba,OKC@ATL,Dyson Daniels,ATL,REB + AST,15.5,O,3,,,,,0.33,,,,,13,34,hit,,-113,-113
+20261220,nba,OKC@ATL,Dyson Daniels,ATL,Rebounds,8.5,O,3,,,,,0.33,,,,,6,34,hit,,-125,-102
+20261220,nba,OKC@ATL,Jared McCain,OKC,Points,16.5,O,5,,,,,2.2,,,,,25,30,held,,-122,-104
+20261220,nba,OKC@ATL,Jared McCain,OKC,Rebounds,3.5,U,4,,,,,0.5,,,,,2,30,held,,+116,-148
+20261220,nba,OKC@ATL,Kenrich Williams,OKC,Rebounds,4.5,U,2,,,,,0.0,,,,,2,28,held,,-130,+102
+20261220,nba,OKC@ATL,Kingston Flemings,ATL,Assists,6.5,U,3,,,,,0.0,,,,,8,36,hit,,+108,-138
+20261220,nba,OKC@ATL,Kingston Flemings,ATL,REB + AST,10.5,U,3,,,,,0.33,,,,,14,36,hit,,+112,-142
+20261220,nba,OKC@ATL,Luguentz Dort,ATL,Rebounds,3.5,O,2,,,,,0.0,,,,,5,33,held,,-111,-115
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,Assists,3.5,O,3,,,,,0.67,,,,,2,36,hit,,-102,-125
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,PTS + AST,26.5,O,2,,,,,1.0,,,,,24,36,hit,,-112,-118
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,PTS + AST + REB,30.5,O,2,,,,,1.0,,,,,27,36,hit,,-104,-122
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,PTS + REB,26.5,O,2,,,,,0.5,,,,,25,36,hit,,-111,-115
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,Points,22.5,O,2,,,,,0.0,,,,,22,36,hit,,-120,-106
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,REB + AST,7.5,O,2,,,,,1.0,,,,,5,36,hit,,+114,-146
+20261220,nba,OKC@ATL,Nickeil Alexander-Walker,ATL,Rebounds,3.5,O,2,,,,,0.0,,,,,3,36,hit,,-111,-115
+20261220,nba,OKC@ATL,Onyeka Okongwu,ATL,Rebounds,7.5,O,2,,,,,0.0,,,,,10,36,held,,-108,-118
+20261220,nba,OKC@ATL,Shai Gilgeous-Alexander,OKC,Assists,5.5,U,4,,,,,0.0,,,,,6,38,hit,,-113,-113
+20261220,nba,OKC@ATL,Shai Gilgeous-Alexander,OKC,PTS + AST,37.5,U,2,,,,,1.0,,,,,40,38,hit,,-106,-125
+20261220,nba,OKC@ATL,Shai Gilgeous-Alexander,OKC,PTS + AST + REB,41.5,U,5,,,,,0.6,,,,,46,38,hit,,-106,-120
+20261220,nba,OKC@ATL,Shai Gilgeous-Alexander,OKC,PTS + REB,35.5,U,5,,,,,0.6,,,,,40,38,hit,,-108,-118
+20261220,nba,OKC@ATL,Shai Gilgeous-Alexander,OKC,Points,30.5,U,2,,,,,-0.5,,,,,34,38,hit,,-128,+100
+20261220,nba,PHX@MEM,Cam Spencer,MEM,PTS + AST,24.5,O,2,,,,,0.5,,,,,18,36,hit,,-122,-108
+20261220,nba,PHX@MEM,Cam Spencer,MEM,PTS + AST + REB,28.5,O,2,,,,,1.0,,,,,24,36,hit,,-115,-111
+20261220,nba,PHX@MEM,Cam Spencer,MEM,PTS + REB,21.5,O,2,,,,,1.5,,,,,17,36,hit,,-104,-122
+20261220,nba,PHX@MEM,Cam Spencer,MEM,Points,17.5,O,2,,,,,1.0,,,,,11,36,hit,,-108,-118
+20261220,nba,PHX@MEM,Cam Spencer,MEM,Rebounds,3.5,O,2,,,,,0.0,,,,,6,36,held,,-118,-108
+20261220,nba,PHX@MEM,Cedric Coward,MEM,Assists,3.5,U,2,,,,,-0.5,,,,,3,36,held,,-148,+116
+20261220,nba,PHX@MEM,Dejounte Murray,PHX,Assists,4.5,U,2,,,,,0.0,,,,,5,32,hit,,-113,-113
+20261220,nba,PHX@MEM,Dejounte Murray,PHX,PTS + AST,18.5,U,2,,,,,1.0,,,,,20,32,hit,,-130,-102
+20261220,nba,PHX@MEM,Dejounte Murray,PHX,PTS + AST + REB,23.5,U,2,,,,,2.0,,,,,23,32,held,,-115,-111
+20261220,nba,PHX@MEM,Dejounte Murray,PHX,PTS + REB,18.5,U,2,,,,,1.0,,,,,18,32,held,,-125,-102
+20261220,nba,PHX@MEM,Dejounte Murray,PHX,Points,14.5,U,4,,,,,2.75,,,,,15,32,hit,,+100,-128
+20261220,nba,PHX@MEM,Dejounte Murray,PHX,REB + AST,9.5,U,2,,,,,1.0,,,,,8,32,held,,+106,-132
+20261220,nba,PHX@MEM,Devin Booker,PHX,PTS + AST,33.5,O,3,,,,,2.67,,,,,40,39,held,,-125,-106
+20261220,nba,PHX@MEM,Devin Booker,PHX,PTS + AST + REB,37.5,O,3,,,,,3.67,,,,,49,39,held,,-111,-115
+20261220,nba,PHX@MEM,Devin Booker,PHX,PTS + REB,32.5,O,3,,,,,3.67,,,,,44,39,held,,-106,-120
+20261220,nba,PHX@MEM,Devin Booker,PHX,Points,28.5,O,3,,,,,3.33,,,,,35,39,held,,-115,-111
+20261220,nba,PHX@MEM,Devin Booker,PHX,REB + AST,8.5,O,2,,,,,0.5,,,,,14,39,held,,-106,-120
+20261220,nba,PHX@MEM,Devin Booker,PHX,Rebounds,3.5,O,2,,,,,0.5,,,,,9,39,held,,+114,-148
+20261220,nba,PHX@MEM,Jaylen Wells,MEM,Rebounds,2.5,O,2,,,,,-0.5,,,,,5,23,held,,-158,+124
+20261220,nba,PHX@MEM,Jordan Goodwin,PHX,Points,8.5,U,3,,,,,0.33,,,,,12,20,hit,,-115,-111
+20261220,nba,PHX@MEM,Khaman Maluach,PHX,PTS + REB,17.5,O,3,,,,,1.0,,,,,10,22,hit,,-115,-111
+20261220,nba,PHX@MEM,Khaman Maluach,PHX,Points,9.5,O,3,,,,,0.67,,,,,4,22,hit,,-118,-108
+20261220,nba,PHX@MEM,Miles Bridges,PHX,REB + AST,8.5,U,2,,,,,-0.5,,,,,7,38,held,,-140,+112
+20261220,nba,PHX@MEM,Miles Bridges,PHX,Rebounds,6.5,U,2,,,,,0.0,,,,,6,38,held,,+110,-140
+20261220,nba,PHX@MEM,Oso Ighodaro,PHX,Rebounds,4.5,U,2,,,,,0.0,,,,,7,25,hit,,+114,-146
+20261220,nba,PHX@MEM,Zach Edey,MEM,PTS + REB,19.5,U,3,,,,,2.0,,,,,14,25,held,,-104,-122
+20261220,nba,PHX@MEM,Zach Edey,MEM,Points,10.5,U,3,,,,,0.67,,,,,6,25,held,,-128,+100
+20261220,nba,PHX@MEM,Zach Edey,MEM,Rebounds,7.5,U,3,,,,,0.0,,,,,8,25,hit,,-128,+100
+20261220,nba,SA@NO,Derik Queen,NO,Assists,2.5,U,2,,,,,0.0,,,,,1,24,held,,+126,-162
+20261220,nba,SA@NO,Derik Queen,NO,PTS + AST,12.5,U,2,,,,,-1.5,,,,,9,24,held,,-118,-112
+20261220,nba,SA@NO,Derik Queen,NO,Points,10.5,U,2,,,,,-0.5,,,,,8,24,held,,+100,-128
+20261220,nba,SA@NO,Devin Vassell,SA,Assists,2.5,U,4,,,,,-0.75,,,,,5,31,hit,,-150,+118
+20261220,nba,SA@NO,Devin Vassell,SA,PTS + AST,14.5,U,4,,,,,-2.75,,,,,26,31,hit,,-130,-102
+20261220,nba,SA@NO,Devin Vassell,SA,PTS + REB,16.5,U,2,,,,,-0.5,,,,,27,31,hit,,+100,-128
+20261220,nba,SA@NO,Devin Vassell,SA,Points,11.5,U,2,,,,,-1.5,,,,,21,31,hit,,-128,+100
+20261220,nba,SA@NO,Devin Vassell,SA,Rebounds,4.5,U,3,,,,,0.33,,,,,6,31,hit,,+134,-172
+20261220,nba,SA@NO,Dylan Harper,SA,PTS + AST,24.5,O,2,,,,,1.0,,,,,20,34,hit,,-122,-108
+20261220,nba,SA@NO,Dylan Harper,SA,Rebounds,4.5,U,2,,,,,0.0,,,,,7,34,hit,,-113,-113
+20261220,nba,SA@NO,Jalen Green,NO,Assists,3.5,O,3,,,,,0.33,,,,,5,32,held,,+104,-132
+20261220,nba,SA@NO,Jalen Green,NO,PTS + REB,18.5,O,3,,,,,0.33,,,,,20,32,held,,-115,-111
+20261220,nba,SA@NO,Jalen Green,NO,Points,14.5,O,3,,,,,-0.33,,,,,15,32,held,,-122,-104
+20261220,nba,SA@NO,Jeremiah Fears,NO,PTS + AST,17.5,U,2,,,,,-1.5,,,,,14,37,held,,-114,-114
+20261220,nba,SA@NO,Jeremiah Fears,NO,Rebounds,4.5,O,2,,,,,1.0,,,,,3,37,hit,,+124,-160
+20261220,nba,SA@NO,Stephon Castle,SA,Rebounds,5.5,U,2,,,,,0.0,,,,,4,32,held,,-106,-120
+20261220,nba,SA@NO,Victor Wembanyama,SA,Assists,2.5,O,2,,,,,0.0,,,,,1,35,hit,,-148,+116
+20261220,nba,SA@NO,Victor Wembanyama,SA,PTS + AST + REB,46.5,U,2,,,,,1.0,,,,,40,35,held,,-113,-113
+20261220,nba,SA@NO,Victor Wembanyama,SA,PTS + REB,43.5,U,2,,,,,1.0,,,,,39,35,held,,-113,-113
+20261220,nba,SA@NO,Victor Wembanyama,SA,REB + AST,15.5,O,2,,,,,0.5,,,,,13,35,hit,,-106,-120
+20261220,nba,SA@NO,Victor Wembanyama,SA,Rebounds,12.5,O,2,,,,,0.5,,,,,12,35,hit,,-106,-120
+20261220,nba,SAC@MIA,Bobby Portis,MIA,PTS + REB,12.5,U,3,,,,,0.33,,,,,15,19,hit,,+102,-130
+20261220,nba,SAC@MIA,Bobby Portis,MIA,Points,7.5,U,3,,,,,0.33,,,,,6,19,held,,-108,-118
+20261220,nba,SAC@MIA,Bobby Portis,MIA,Rebounds,4.5,U,3,,,,,-0.33,,,,,9,19,hit,,-111,-115
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,Assists,7.5,O,2,,,,,0.5,,,,,13,33,held,,+122,-156
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,PTS + AST,31.5,U,2,,,,,0.0,,,,,38,33,hit,,-108,-122
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,PTS + AST + REB,34.5,U,2,,,,,-0.5,,,,,41,33,hit,,-113,-113
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,PTS + REB,27.5,U,2,,,,,0.0,,,,,28,33,hit,,-108,-118
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,Points,24.5,U,2,,,,,0.0,,,,,25,33,hit,,+100,-128
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,REB + AST,10.5,O,2,,,,,0.5,,,,,16,33,held,,-111,-115
+20261220,nba,SAC@MIA,Darius Acuff Jr.,SAC,Rebounds,3.5,U,2,,,,,0.0,,,,,3,33,held,,+110,-140
+20261220,nba,SAC@MIA,De'Andre Hunter,SAC,Rebounds,4.5,O,2,,,,,0.0,,,,,4,38,hit,,-102,-125
+20261220,nba,SAC@MIA,Domantas Sabonis,SAC,Assists,3.5,U,5,,,,,-0.8,,,,,3,36,held,,-125,-102
+20261220,nba,SAC@MIA,Domantas Sabonis,SAC,Points,12.5,O,2,,,,,0.5,,,,,20,36,held,,-104,-122
+20261220,nba,SAC@MIA,Giannis Antetokounmpo,MIA,Assists,5.5,U,2,,,,,-0.5,,,,,6,33,hit,,+118,-150
+20261220,nba,SAC@MIA,Giannis Antetokounmpo,MIA,REB + AST,17.5,O,4,,,,,-0.25,,,,,16,33,hit,,-113,-113
+20261220,nba,SAC@MIA,Giannis Antetokounmpo,MIA,Rebounds,12.5,O,4,,,,,0.0,,,,,10,33,hit,,+100,-128
+20261220,nba,SAC@MIA,Klay Thompson,MIA,PTS + AST + REB,17.5,U,2,,,,,-1.0,,,,,14,27,held,,-128,+100
+20261220,nba,SAC@MIA,Klay Thompson,MIA,Points,14.5,U,2,,,,,0.5,,,,,11,27,held,,+106,-136
+20261220,nba,SAC@MIA,Pelle Larsson,MIA,PTS + AST,13.5,O,2,,,,,0.0,,,,,8,30,hit,,-120,-110
+20261220,nba,SAC@MIA,Pelle Larsson,MIA,PTS + AST + REB,16.5,O,2,,,,,-0.5,,,,,12,30,hit,,-122,-104
+20261220,nba,SAC@MIA,Ryan Conwell,MIA,Rebounds,2.5,U,2,,,,,0.0,,,,,0,24,held,,+124,-160
+20261220,nba,SAC@MIA,Zach LaVine,SAC,Assists,2.5,U,2,,,,,0.0,,,,,3,34,hit,,+126,-162
+20261220,nba,SAC@MIA,Zach LaVine,SAC,REB + AST,5.5,U,2,,,,,-0.5,,,,,7,34,hit,,-104,-122
+20261220,nba,SAC@MIA,Zach LaVine,SAC,Rebounds,3.5,U,2,,,,,0.0,,,,,4,34,hit,,+132,-170
+20261220,nba,UTAH@CLE,Ace Bailey,UTAH,Points,12.5,O,2,,,,,-0.5,,,,,24,34,held,,-128,+100
+20261220,nba,UTAH@CLE,Ace Bailey,UTAH,Rebounds,4.5,U,2,,,,,0.0,,,,,4,34,held,,-120,-106
+20261220,nba,UTAH@CLE,Brice Sensabaugh,UTAH,PTS + REB,14.5,O,2,,,,,0.0,,,,,11,19,hit,,-106,-120
+20261220,nba,UTAH@CLE,Brice Sensabaugh,UTAH,Points,10.5,O,2,,,,,-0.5,,,,,9,19,hit,,-118,-108
+20261220,nba,UTAH@CLE,Donovan Mitchell,CLE,PTS + AST + REB,34.5,U,2,,,,,1.0,,,,,34,37,held,,-122,-104
+20261220,nba,UTAH@CLE,Donovan Mitchell,CLE,Rebounds,4.5,U,2,,,,,0.0,,,,,2,37,held,,+130,-166
+20261220,nba,UTAH@CLE,James Harden,CLE,Assists,6.5,O,4,,,,,0.0,,,,,8,34,held,,-132,+104
+20261220,nba,UTAH@CLE,James Harden,CLE,REB + AST,11.5,O,4,,,,,0.75,,,,,12,34,held,,-104,-122
+20261220,nba,UTAH@CLE,Jaren Jackson Jr.,UTAH,Points,13.5,O,2,,,,,2.5,,,,,10,21,hit,,-106,-120
+20261220,nba,UTAH@CLE,Jaren Jackson Jr.,UTAH,Rebounds,3.5,U,3,,,,,-0.33,,,,,7,21,hit,,-128,+100
+20261220,nba,UTAH@CLE,Jarrett Allen,CLE,Points,12.5,O,3,,,,,1.0,,,,,11,27,hit,,-106,-120
+20261220,nba,UTAH@CLE,Jarrett Allen,CLE,Rebounds,7.5,U,2,,,,,0.0,,,,,5,27,held,,-125,-102
+20261220,nba,UTAH@CLE,Jaxson Hayes,UTAH,PTS + REB,11.5,U,2,,,,,-1.5,,,,,26,28,hit,,-128,+100
+20261220,nba,UTAH@CLE,Jaxson Hayes,UTAH,Points,6.5,U,2,,,,,-1.0,,,,,19,28,hit,,-115,-108
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,Assists,6.5,U,2,,,,,-0.5,,,,,12,36,hit,,+112,-142
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,PTS + AST,26.5,U,2,,,,,1.0,,,,,33,36,hit,,-106,-125
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,PTS + AST + REB,29.5,U,2,,,,,0.0,,,,,39,36,hit,,-113,-113
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,PTS + REB,22.5,U,2,,,,,0.0,,,,,27,36,hit,,-122,-104
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,Points,19.5,U,2,,,,,0.5,,,,,21,36,hit,,-113,-113
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,REB + AST,9.5,U,4,,,,,-1.0,,,,,18,36,hit,,-118,-108
+20261220,nba,UTAH@CLE,Keyonte George,UTAH,Rebounds,3.5,U,4,,,,,0.0,,,,,6,36,hit,,+112,-142
+20261220,nba,UTAH@CLE,Lauri Markkanen,UTAH,PTS + REB,24.5,U,4,,,,,-0.25,,,,,29,35,hit,,-104,-122
+20261220,nba,UTAH@CLE,Lauri Markkanen,UTAH,Points,18.5,U,2,,,,,-0.5,,,,,20,35,hit,,-104,-122
+20261220,nba,UTAH@CLE,Meleek Thomas,CLE,Points,9.5,O,3,,,,,1.67,,,,,5,20,hit,,+104,-132
+20261220,nba,UTAH@CLE,Sam Merrill,CLE,PTS + AST + REB,14.5,O,3,,,,,2.0,,,,,13,22,hit,,-111,-115
+20261220,nba,UTAH@CLE,Sam Merrill,CLE,Rebounds,2.5,O,2,,,,,0.0,,,,,3,22,held,,-146,+114
+20261220,nba,WSH@BKN,AJ Dybantsa,WSH,Points,17.5,O,2,,,,,0.5,,,,,10,37,hit,,-115,-111
+20261220,nba,WSH@BKN,AJ Dybantsa,WSH,REB + AST,9.5,U,3,,,,,-0.67,,,,,15,37,hit,,-113,-113
+20261220,nba,WSH@BKN,AJ Dybantsa,WSH,Rebounds,6.5,U,3,,,,,-0.67,,,,,9,37,hit,,-122,-104
+20261220,nba,WSH@BKN,Bilal Coulibaly,WSH,Rebounds,2.5,O,2,,,,,-0.5,,,,,2,17,hit,,-172,+134
+20261220,nba,WSH@BKN,Danny Wolf,BKN,PTS + REB,13.5,U,4,,,,,-1.5,,,,,8,21,held,,-125,-102
+20261220,nba,WSH@BKN,Day'Ron Sharpe,BKN,Assists,3.5,O,3,,,,,0.33,,,,,2,27,hit,,-111,-115
+20261220,nba,WSH@BKN,Day'Ron Sharpe,BKN,PTS + AST,13.5,O,2,,,,,0.5,,,,,13,27,hit,,-104,-128
+20261220,nba,WSH@BKN,Day'Ron Sharpe,BKN,PTS + AST + REB,22.5,O,2,,,,,1.0,,,,,19,27,hit,,-108,-118
+20261220,nba,WSH@BKN,Day'Ron Sharpe,BKN,PTS + REB,18.5,O,2,,,,,0.5,,,,,17,27,hit,,-115,-111
+20261220,nba,WSH@BKN,Day'Ron Sharpe,BKN,REB + AST,12.5,O,3,,,,,1.0,,,,,8,27,hit,,-106,-120
+20261220,nba,WSH@BKN,Day'Ron Sharpe,BKN,Rebounds,9.5,O,2,,,,,1.0,,,,,6,27,hit,,+114,-146
+20261220,nba,WSH@BKN,Julius Randle,BKN,Assists,4.5,U,6,,,,,0.5,,,,,8,38,hit,,+106,-136
+20261220,nba,WSH@BKN,Julius Randle,BKN,PTS + AST,27.5,O,2,,,,,2.0,,,,,23,38,hit,,-118,-112
+20261220,nba,WSH@BKN,Julius Randle,BKN,PTS + AST + REB,34.5,O,7,,,,,2.29,,,,,31,38,hit,,-115,-111
+20261220,nba,WSH@BKN,Julius Randle,BKN,PTS + REB,30.5,O,6,,,,,2.17,,,,,23,38,hit,,-104,-122
+20261220,nba,WSH@BKN,Julius Randle,BKN,Points,23.5,O,6,,,,,1.83,,,,,15,38,hit,,-102,-125
+20261220,nba,WSH@BKN,Mikel Brown Jr.,BKN,PTS + AST,21.5,O,5,,,,,2.0,,,,,24,32,held,,-114,-114
+20261220,nba,WSH@BKN,Mikel Brown Jr.,BKN,PTS + AST + REB,24.5,O,5,,,,,2.4,,,,,32,32,held,,-104,-122
+20261220,nba,WSH@BKN,Mikel Brown Jr.,BKN,PTS + REB,19.5,O,5,,,,,1.6,,,,,28,32,held,,-118,-108
+20261220,nba,WSH@BKN,Mikel Brown Jr.,BKN,Points,17.5,O,5,,,,,2.2,,,,,20,32,held,,-102,-125
+20261220,nba,WSH@BKN,Mikel Brown Jr.,BKN,REB + AST,6.5,U,2,,,,,0.0,,,,,12,32,hit,,-128,+100
+20261220,nba,WSH@BKN,Mikel Brown Jr.,BKN,Rebounds,2.5,U,3,,,,,0.0,,,,,8,32,hit,,+102,-130
+20261220,nba,WSH@BKN,Noah Clowney,BKN,Points,7.5,U,2,,,,,-1.5,,,,,0,9,held,,-120,-106
+20261220,nba,WSH@BKN,Trae Young,WSH,Assists,8.5,O,2,,,,,0.5,,,,,9,37,held,,-111,-115
+20261220,nba,WSH@BKN,Trae Young,WSH,REB + AST,10.5,O,2,,,,,0.0,,,,,12,37,held,,-136,+106
+20261220,nba,WSH@BKN,Trae Young,WSH,Rebounds,2.5,U,2,,,,,0.0,,,,,3,37,hit,,+124,-158
+20261220,nba,WSH@BKN,Trey Murphy III,BKN,REB + AST,7.5,O,2,,,,,0.5,,,,,2,33,hit,,-102,-125
+20261220,nba,WSH@BKN,Trey Murphy III,BKN,Rebounds,4.5,O,2,,,,,0.0,,,,,0,33,hit,,-128,+100
+20261220,nfl,ATL@WSH,Austin Ekeler,WSH,Receptions,2.5,U,2,,,,,0.0,,,,,0,,held,,+136,-182
+20261220,nfl,ATL@WSH,Austin Ekeler,WSH,Rush + Rec Yards,32.5,U,2,,,,,-2.5,,,,,25,,held,,-113,-113
+20261220,nfl,ATL@WSH,Bijan Robinson,ATL,Rush + Rec Yards,110.5,U,2,,,,,-15.0,,,,,105,,held,,-113,-113
+20261220,nfl,ATL@WSH,Bijan Robinson,ATL,Rushing Yards,76.5,U,2,,,,,-11.5,,,,,68,,held,,-113,-113
+20261220,nfl,ATL@WSH,Chig Okonkwo,WSH,Receiving Yards,33.5,U,3,,,,,-4.0,,,,,9,,held,,-113,-113
+20261220,nfl,ATL@WSH,Chig Okonkwo,WSH,Receptions,3.5,U,2,,,,,-1.0,,,,,1,,held,,-148,+112
+20261220,nfl,ATL@WSH,Drake London,ATL,Receiving Yards,78.5,O,4,,,,,9.0,,,,,0,,hit,,-113,-113
+20261220,nfl,ATL@WSH,Drake London,ATL,Receptions,5.5,O,4,,,,,0.25,,,,,0,,hit,,-158,+118
+20261220,nfl,ATL@WSH,Jacory Croskey-Merritt,WSH,Receiving Yards,2.5,U,3,,,,,-4.33,,,,,0,,held,,-113,-113
+20261220,nfl,ATL@WSH,Jacory Croskey-Merritt,WSH,Receptions,0.5,U,2,,,,,-1.0,,,,,0,,held,,-205,+152
+20261220,nfl,ATL@WSH,Jayden Daniels,WSH,Pass TDs,1.5,U,4,,,,,0.0,,,,,2,,hit,,+102,-132
+20261220,nfl,ATL@WSH,Jayden Daniels,WSH,Passing Yards,215.5,U,3,,,,,-3.33,,,,,192,,held,,-113,-113
+20261220,nfl,ATL@WSH,Kyle Pitts Sr.,ATL,Receiving Yards,34.5,O,2,,,,,5.0,,,,,57,,held,,-113,-113
+20261220,nfl,ATL@WSH,Stefon Diggs,WSH,Receiving Yards,47.5,U,2,,,,,-1.0,,,,,74,,hit,,-113,-113
+20261220,nfl,ATL@WSH,Stefon Diggs,WSH,Receptions,4.5,U,2,,,,,0.0,,,,,5,,hit,,-122,-108
+20261220,nfl,BAL@PIT,DK Metcalf,PIT,Receiving Yards,49.5,O,3,,,,,16.33,,,,,67,,held,,-114,-113
+20261220,nfl,BAL@PIT,Darnell Washington,PIT,Receptions,1.5,U,3,,,,,0.0,,,,,1,,held,,-102,-130
+20261220,nfl,BAL@PIT,Derrick Henry,BAL,Receiving Yards,8.5,U,2,,,,,-1.5,,,,,4,,held,,-113,-113
+20261220,nfl,BAL@PIT,Derrick Henry,BAL,Receptions,1.5,U,2,,,,,-1.0,,,,,3,,hit,,-132,-102
+20261220,nfl,BAL@PIT,Jacoby Brissett,BAL,Passing Yards,233.5,O,4,,,,,4.75,,,,,181,,hit,,-113,-113
+20261220,nfl,BAL@PIT,Jaylen Warren,PIT,Receiving Yards,16.5,O,2,,,,,0.0,,,,,10,,hit,,-113,-113
+20261220,nfl,BAL@PIT,Jaylen Warren,PIT,Receptions,3.5,O,2,,,,,1.0,,,,,2,,hit,,+148,-188
+20261220,nfl,BAL@PIT,Justice Hill,BAL,Rushing Yards,19.5,O,3,,,,,4.67,,,,,31,,held,,-114,-113
+20261220,nfl,BAL@PIT,Mark Andrews,BAL,Receiving Yards,19.5,U,3,,,,,-8.33,,,,,23,,hit,,-113,-113
+20261220,nfl,BAL@PIT,Mark Andrews,BAL,Receptions,2.5,U,3,,,,,-1.0,,,,,3,,hit,,-102,-130
+20261220,nfl,BAL@PIT,Mason Rudolph,PIT,Passing Yards,201.5,O,2,,,,,27.5,,,,,209,,held,,-113,-113
+20261220,nfl,BAL@PIT,Pat Freiermuth,PIT,Receiving Yards,28.5,O,2,,,,,10.5,,,,,42,,held,,-113,-113
+20261220,nfl,BAL@PIT,Pat Freiermuth,PIT,Receptions,2.5,O,2,,,,,0.5,,,,,5,,held,,-166,+124
+20261220,nfl,BAL@PIT,Rico Dowdle,PIT,Rush + Rec Yards,40.5,U,2,,,,,-4.5,,,,,58,,hit,,-113,-113
+20261220,nfl,BAL@PIT,Rico Dowdle,PIT,Rushing Yards,27.5,U,2,,,,,-5.5,,,,,38,,hit,,-113,-113
+20261220,nfl,BAL@PIT,Zay Flowers,BAL,Receiving Yards,80.5,O,4,,,,,7.0,,,,,44,,hit,,-113,-113
+20261220,nfl,BAL@PIT,Zay Flowers,BAL,Receptions,5.5,U,2,,,,,-0.5,,,,,6,,hit,,-158,+116
+20261220,nfl,CIN@CAR,Bryce Young,CAR,Passing Yards,258.5,O,4,,,,,20.5,,,,,340,,held,,-113,-113
+20261220,nfl,CIN@CAR,Bryce Young,CAR,Rushing Yards,4.5,U,5,,,,,-0.8,,,,,9,,hit,,-113,-113
+20261220,nfl,CIN@CAR,Chase Brown,CIN,Receiving Yards,28.5,O,2,,,,,10.0,,,,,3,,hit,,-113,-113
+20261220,nfl,CIN@CAR,Chase Brown,CIN,Receptions,3.5,O,2,,,,,0.0,,,,,2,,hit,,-180,+140
+20261220,nfl,CIN@CAR,Chuba Hubbard,CAR,Receiving Yards,20.5,O,3,,,,,2.0,,,,,10,,hit,,-113,-113
+20261220,nfl,CIN@CAR,Chuba Hubbard,CAR,Rush + Rec Yards,106.5,O,2,,,,,6.5,,,,,110,,held,,-113,-113
+20261220,nfl,CIN@CAR,Samaje Perine,CIN,Receptions,0.5,U,3,,,,,-1.0,,,,,2,,hit,,-240,+178
+20261220,nfl,CIN@CAR,Tetairoa McMillan,CAR,Receiving Yards,65.5,O,4,,,,,3.5,,,,,171,,held,,-113,-113
+20261220,nfl,CIN@CAR,Tommy Tremble,CAR,Receiving Yards,40.5,O,2,,,,,19.0,,,,,50,,held,,-113,-113
+20261220,nfl,CIN@CAR,Tommy Tremble,CAR,Receptions,3.5,O,2,,,,,1.5,,,,,6,,held,,-154,+116
+20261220,nfl,CLE@NYG,Denzel Boston,CLE,Receiving Yards,31.5,U,2,,,,,-1.5,,,,,16,,held,,-113,-113
+20261220,nfl,CLE@NYG,Denzel Boston,CLE,Receptions,2.5,U,2,,,,,0.0,,,,,1,,held,,-114,-114
+20261220,nfl,CLE@NYG,Harold Fannin Jr.,CLE,Receiving Yards,48.5,O,4,,,,,6.25,,,,,114,,held,,-113,-113
+20261220,nfl,CLE@NYG,Harold Fannin Jr.,CLE,Receptions,4.5,O,4,,,,,0.75,,,,,7,,held,,-118,-112
+20261220,nfl,CLE@NYG,Isaiah Likely,NYG,Receiving Yards,48.5,O,2,,,,,0.5,,,,,20,,hit,,-113,-113
+20261220,nfl,CLE@NYG,Jerry Jeudy,CLE,Receptions,1.5,O,5,,,,,-0.2,,,,,1,,hit,,-158,+118
+20261220,nfl,CLE@NYG,KC Concepcion,CLE,Receiving Yards,49.5,O,3,,,,,9.67,,,,,36,,hit,,-114,-113
+20261220,nfl,CLE@NYG,Malachi Fields,NYG,Receiving Yards,29.5,U,2,,,,,-8.5,,,,,5,,held,,-114,-113
+20261220,nfl,CLE@NYG,Malachi Fields,NYG,Receptions,2.5,U,2,,,,,-0.5,,,,,1,,held,,+114,-154
+20261220,nfl,CLE@NYG,Shedeur Sanders,CLE,Passing Yards,220.5,O,2,,,,,40.0,,,,,208,,hit,,-113,-113
+20261220,nfl,DAL@LAR,Blake Corum,LAR,Receptions,1.5,U,2,,,,,-1.0,,,,,2,,hit,,-138,+102
+20261220,nfl,DAL@LAR,Blake Corum,LAR,Rush + Rec Yards,109.5,O,2,,,,,15.5,,,,,154,,held,,-113,-113
+20261220,nfl,DAL@LAR,Blake Corum,LAR,Rushing Yards,93.5,O,7,,,,,37.0,,,,,149,,held,,-113,-113
+20261220,nfl,DAL@LAR,CeeDee Lamb,DAL,Receiving Yards,91.5,O,3,,,,,3.0,,,,,21,,hit,,-113,-113
+20261220,nfl,DAL@LAR,CeeDee Lamb,DAL,Receptions,7.5,U,2,,,,,0.0,,,,,2,,held,,+100,-136
+20261220,nfl,DAL@LAR,Colby Parkinson,LAR,Receiving Yards,26.5,O,2,,,,,5.0,,,,,71,,held,,-113,-113
+20261220,nfl,DAL@LAR,Colby Parkinson,LAR,Receptions,3.5,O,2,,,,,0.5,,,,,8,,held,,+100,-132
+20261220,nfl,DAL@LAR,Dak Prescott,DAL,Pass TDs,1.5,U,2,,,,,-0.5,,,,,0,,held,,-146,+112
+20261220,nfl,DAL@LAR,Dak Prescott,DAL,Rushing Yards,10.5,O,3,,,,,1.67,,,,,48,,held,,-113,-113
+20261220,nfl,DAL@LAR,George Pickens,DAL,Receiving Yards,60.5,U,2,,,,,-6.0,,,,,90,,hit,,-113,-113
+20261220,nfl,DAL@LAR,George Pickens,DAL,Receptions,5.5,U,2,,,,,0.0,,,,,5,,held,,+130,-174
+20261220,nfl,DAL@LAR,Javonte Williams,DAL,Receiving Yards,10.5,O,3,,,,,0.33,,,,,13,,held,,-113,-113
+20261220,nfl,DAL@LAR,Javonte Williams,DAL,Receptions,2.5,O,3,,,,,0.33,,,,,2,,hit,,+106,-140
+20261220,nfl,DAL@LAR,Konata Mumpfield,LAR,Receiving Yards,51.5,U,2,,,,,3.0,,,,,45,,held,,-113,-113
+20261220,nfl,DAL@LAR,Kyren Williams,LAR,Receiving Yards,16.5,U,8,,,,,-4.88,,,,,15,,held,,-113,-113
+20261220,nfl,DAL@LAR,Kyren Williams,LAR,Receptions,2.5,U,2,,,,,-0.5,,,,,3,,hit,,-118,-112
+20261220,nfl,DAL@LAR,Kyren Williams,LAR,Rush + Rec Yards,57.5,U,2,,,,,4.5,,,,,49,,held,,-113,-113
+20261220,nfl,DAL@LAR,Matthew Stafford,LAR,Pass TDs,1.5,U,3,,,,,0.0,,,,,2,,hit,,-158,+118
+20261220,nfl,DAL@LAR,Max Klare,LAR,Receiving Yards,7.5,O,2,,,,,-1.5,,,,,25,,held,,-113,-113
+20261220,nfl,DAL@LAR,Tutu Atwell,LAR,Receiving Yards,18.5,O,2,,,,,12.0,,,,,0,,hit,,-113,-113
+20261220,nfl,DAL@LAR,Tutu Atwell,LAR,Receptions,1.5,O,2,,,,,1.0,,,,,0,,hit,,+104,-138
+20261220,nfl,DAL@LAR,Tyler Higbee,LAR,Receiving Yards,36.5,O,2,,,,,8.0,,,,,4,,hit,,-113,-113
+20261220,nfl,DEN@LV,Ashton Jeanty,LV,Receiving Yards,28.5,O,4,,,,,0.5,,,,,86,,held,,-113,-113
+20261220,nfl,DEN@LV,Bo Nix,DEN,Passing Yards,233.5,O,2,,,,,31.5,,,,,326,,held,,-113,-113
+20261220,nfl,DEN@LV,Bo Nix,DEN,Rushing Yards,8.5,U,6,,,,,-2.17,,,,,0,,held,,-113,-113
+20261220,nfl,DEN@LV,Courtland Sutton,DEN,Receiving Yards,21.5,U,4,,,,,-4.5,,,,,26,,hit,,-113,-113
+20261220,nfl,DEN@LV,Courtland Sutton,DEN,Receptions,2.5,U,4,,,,,-0.25,,,,,1,,held,,+118,-160
+20261220,nfl,DEN@LV,Evan Engram,DEN,Receptions,2.5,U,3,,,,,0.33,,,,,2,,held,,+122,-166
+20261220,nfl,DEN@LV,Jaylen Waddle,DEN,Receiving Yards,45.5,O,4,,,,,4.75,,,,,14,,hit,,-113,-113
+20261220,nfl,DEN@LV,Jaylen Waddle,DEN,Receptions,3.5,O,3,,,,,0.0,,,,,3,,hit,,-136,+102
+20261220,nfl,DEN@LV,Jonah Coleman,DEN,Receiving Yards,8.5,U,2,,,,,-6.5,,,,,34,,hit,,-128,+100
+20261220,nfl,DEN@LV,Jonah Coleman,DEN,Receptions,1.5,U,2,,,,,-1.0,,,,,4,,hit,,+110,-154
+20261220,nfl,DEN@LV,Jonah Coleman,DEN,Rush + Rec Yards,85.5,U,2,,,,,-6.0,,,,,82,,held,,-113,-113
+20261220,nfl,DEN@LV,Michael Mayer,LV,Receiving Yards,22.5,O,2,,,,,-3.0,,,,,18,,hit,,-113,-113
+20261220,nfl,DEN@LV,Michael Mayer,LV,Receptions,2.5,O,2,,,,,0.0,,,,,2,,hit,,-128,-104
+20261220,nfl,DEN@LV,Pat Bryant,DEN,Receiving Yards,43.5,O,2,,,,,13.5,,,,,84,,held,,-113,-113
+20261220,nfl,DEN@LV,Pat Bryant,DEN,Receptions,3.5,O,2,,,,,1.0,,,,,7,,held,,-106,-125
+20261220,nfl,DEN@LV,RJ Harvey,DEN,Receiving Yards,26.5,O,2,,,,,6.0,,,,,39,,held,,-113,-113
+20261220,nfl,DEN@LV,RJ Harvey,DEN,Receptions,3.5,O,2,,,,,0.5,,,,,6,,held,,-130,-102
+20261220,nfl,DEN@LV,RJ Harvey,DEN,Rush + Rec Yards,45.5,O,2,,,,,4.5,,,,,57,,held,,-115,-111
+20261220,nfl,DET@MIN,Aaron Jones Sr.,MIN,Receiving Yards,13.5,O,4,,,,,4.75,,,,,21,,held,,-113,-113
+20261220,nfl,DET@MIN,Aaron Jones Sr.,MIN,Receptions,2.5,O,3,,,,,0.67,,,,,4,,held,,+116,-154
+20261220,nfl,DET@MIN,Aaron Jones Sr.,MIN,Rush + Rec Yards,50.5,O,2,,,,,-1.0,,,,,53,,held,,-111,-115
+20261220,nfl,DET@MIN,Isaac TeSlaa,DET,Receptions,1.5,U,2,,,,,0.0,,,,,1,,held,,+154,-210
+20261220,nfl,DET@MIN,Jared Goff,DET,Pass TDs,1.5,U,3,,,,,-0.67,,,,,0,,held,,+128,-168
+20261220,nfl,DET@MIN,Jared Goff,DET,Rushing Yards,2.5,O,5,,,,,1.2,,,,,-1,,hit,,-113,-113
+20261220,nfl,DET@MIN,Jordan Addison,MIN,Receptions,3.5,O,2,,,,,0.0,,,,,7,,held,,-110,-120
+20261220,nfl,DET@MIN,Jordan Mason,MIN,Rush + Rec Yards,50.5,U,2,,,,,-8.5,,,,,28,,held,,-115,-111
+20261220,nfl,DET@MIN,Kirk Cousins,MIN,Passing Yards,248.5,O,2,,,,,8.0,,,,,262,,held,,-113,-113
+20261220,nfl,DET@MIN,Sam LaPorta,DET,Receiving Yards,36.5,U,3,,,,,-9.33,,,,,13,,held,,-113,-113
+20261220,nfl,DET@MIN,Sam LaPorta,DET,Receptions,3.5,U,5,,,,,-0.6,,,,,5,,hit,,-110,-122
+20261220,nfl,DET@MIN,T.J. Hockenson,MIN,Receiving Yards,43.5,O,4,,,,,-0.5,,,,Questionable (illness),32,,hit,,-113,-113
+20261220,nfl,IND@TEN,Ashton Dulin,IND,Receiving Yards,13.5,U,2,,,,,-1.5,,,,,7,,held,,-113,-113
+20261220,nfl,IND@TEN,Ashton Dulin,IND,Receptions,1.5,U,2,,,,,0.0,,,,,1,,held,,+182,-250
+20261220,nfl,IND@TEN,Calvin Ridley,TEN,Receiving Yards,8.5,U,2,,,,,-6.5,,,,,12,,hit,,-102,-125
+20261220,nfl,IND@TEN,Calvin Ridley,TEN,Receptions,1.5,U,2,,,,,0.0,,,,,1,,held,,+158,-215
+20261220,nfl,IND@TEN,Cam Ward,TEN,Pass TDs,1.5,O,6,,,,,0.5,,,,,2,,held,,-106,-122
+20261220,nfl,IND@TEN,Cam Ward,TEN,Passing Yards,238.5,O,7,,,,,31.71,,,,,249,,held,,-113,-113
+20261220,nfl,IND@TEN,Carnell Tate,TEN,Receiving Yards,77.5,O,3,,,,,15.67,,,,,21,,hit,,-113,-113
+20261220,nfl,IND@TEN,Carnell Tate,TEN,Receptions,6.5,O,3,,,,,1.67,,,,,3,,hit,,+158,-215
+20261220,nfl,IND@TEN,Deion Burks,IND,Receiving Yards,13.5,O,2,,,,,0.5,,,,,5,,hit,,-113,-113
+20261220,nfl,IND@TEN,Deion Burks,IND,Receptions,1.5,U,4,,,,,-0.25,,,,,1,,held,,+120,-160
+20261220,nfl,IND@TEN,Jonathan Taylor,IND,Receiving Yards,19.5,O,2,,,,,3.5,,,,,30,,held,,-114,-113
+20261220,nfl,IND@TEN,Jonathan Taylor,IND,Receptions,3.5,O,3,,,,,0.67,,,,,5,,held,,+154,-215
+20261220,nfl,IND@TEN,Jonathan Taylor,IND,Rushing Yards,72.5,O,2,,,,,-1.0,,,,,16,,hit,,-113,-113
+20261220,nfl,IND@TEN,Nicholas Singleton,TEN,Rushing Yards,3.5,U,2,,,,,-1.0,,,,,0,,held,,-106,-120
+20261220,nfl,IND@TEN,Tony Pollard,TEN,Receiving Yards,19.5,U,2,,,,,2.0,,,,,15,,held,,-114,-113
+20261220,nfl,JAX@HOU,Brian Thomas Jr.,JAX,Receiving Yards,7.5,U,3,,,,,-14.33,,,,,0,,held,,-102,-125
+20261220,nfl,JAX@HOU,Brian Thomas Jr.,JAX,Receptions,0.5,U,4,,,,,-1.25,,,,,0,,held,,-225,+164
+20261220,nfl,JAX@HOU,C.J. Stroud,HOU,Pass TDs,1.5,U,2,,,,,0.0,,,,,1,,held,,-108,-120
+20261220,nfl,JAX@HOU,C.J. Stroud,HOU,Rushing Yards,11.5,U,2,,,,,-0.5,,,,,15,,hit,,-113,-113
+20261220,nfl,JAX@HOU,Jakobi Meyers,JAX,Receiving Yards,29.5,O,2,,,,,-24.5,,,,,0,,hit,,-114,-113
+20261220,nfl,JAX@HOU,Jakobi Meyers,JAX,Receptions,3.5,O,4,,,,,-0.75,,,,,0,,hit,,+122,-162
+20261220,nfl,JAX@HOU,Marvin Harrison Jr.,HOU,Receiving Yards,30.5,O,3,,,,,4.67,,,,,58,,held,,-113,-113
+20261220,nfl,JAX@HOU,Marvin Harrison Jr.,HOU,Receptions,2.5,O,3,,,,,0.33,,,,,4,,held,,-138,+104
+20261220,nfl,JAX@HOU,Tank Dell,HOU,Receiving Yards,33.5,U,2,,,,,1.5,,,,,68,,hit,,-113,-113
+20261220,nfl,JAX@HOU,Tank Dell,HOU,Receptions,2.5,O,2,,,,,0.0,,,,,5,,held,,-136,+102
+20261220,nfl,JAX@HOU,Travis Hunter,JAX,Receiving Yards,4.5,U,2,,,,,-11.0,,,,,0,,held,,-111,-115
+20261220,nfl,JAX@HOU,Travis Hunter,JAX,Receptions,0.5,U,2,,,,,-1.0,,,,,0,,held,,-215,+154
+20261220,nfl,JAX@HOU,Woody Marks,HOU,Receptions,2.5,O,3,,,,,0.67,,,,,3,,held,,+106,-140
+20261220,nfl,JAX@HOU,Xavier Hutchinson,HOU,Receiving Yards,35.5,O,2,,,,,8.0,,,,,24,,hit,,-113,-113
+20261220,nfl,JAX@HOU,Xavier Hutchinson,HOU,Receptions,2.5,O,2,,,,,0.0,,,,,4,,held,,-172,+128
+20261220,nfl,MIA@GB,Chris Bell,MIA,Receiving Yards,22.5,O,2,,,,,4.0,,,,,19,,hit,,-113,-113
+20261220,nfl,MIA@GB,Jordan Love,GB,Pass TDs,2.5,O,2,,,,,1.0,,,,,2,,hit,,+120,-160
+20261220,nfl,MIA@GB,Jordan Love,GB,Passing Yards,280.5,O,2,,,,,17.5,,,,,215,,hit,,-113,-113
+20261220,nfl,MIA@GB,Jordan Love,GB,Rushing Yards,1.5,U,2,,,,,-1.0,,,,,47,,hit,,-106,-120
+20261220,nfl,MIA@GB,Josh Jacobs,GB,Receiving Yards,18.5,U,2,,,,,0.5,,,,,23,,hit,,-113,-113
+20261220,nfl,MIA@GB,Josh Jacobs,GB,Rushing Yards,70.5,O,2,,,,,14.5,,,,,82,,held,,-113,-113
+20261220,nfl,MIA@GB,Kevin Coleman Jr.,MIA,Receiving Yards,15.5,O,2,,,,,4.0,,,,,43,,held,,-113,-113
+20261220,nfl,MIA@GB,Kevin Coleman Jr.,MIA,Receptions,1.5,O,2,,,,,0.0,,,,,2,,held,,-122,-108
+20261220,nfl,MIA@GB,Matthew Golden,GB,Receiving Yards,83.5,O,2,,,,,11.5,,,,,38,,hit,,-113,-113
+20261220,nfl,NO@TB,Baker Mayfield,TB,Passing Yards,231.5,O,3,,,,,31.0,,,,,167,,hit,,-113,-113
+20261220,nfl,NO@TB,Cade Otton,TB,Receiving Yards,30.5,O,3,,,,,4.33,,,,,32,,held,,-113,-113
+20261220,nfl,NO@TB,Cade Otton,TB,Receptions,3.5,O,3,,,,,1.0,,,,,2,,hit,,+120,-148
+20261220,nfl,NO@TB,Devaughn Vele,NO,Receiving Yards,28.5,O,4,,,,,3.25,,,,,0,,hit,,-113,-113
+20261220,nfl,NO@TB,Devaughn Vele,NO,Receptions,3.5,O,4,,,,,1.0,,,,,0,,hit,,+120,-160
+20261220,nfl,NO@TB,Emeka Egbuka,TB,Receptions,4.5,O,3,,,,,1.0,,,,,2,,hit,,+126,-158
+20261220,nfl,NO@TB,Jordyn Tyson,NO,Receiving Yards,35.5,U,4,,,,,-7.0,,,,,38,,hit,,-113,-113
+20261220,nfl,NO@TB,Jordyn Tyson,NO,Receptions,3.5,U,4,,,,,-0.75,,,,,4,,hit,,-112,-122
+20261220,nfl,NO@TB,Spencer Rattler,NO,Rushing Yards,18.5,O,2,,,,,2.5,,,,,14,,hit,,-113,-113
+20261220,nfl,NO@TB,Ted Hurst III,TB,Receiving Yards,41.5,O,4,,,,,19.25,,,,,29,,hit,,-113,-113
+20261220,nfl,NO@TB,Ted Hurst III,TB,Receptions,3.5,O,4,,,,,2.0,,,,,3,,hit,,+132,-178
+20261220,nfl,NYJ@ARI,Braelon Allen,NYJ,Receiving Yards,8.5,O,3,,,,,3.33,,,,,10,,held,,-113,-113
+20261220,nfl,NYJ@ARI,Braelon Allen,NYJ,Rushing Yards,56.5,O,4,,,,,17.75,,,,,86,,held,,-113,-113
+20261220,nfl,NYJ@ARI,Breece Hall,NYJ,Rushing Yards,48.5,U,2,,,,,-7.5,,,,,40,,held,,-113,-113
+20261220,nfl,NYJ@ARI,Geno Smith,NYJ,Pass TDs,1.5,U,2,,,,,0.0,,,,,2,,hit,,-114,-114
+20261220,nfl,NYJ@ARI,Mason Taylor,NYJ,Receiving Yards,21.5,O,4,,,,,4.0,,,,,47,,held,,-113,-113
+20261220,nfl,NYJ@ARI,Mason Taylor,NYJ,Receptions,2.5,O,2,,,,,0.0,,,,,3,,held,,-132,+100
+20261220,nfl,NYJ@ARI,Trey McBride,ARI,Receiving Yards,60.5,O,3,,,,,5.67,,,,,71,,held,,-113,-113
+20261220,nfl,NYJ@ARI,Trey McBride,ARI,Receptions,6.5,U,2,,,,,0.0,,,,,6,,held,,-108,-125
+20261220,nfl,NYJ@ARI,Tyler Allgeier,ARI,Receptions,1.5,U,5,,,,,-0.4,,,,,1,,held,,-114,-114

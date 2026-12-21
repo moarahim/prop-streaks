@@ -1,0 +1,7 @@
+date,league,game,player,team,market,bet,line,odds,streak,length,late,saved_utc,result,minutes,verdict,units
+20261220,nfl,BAL@PIT,Jacoby Brissett,BAL,Passing Yards,Under,233.5,-113,O,4,0,2026-12-20T15:56:35Z,181,,hit,0.885
+20261220,nfl,BAL@PIT,Zay Flowers,BAL,Receiving Yards,Under,80.5,-113,O,4,0,2026-12-20T15:56:35Z,44,,hit,0.885
+20261220,nfl,CIN@CAR,Tetairoa McMillan,CAR,Receiving Yards,Under,65.5,-113,O,4,0,2026-12-20T15:56:35Z,171,,held,-1.0
+20261220,nfl,IND@TEN,Cam Ward,TEN,Pass TDs,Under,1.5,-132,O,6,0,2026-12-20T15:56:35Z,2,,held,-1.0
+20261220,nfl,IND@TEN,Cam Ward,TEN,Passing Yards,Under,238.5,-113,O,7,0,2026-12-20T15:56:35Z,249,,held,-1.0
+20261220,nfl,JAX@HOU,Jakobi Meyers,JAX,Receptions,Under,3.5,-148,O,4,0,2026-12-20T15:56:35Z,0,,hit,0.676
