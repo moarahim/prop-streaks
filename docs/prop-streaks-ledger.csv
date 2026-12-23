@@ -1882,3 +1882,69 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261221,nfl,NE@KC,Patrick Mahomes,KC,Rushing Yards,5.5,O,2,,,,,-6.5,,,,,21,,held,,-113,-113
 20261221,nfl,NE@KC,Rhamondre Stevenson,NE,Receptions,3.5,O,3,,,,,0.33,,,,,4,,held,,-108,-122
 20261221,nfl,NE@KC,Romeo Doubs,NE,Receiving Yards,26.5,O,2,,,,,6.5,,,,,27,,held,,-113,-113
+20261222,nba,DAL@GS,Brandin Podziemski,GS,PTS + AST,21.5,U,2,,,,,1.5,,,,,40,33,hit,,-128,-104
+20261222,nba,DAL@GS,Brandin Podziemski,GS,PTS + AST + REB,27.5,U,2,,,,,1.5,,,,,44,33,hit,,-111,-115
+20261222,nba,DAL@GS,Brandin Podziemski,GS,PTS + REB,22.5,U,2,,,,,1.0,,,,,33,33,hit,,-108,-118
+20261222,nba,DAL@GS,Brandin Podziemski,GS,Points,16.5,U,2,,,,,0.5,,,,,29,33,hit,,-122,-104
+20261222,nba,DAL@GS,Caleb Martin,DAL,PTS + REB,11.5,U,2,,,,,0.0,,,,,17,26,hit,,-102,-125
+20261222,nba,DAL@GS,Caleb Martin,DAL,Points,7.5,U,2,,,,,0.0,,,,,16,26,hit,,-111,-115
+20261222,nba,DAL@GS,Caleb Martin,DAL,Rebounds,3.5,U,2,,,,,-0.5,,,,,1,26,held,,-113,-113
+20261222,nba,DAL@GS,Cooper Flagg,DAL,PTS + AST + REB,44.5,O,7,,,,,3.29,,,,,44,37,hit,,-115,-111
+20261222,nba,DAL@GS,Naji Marshall,DAL,Assists,2.5,U,2,,,,,-0.5,,,,Day-To-Day (shoulder),1,12,held,,-113,-113
+20261222,nba,DAL@GS,Naji Marshall,DAL,Rebounds,2.5,O,2,,,,,-0.5,,,,Day-To-Day (shoulder),0,12,hit,,-125,-102
+20261222,nba,DAL@GS,Santi Aldama,DAL,PTS + REB,15.5,O,2,,,,,3.0,,,,,9,19,hit,,-122,-104
+20261222,nba,DAL@GS,Santi Aldama,DAL,Rebounds,4.5,O,2,,,,,0.5,,,,,3,19,hit,,-125,-102
+20261222,nba,DAL@GS,Yaxel Lendeborg,GS,REB + AST,12.5,U,4,,,,,0.5,,,,,10,33,held,,-102,-125
+20261222,nba,DAL@GS,Yaxel Lendeborg,GS,Rebounds,7.5,U,3,,,,,0.0,,,,,4,33,held,,+108,-138
+20261222,nba,DAL@GS,Zaccharie Risacher,DAL,Points,11.5,O,4,,,,,1.25,,,,,20,29,held,,+100,-128
+20261222,nba,DET@OKC,Aday Mara,OKC,PTS + AST + REB,22.5,U,2,,,,,0.5,,,,,29,30,hit,,-113,-113
+20261222,nba,DET@OKC,Aday Mara,OKC,PTS + REB,20.5,U,2,,,,,0.5,,,,,23,30,hit,,-113,-113
+20261222,nba,DET@OKC,Aday Mara,OKC,Points,11.5,U,2,,,,,0.0,,,,,16,30,hit,,-132,+104
+20261222,nba,DET@OKC,Aday Mara,OKC,Rebounds,8.5,U,3,,,,,0.33,,,,,7,30,held,,+106,-136
+20261222,nba,DET@OKC,Ausar Thompson,DET,PTS + AST,16.5,O,3,,,,,-0.33,,,,,25,31,held,,-122,-108
+20261222,nba,DET@OKC,Ausar Thompson,DET,PTS + AST + REB,25.5,O,4,,,,,0.0,,,,,30,31,held,,-106,-120
+20261222,nba,DET@OKC,Ausar Thompson,DET,PTS + REB,19.5,O,4,,,,,0.0,,,,,17,31,hit,,-115,-111
+20261222,nba,DET@OKC,Ausar Thompson,DET,Points,10.5,O,3,,,,,-1.0,,,,,12,31,held,,-130,+102
+20261222,nba,DET@OKC,Ausar Thompson,DET,REB + AST,13.5,O,4,,,,,0.0,,,,,18,31,held,,-132,+104
+20261222,nba,DET@OKC,Daniss Jenkins,DET,REB + AST,7.5,U,2,,,,,-1.0,,,,,11,36,hit,,-148,+116
+20261222,nba,DET@OKC,Daniss Jenkins,DET,Rebounds,3.5,U,2,,,,,0.0,,,,,5,36,hit,,+118,-150
+20261222,nba,DET@OKC,Isaiah Hartenstein,OKC,PTS + AST + REB,23.5,O,2,,,,,1.5,,,,,33,34,held,,-125,-102
+20261222,nba,DET@OKC,Isaiah Hartenstein,OKC,Points,8.5,O,2,,,,,0.0,,,,,19,34,held,,-106,-120
+20261222,nba,DET@OKC,Isaiah Joe,DET,PTS + AST,17.5,U,2,,,,,0.0,,,,,22,30,hit,,-106,-125
+20261222,nba,DET@OKC,Isaiah Joe,DET,PTS + AST + REB,20.5,U,2,,,,,0.0,,,,,22,30,hit,,-111,-115
+20261222,nba,DET@OKC,Isaiah Joe,DET,PTS + REB,17.5,U,2,,,,,0.0,,,,,14,30,held,,-113,-113
+20261222,nba,DET@OKC,Isaiah Joe,DET,Points,14.5,U,2,,,,,0.0,,,,,14,30,held,,-106,-120
+20261222,nba,DET@OKC,Isaiah Joe,DET,REB + AST,5.5,U,2,,,,,0.0,,,,,8,30,hit,,-136,+106
+20261222,nba,DET@OKC,Jared McCain,OKC,PTS + AST + REB,20.5,O,2,,,,,0.0,,,,,21,31,held,,-120,-106
+20261222,nba,DET@OKC,Jared McCain,OKC,PTS + REB,18.5,O,2,,,,,0.0,,,,,19,31,held,,-120,-106
+20261222,nba,DET@OKC,Jared McCain,OKC,Points,15.5,O,6,,,,,0.83,,,,,15,31,hit,,-120,-106
+20261222,nba,DET@OKC,Jared McCain,OKC,Rebounds,2.5,U,5,,,,,-0.6,,,,,4,31,hit,,-142,+112
+20261222,nba,DET@OKC,John Collins,DET,PTS + REB,18.5,O,3,,,,,0.67,,,,Day-To-Day (hamstring),22,31,held,,-108,-118
+20261222,nba,DET@OKC,John Collins,DET,Points,12.5,O,3,,,,,0.0,,,,Day-To-Day (hamstring),17,31,held,,-108,-118
+20261222,nba,DET@OKC,John Collins,DET,Rebounds,5.5,O,2,,,,,0.0,,,,Day-To-Day (hamstring),5,31,hit,,-128,+100
+20261222,nba,DET@OKC,Kenrich Williams,OKC,PTS + REB,14.5,O,2,,,,,0.5,,,,,16,26,held,,-113,-113
+20261222,nba,DET@OKC,Kenrich Williams,OKC,Points,9.5,O,2,,,,,0.0,,,,,14,26,held,,-113,-113
+20261222,nba,DET@OKC,Kenrich Williams,OKC,Rebounds,4.5,U,3,,,,,0.0,,,,,2,26,held,,-142,+112
+20261222,nba,TOR@WSH,AJ Dybantsa,WSH,PTS + AST,20.5,U,2,,,,,-1.0,,,,,28,35,hit,,-108,-122
+20261222,nba,TOR@WSH,AJ Dybantsa,WSH,PTS + AST + REB,27.5,U,2,,,,,-1.0,,,,,34,35,hit,,-115,-113
+20261222,nba,TOR@WSH,AJ Dybantsa,WSH,PTS + REB,24.5,U,2,,,,,-1.0,,,,,29,35,hit,,-113,-113
+20261222,nba,TOR@WSH,Alex Sarr,WSH,PTS + AST + REB,18.5,O,2,,,,,2.0,,,,,18,27,hit,,-104,-120
+20261222,nba,TOR@WSH,Alex Sarr,WSH,PTS + REB,16.5,O,2,,,,,1.5,,,,,17,27,held,,-113,-113
+20261222,nba,TOR@WSH,Alex Sarr,WSH,Points,10.5,O,2,,,,,1.5,,,,,12,27,held,,-104,-122
+20261222,nba,TOR@WSH,Allen Graves,TOR,Rebounds,5.5,O,2,,,,,0.0,,,,,4,24,hit,,-140,+110
+20261222,nba,TOR@WSH,Bilal Coulibaly,WSH,Points,5.5,U,2,,,,,-0.5,,,,,8,26,hit,,-113,-113
+20261222,nba,TOR@WSH,Collin Murray-Boyles,TOR,PTS + REB,20.5,O,2,,,,,3.5,,,,,33,35,held,,-115,-111
+20261222,nba,TOR@WSH,Collin Murray-Boyles,TOR,Points,13.5,O,2,,,,,2.0,,,,,22,35,held,,-122,-104
+20261222,nba,TOR@WSH,Collin Murray-Boyles,TOR,Rebounds,6.5,O,2,,,,,1.0,,,,,11,35,held,,-111,-115
+20261222,nba,TOR@WSH,Immanuel Quickley,TOR,REB + AST,10.5,U,4,,,,,-0.75,,,,,9,35,held,,-142,+112
+20261222,nba,TOR@WSH,Immanuel Quickley,TOR,Rebounds,3.5,U,2,,,,,-1.0,,,,,3,35,held,,-138,+108
+20261222,nba,TOR@WSH,Kyshawn George,WSH,PTS + AST,18.5,O,2,,,,,-1.5,,,,,26,37,held,,-130,-102
+20261222,nba,TOR@WSH,Kyshawn George,WSH,PTS + REB,19.5,O,2,,,,,0.0,,,,,28,37,held,,-122,-104
+20261222,nba,TOR@WSH,Kyshawn George,WSH,Points,15.5,O,2,,,,,1.0,,,,,23,37,held,,+102,-130
+20261222,nba,TOR@WSH,RJ Barrett,TOR,Assists,4.5,O,2,,,,,0.5,,,,,3,33,hit,,-106,-120
+20261222,nba,TOR@WSH,RJ Barrett,TOR,PTS + AST,27.5,U,3,,,,,3.0,,,,,12,33,held,,-106,-125
+20261222,nba,TOR@WSH,RJ Barrett,TOR,PTS + REB,29.5,U,3,,,,,4.0,,,,,14,33,held,,-111,-115
+20261222,nba,TOR@WSH,RJ Barrett,TOR,Points,22.5,U,2,,,,,1.0,,,,,9,33,held,,-113,-113
+20261222,nba,TOR@WSH,RJ Barrett,TOR,REB + AST,11.5,O,2,,,,,1.5,,,,,8,33,hit,,-106,-120
+20261222,nba,TOR@WSH,RJ Barrett,TOR,Rebounds,6.5,O,2,,,,,1.0,,,,,5,33,hit,,-128,+100
+20261222,nba,TOR@WSH,Trae Young,WSH,Assists,8.5,O,3,,,,,0.33,,,,,11,34,held,,+120,-154
