@@ -3,13 +3,22 @@
 :root{color-scheme:light dark;--ink:#0b0b0b;--muted:#6b6a66;--page:#f9f9f7;--line:#e1e0d9;--a:#2a78d6}
 @media (prefers-color-scheme:dark){:root{--ink:#f0efec;--muted:#a3a29c;--page:#0d0d0d;--line:#2c2c2a;--a:#3987e5}}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:720px;margin:0 auto;padding:20px 16px 48px}h1{font-size:20px;margin:0 0 4px}p{color:var(--muted);margin:4px 0 14px;font-size:13px}
+.w{max-width:720px;margin:0 auto;padding:20px 16px 48px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 0}p{color:var(--muted);margin:4px 0 14px;font-size:13px}
 a{color:var(--a)}ul{padding-left:18px}li{margin:4px 0}table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 16px}
-p.run{color:var(--ink)}p.run a{font-weight:600}td,th{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500}
+p.run{color:var(--ink)}p.run a{font-weight:600}td,th{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500}.rv td{white-space:nowrap}
 </style></head><body><div class="w"><h1>Prop streaks</h1>
-<p>Every verified FanDuel prop streak of 4+ games (from Dec 19, 2026 each page's 2+ view adds the shorter ones; records stay 4+). The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
+<p>Every verified FanDuel prop streak of 4+ games, and from Dec 19, 2026 of 2+ (each page has a streak-length switch; this first table counts only 4+). The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
 Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
 <table><tr><th>League</th><th>Your saved picks</th><th>Every 4+ streak since Dec 2</th><th>Every 4+ streak, season</th></tr><tr><td>NBA</td><td>–</td><td>361–336 · 52%</td><td>498–458 · 52%</td></tr><tr><td>NFL</td><td>3–3 · 50% · −0.55u</td><td>77–66 · 54%</td><td>80–67 · 54%</td></tr></table>
+<h2>NBA Reversal Signal</h2>
+<p>Points, Rebounds or Assists, a streak of 3+ games, tonight's line at least 1 past the streak's average line in the streak's direction,
+and at least one game of the streak that would have won the other side at tonight's line. Strong = 4+ games, tier 2 = 3. 1 unit each at the recorded FanDuel price.
+Live = the signal was on the page before the game. Backtest = worked out afterwards from stored pregame data, on the history the signal is based on. The two are never added together.</p>
+<table class="rv"><tr><th></th><th>W–L</th><th>Void, push</th><th>Won</th><th>Units</th><th>ROI</th></tr><tr><th colspan="6">Live, at recorded prices · none graded yet</th></tr><tr><th colspan="6">Backtest, at recorded prices · Dec 2–29</th></tr><tr><td>Strong</td><td>46–17</td><td>3</td><td>73%</td><td>+19.09u</td><td>+30.3%</td></tr><tr><td>Tier 2</td><td>23–6</td><td>0</td><td>79%</td><td>+12.48u</td><td>+43.0%</td></tr><tr><td>Both</td><td>69–23</td><td>3</td><td>75%</td><td>+31.57u</td><td>+34.3%</td></tr><tr><th colspan="6">Backtest, no price stored · Oct 27–Nov 30</th></tr><tr><td>Strong</td><td>21–16</td><td>1</td><td>57%</td><td>–</td><td>–</td></tr><tr><td>Tier 2</td><td>21–14</td><td>0</td><td>60%</td><td>–</td><td>–</td></tr><tr><td>Both</td><td>42–30</td><td>1</td><td>58%</td><td>–</td><td>–</td></tr></table>
+<h2>NBA rule picks</h2>
+<p>Cards marked "Rule pick": a streak of 3+ games where tonight's line has moved from the streak's average line, toward the streak, by at least: Points 2+, Rebounds 1+, Assists 1+.
+The bet is still the other side. 1 unit each at FanDuel's price; voids and pushes don't count. Two separate records, because the rule was found on the second one's games.</p>
+<table><tr><th>Nights</th><th>W–L</th><th>Win %</th><th>Units</th></tr><tr><td>Since Dec 30 (live)</td><td>none yet</td><td>–</td><td>–</td></tr><tr><td>Dec 2–29 (the games used to find the rule)</td><td>68–36</td><td>65%</td><td>+17.03u</td></tr></table>
 <p class="run"><a href="https://github.com/moarahim/prop-streaks/issues/new?title=Run%20build&amp;body=Tap%20%22Submit%20new%20issue%22%20to%20update%20today%27s%20pages%20now%20%28lines%2C%20prices%2C%20new%20props%2C%20injuries%29.%20The%20issue%20gets%20a%20reply%20and%20closes%20itself%20when%20done%2C%20usually%20in%202%20to%203%20minutes." target="_blank" rel="noopener">Update today's pages</a> · <a href="https://github.com/moarahim/prop-streaks/issues/new?title=Run%20grade&amp;body=Tap%20%22Submit%20new%20issue%22%20to%20grade%20the%20last%20nights%20that%20still%20need%20it%20and%20update%20the%20records.%20The%20issue%20gets%20a%20reply%20and%20closes%20itself%20when%20done%2C%20usually%20in%202%20to%203%20minutes." target="_blank" rel="noopener">Grade last night</a>
 <br>Each opens a prefilled GitHub issue; tap Submit. Only the repo owner can run these, at most 24 a day and 10 minutes apart.</p>
 <p><a href="prop-streaks-ledger.csv">Every streak (CSV)</a> · <a href="picks-ledger.csv">Your picks (CSV)</a></p>
