@@ -3226,3 +3226,167 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261228,nfl,NYG@DET,Malik Nabers,NYG,Receiving Yards,74.5,O,2,,,,,13.0,,,,,34,,hit,,-113,-113
 20261228,nfl,NYG@DET,Malik Nabers,NYG,Receptions,6.5,O,2,,,,,1.0,,,,,3,,hit,,+116,-148
 20261228,nfl,NYG@DET,Sam LaPorta,DET,Receiving Yards,40.5,U,4,,,,,-3.0,,,,,25,,held,,-113,-113
+20261229,nba,BKN@POR,Day'Ron Sharpe,BKN,Assists,3.5,O,2,,,,,0.5,,,,,5,29,held,,-106,-120
+20261229,nba,BKN@POR,Day'Ron Sharpe,BKN,REB + AST,11.5,O,2,,,,,-0.5,,,,,14,29,held,,-128,+100
+20261229,nba,BKN@POR,Day'Ron Sharpe,BKN,Rebounds,8.5,U,3,,,,,-0.33,,,,,9,29,hit,,+108,-138
+20261229,nba,BKN@POR,Deni Avdija,POR,Assists,5.5,U,2,,,,,-0.5,,,,,7,36,hit,,+100,-128
+20261229,nba,BKN@POR,Deni Avdija,POR,PTS + AST,28.5,U,2,,,,,-1.0,,,,,41,36,hit,,-102,-130
+20261229,nba,BKN@POR,Deni Avdija,POR,PTS + AST + REB,35.5,U,2,,,,,-2.0,,,,,50,36,hit,,-106,-120
+20261229,nba,BKN@POR,Deni Avdija,POR,PTS + REB,29.5,U,2,,,,,-2.0,,,,,43,36,hit,,-115,-111
+20261229,nba,BKN@POR,Deni Avdija,POR,Points,22.5,U,2,,,,,-0.5,,,,,34,36,hit,,-113,-113
+20261229,nba,BKN@POR,Egor Demin,BKN,Points,9.5,U,2,,,,,-0.5,,,,,6,13,held,,-102,-125
+20261229,nba,BKN@POR,Ja Morant,POR,Assists,5.5,O,2,,,,,0.0,,,,,7,31,held,,-130,+102
+20261229,nba,BKN@POR,Jrue Holiday,POR,PTS + REB,15.5,O,2,,,,,-1.0,,,,,27,30,held,,-115,-111
+20261229,nba,BKN@POR,Jrue Holiday,POR,Points,11.5,O,4,,,,,-1.75,,,,,23,30,held,,-108,-118
+20261229,nba,BKN@POR,Jrue Holiday,POR,REB + AST,8.5,U,3,,,,,0.0,,,,,7,30,held,,+108,-138
+20261229,nba,BKN@POR,Julius Randle,BKN,Assists,3.5,U,2,,,,,-1.0,,,,,4,35,hit,,-140,+110
+20261229,nba,BKN@POR,Julius Randle,BKN,PTS + AST + REB,32.5,O,3,,,,,1.0,,,,,36,35,held,,-104,-122
+20261229,nba,BKN@POR,Julius Randle,BKN,PTS + REB,27.5,O,3,,,,,0.0,,,,,32,35,held,,-125,-102
+20261229,nba,BKN@POR,Julius Randle,BKN,Points,21.5,O,3,,,,,1.0,,,,,26,35,held,,+100,-128
+20261229,nba,BKN@POR,Julius Randle,BKN,Rebounds,6.5,O,3,,,,,0.0,,,,,6,35,hit,,-125,-102
+20261229,nba,BKN@POR,Mikel Brown Jr.,BKN,REB + AST,6.5,O,2,,,,,-0.5,,,,,2,28,hit,,-122,-104
+20261229,nba,BKN@POR,Scoot Henderson,POR,REB + AST,3.5,U,2,,,,,-1.5,,,,,2,14,held,,+112,-142
+20261229,nba,BKN@POR,Toumani Camara,POR,PTS + REB,17.5,O,6,,,,,-0.33,,,,,12,37,hit,,-106,-120
+20261229,nba,BKN@POR,Toumani Camara,POR,Points,12.5,O,3,,,,,-0.67,,,,,8,37,hit,,-108,-118
+20261229,nba,BKN@POR,Toumani Camara,POR,Rebounds,4.5,O,4,,,,,0.0,,,,,4,37,hit,,-125,-102
+20261229,nba,CHI@ATL,Dyson Daniels,ATL,Assists,5.5,U,3,,,,,-1.0,,,,,7,36,hit,,-132,+104
+20261229,nba,CHI@ATL,Isaac Okoro,CHI,Rebounds,2.5,U,3,,,,,-0.33,,,,,0,22,held,,-128,+100
+20261229,nba,CHI@ATL,Josh Giddey,CHI,PTS + REB,18.5,U,2,,,,,-0.5,,,,,26,30,hit,,-120,-106
+20261229,nba,CHI@ATL,Josh Giddey,CHI,Rebounds,7.5,U,2,,,,,0.0,,,,,11,30,hit,,+114,-146
+20261229,nba,CHI@ATL,Kingston Flemings,ATL,PTS + AST + REB,20.5,U,3,,,,,-2.0,,,,,24,30,hit,,-122,-104
+20261229,nba,CHI@ATL,Kingston Flemings,ATL,Points,11.5,O,2,,,,,-0.5,,,,,16,30,held,,-104,-122
+20261229,nba,CHI@ATL,Kingston Flemings,ATL,REB + AST,9.5,U,3,,,,,-0.67,,,,,8,30,held,,+102,-130
+20261229,nba,CHI@ATL,Luguentz Dort,ATL,Rebounds,3.5,U,2,,,,,-0.5,,,,,3,29,held,,-130,+102
+20261229,nba,CHI@ATL,Nic Claxton,CHI,PTS + REB,18.5,O,3,,,,,2.67,,,,Day-To-Day (foot),22,27,held,,-113,-113
+20261229,nba,CHI@ATL,Nic Claxton,CHI,Rebounds,7.5,O,3,,,,,1.33,,,,Day-To-Day (foot),10,27,held,,+110,-140
+20261229,nba,CHI@ATL,Norman Powell,CHI,PTS + AST,22.5,U,2,,,,,-2.5,,,,,17,27,held,,-125,-106
+20261229,nba,CHI@ATL,Norman Powell,CHI,PTS + REB,23.5,U,2,,,,,-1.0,,,,,20,27,held,,-111,-115
+20261229,nba,CHI@ATL,Norman Powell,CHI,Points,20.5,U,2,,,,,-1.5,,,,,17,27,held,,-118,-108
+20261229,nba,CHI@ATL,Norman Powell,CHI,Rebounds,2.5,U,3,,,,,0.0,,,,,3,27,hit,,-113,-113
+20261229,nba,CHI@ATL,Tre Jones,CHI,PTS + AST,16.5,O,2,,,,,0.5,,,,,15,21,hit,,-118,-112
+20261229,nba,CHI@ATL,Tre Jones,CHI,Points,11.5,O,2,,,,,0.0,,,,,13,21,held,,-118,-108
+20261229,nba,HOU@LAL,Alperen Sengun,HOU,PTS + AST,28.5,O,4,,,,,0.75,,,,,34,38,held,,-108,-122
+20261229,nba,HOU@LAL,Alperen Sengun,HOU,PTS + AST + REB,37.5,O,4,,,,,0.5,,,,,42,38,held,,-111,-115
+20261229,nba,HOU@LAL,Alperen Sengun,HOU,PTS + REB,30.5,O,4,,,,,0.75,,,,,36,38,held,,-113,-113
+20261229,nba,HOU@LAL,Alperen Sengun,HOU,Points,21.5,O,4,,,,,0.5,,,,,28,38,held,,-106,-120
+20261229,nba,HOU@LAL,Alperen Sengun,HOU,REB + AST,15.5,O,3,,,,,0.0,,,,,14,38,hit,,-115,-111
+20261229,nba,HOU@LAL,Alperen Sengun,HOU,Rebounds,8.5,O,3,,,,,-0.33,,,,,8,38,hit,,-130,+102
+20261229,nba,HOU@LAL,Amen Thompson,HOU,Assists,3.5,U,3,,,,,0.0,,,,,8,37,hit,,+112,-142
+20261229,nba,HOU@LAL,Amen Thompson,HOU,PTS + AST + REB,26.5,U,5,,,,,0.0,,,,,31,37,hit,,-111,-115
+20261229,nba,HOU@LAL,Amen Thompson,HOU,PTS + REB,22.5,U,5,,,,,-0.6,,,,,23,37,hit,,-122,-104
+20261229,nba,HOU@LAL,Austin Reaves,LAL,REB + AST,8.5,O,2,,,,,-2.5,,,,,9,35,held,,-142,+112
+20261229,nba,HOU@LAL,Fred VanVleet,HOU,Assists,5.5,U,3,,,,,0.33,,,,,3,30,held,,+126,-162
+20261229,nba,HOU@LAL,Fred VanVleet,HOU,PTS + AST,16.5,U,2,,,,,-1.0,,,,,11,30,held,,-120,-110
+20261229,nba,HOU@LAL,Fred VanVleet,HOU,PTS + AST + REB,19.5,U,2,,,,,-1.0,,,,,13,30,held,,-113,-113
+20261229,nba,HOU@LAL,Fred VanVleet,HOU,PTS + REB,14.5,U,2,,,,,-0.5,,,,,10,30,held,,+100,-128
+20261229,nba,HOU@LAL,Fred VanVleet,HOU,Points,11.5,U,2,,,,,-0.5,,,,,8,30,held,,-111,-115
+20261229,nba,HOU@LAL,Fred VanVleet,HOU,REB + AST,7.5,U,3,,,,,0.0,,,,,5,30,held,,-125,-102
+20261229,nba,HOU@LAL,Jake LaRavia,LAL,PTS + REB,10.5,U,3,,,,,-2.0,,,,,19,18,hit,,-113,-113
+20261229,nba,HOU@LAL,Kevin Durant,HOU,Assists,3.5,U,6,,,,,-0.17,,,,,5,33,hit,,-113,-113
+20261229,nba,HOU@LAL,Quentin Grimes,LAL,Points,9.5,O,2,,,,,-8.0,,,,,21,30,held,,+102,-130
+20261229,nba,HOU@LAL,Quentin Grimes,LAL,Rebounds,2.5,U,2,,,,,-1.0,,,,,6,30,hit,,-102,-125
+20261229,nba,HOU@LAL,Walker Kessler,LAL,PTS + AST,12.5,U,3,,,,,-2.0,,,,,16,33,hit,,-118,-112
+20261229,nba,HOU@LAL,Walker Kessler,LAL,PTS + AST + REB,23.5,U,3,,,,,-2.67,,,,,30,33,hit,,-113,-113
+20261229,nba,HOU@LAL,Walker Kessler,LAL,PTS + REB,21.5,U,3,,,,,-2.33,,,,,27,33,hit,,-120,-106
+20261229,nba,HOU@LAL,Walker Kessler,LAL,Points,10.5,U,3,,,,,-1.33,,,,,13,33,hit,,-122,-104
+20261229,nba,HOU@LAL,Walker Kessler,LAL,REB + AST,12.5,O,2,,,,,-1.5,,,,,17,33,held,,-113,-113
+20261229,nba,LAC@IND,Andrew Nembhard,IND,REB + AST,11.5,U,2,,,,,0.5,,,,,9,33,held,,+104,-132
+20261229,nba,LAC@IND,Brook Lopez,LAC,PTS + REB,15.5,O,3,,,,,1.67,,,,,10,23,hit,,-113,-113
+20261229,nba,LAC@IND,Ivica Zubac,IND,Rebounds,10.5,O,2,,,,,0.0,,,,,11,25,held,,-115,-111
+20261229,nba,MIA@DAL,Caleb Martin,DAL,Assists,2.5,U,2,,,,,-0.5,,,,,2,23,held,,-154,+120
+20261229,nba,MIA@DAL,Caleb Martin,DAL,PTS + AST,12.5,O,4,,,,,1.75,,,,,5,23,hit,,-112,-118
+20261229,nba,MIA@DAL,Caleb Martin,DAL,PTS + AST + REB,16.5,O,4,,,,,1.5,,,,,10,23,hit,,-115,-111
+20261229,nba,MIA@DAL,Caleb Martin,DAL,PTS + REB,13.5,O,3,,,,,1.33,,,,,8,23,hit,,-113,-113
+20261229,nba,MIA@DAL,Caleb Martin,DAL,Points,9.5,O,3,,,,,1.67,,,,,3,23,hit,,-111,-115
+20261229,nba,MIA@DAL,Caleb Martin,DAL,Rebounds,3.5,O,2,,,,,0.0,,,,,5,23,held,,-156,+122
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,Assists,9.5,O,2,,,,,1.0,,,,,10,37,held,,+100,-128
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,PTS + AST,39.5,O,2,,,,,1.5,,,,,49,37,held,,-114,-114
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,PTS + AST + REB,46.5,O,2,,,,,1.5,,,,,60,37,held,,-120,-106
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,PTS + REB,37.5,O,4,,,,,1.25,,,,,50,37,held,,-111,-115
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,Points,30.5,O,4,,,,,1.5,,,,,39,37,held,,+100,-128
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,REB + AST,16.5,O,2,,,,,1.0,,,,,21,37,held,,-108,-118
+20261229,nba,MIA@DAL,Cooper Flagg,DAL,Rebounds,6.5,O,3,,,,,-0.33,,,,,11,37,held,,-154,+120
+20261229,nba,MIA@DAL,Daniel Gafford,DAL,PTS + REB,19.5,U,2,,,,,-0.5,,,,,8,32,held,,-125,-102
+20261229,nba,MIA@DAL,Daniel Gafford,DAL,Rebounds,8.5,U,2,,,,,1.0,,,,,4,32,held,,+122,-156
+20261229,nba,MIA@DAL,Davion Mitchell,MIA,Assists,7.5,U,2,,,,,0.0,,,,,9,37,hit,,-113,-113
+20261229,nba,MIA@DAL,Davion Mitchell,MIA,PTS + AST,20.5,U,3,,,,,-0.33,,,,,20,37,held,,-106,-125
+20261229,nba,MIA@DAL,Davion Mitchell,MIA,PTS + AST + REB,22.5,U,3,,,,,-1.0,,,,,24,37,hit,,-128,+100
+20261229,nba,MIA@DAL,Davion Mitchell,MIA,PTS + REB,15.5,U,3,,,,,0.33,,,,,15,37,held,,+100,-128
+20261229,nba,MIA@DAL,Davion Mitchell,MIA,Points,12.5,U,3,,,,,-0.33,,,,,11,37,held,,-104,-120
+20261229,nba,MIA@DAL,Davion Mitchell,MIA,REB + AST,10.5,U,3,,,,,0.0,,,,,13,37,hit,,-102,-125
+20261229,nba,MIA@DAL,Giannis Antetokounmpo,MIA,PTS + AST + REB,43.5,U,4,,,,,-1.25,,,,,25,34,held,,-113,-113
+20261229,nba,MIA@DAL,Giannis Antetokounmpo,MIA,REB + AST,16.5,U,5,,,,,-0.8,,,,,13,34,held,,-122,-104
+20261229,nba,MIA@DAL,Giannis Antetokounmpo,MIA,Rebounds,11.5,U,5,,,,,-0.6,,,,,9,34,held,,+104,-132
+20261229,nba,MIL@OKC,Aday Mara,OKC,PTS + AST,15.5,U,2,,,,,-1.0,,,,,16,30,hit,,-108,-122
+20261229,nba,MIL@OKC,Aday Mara,OKC,PTS + AST + REB,23.5,U,2,,,,,-2.0,,,,,27,30,hit,,-113,-113
+20261229,nba,MIL@OKC,Aday Mara,OKC,REB + AST,10.5,U,2,,,,,-1.0,,,,,14,30,hit,,-115,-111
+20261229,nba,MIL@OKC,Brayden Burries,MIL,PTS + AST + REB,26.5,U,4,,,,,2.25,,,,,33,37,hit,,-118,-108
+20261229,nba,MIL@OKC,Brayden Burries,MIL,PTS + REB,22.5,U,2,,,,,1.5,,,,,29,37,hit,,-113,-113
+20261229,nba,MIL@OKC,Brayden Burries,MIL,REB + AST,10.5,U,3,,,,,0.67,,,,,9,37,held,,-104,-122
+20261229,nba,MIL@OKC,Jared McCain,OKC,PTS + AST + REB,23.5,O,2,,,,,0.5,,,,,19,32,hit,,-113,-113
+20261229,nba,MIL@OKC,Jared McCain,OKC,PTS + REB,21.5,O,2,,,,,1.0,,,,,17,32,hit,,-104,-122
+20261229,nba,MIL@OKC,Jared McCain,OKC,Points,18.5,O,2,,,,,0.5,,,,,16,32,hit,,+100,-128
+20261229,nba,MIL@OKC,Jared McCain,OKC,Rebounds,3.5,O,4,,,,,0.75,,,,,1,32,hit,,+142,-184
+20261229,nba,MIL@OKC,Kel'el Ware,MIL,PTS + REB,25.5,O,2,,,,,2.0,,,,,27,36,held,,-125,-102
+20261229,nba,MIL@OKC,Kel'el Ware,MIL,Points,15.5,O,2,,,,,1.5,,,,,17,36,held,,-115,-111
+20261229,nba,MIL@OKC,Kel'el Ware,MIL,Rebounds,10.5,O,3,,,,,0.67,,,,,10,36,hit,,+100,-128
+20261229,nba,MIL@OKC,Kenrich Williams,OKC,PTS + AST + REB,16.5,U,2,,,,,-1.0,,,,,6,23,held,,-111,-115
+20261229,nba,MIL@OKC,Kenrich Williams,OKC,PTS + REB,14.5,U,2,,,,,-0.5,,,,,6,23,held,,-104,-122
+20261229,nba,MIL@OKC,Kenrich Williams,OKC,Points,9.5,U,2,,,,,-1.0,,,,,5,23,held,,-120,-106
+20261229,nba,ORL@CHA,Brandon Miller,CHA,Rebounds,4.5,U,3,,,,,-0.67,,,,,7,26,hit,,-120,-106
+20261229,nba,ORL@CHA,Dennis Schroder,CHA,PTS + AST,15.5,O,3,,,,,1.0,,,,,18,28,held,,-114,-114
+20261229,nba,ORL@CHA,Dennis Schroder,CHA,PTS + REB,13.5,O,3,,,,,0.67,,,,,17,28,held,,-102,-125
+20261229,nba,ORL@CHA,Dennis Schroder,CHA,Points,10.5,O,3,,,,,0.67,,,,,13,28,held,,-106,-120
+20261229,nba,ORL@CHA,Dennis Schroder,CHA,Rebounds,2.5,U,2,,,,,-0.5,,,,,4,28,hit,,-130,+102
+20261229,nba,ORL@CHA,Desmond Bane,ORL,Rebounds,3.5,U,5,,,,,-0.2,,,,,3,27,held,,-113,-113
+20261229,nba,ORL@CHA,Nikola Vucevic,ORL,Points,9.5,U,2,,,,,-1.0,,,,,11,25,hit,,+100,-128
+20261229,nba,ORL@CHA,Tristan da Silva,ORL,Rebounds,3.5,U,2,,,,,-1.0,,,,,8,35,hit,,-162,+126
+20261229,nba,PHI@SAC,Darius Acuff Jr.,SAC,PTS + AST,31.5,O,2,,,,,-1.0,,,,,19,30,hit,,-122,-108
+20261229,nba,PHI@SAC,Darius Acuff Jr.,SAC,PTS + AST + REB,35.5,O,2,,,,,0.0,,,,,25,30,hit,,-104,-122
+20261229,nba,PHI@SAC,Darius Acuff Jr.,SAC,PTS + REB,27.5,O,2,,,,,-0.5,,,,,20,30,hit,,-115,-111
+20261229,nba,PHI@SAC,Darius Acuff Jr.,SAC,Points,24.5,O,2,,,,,0.0,,,,,14,30,hit,,-111,-115
+20261229,nba,PHI@SAC,Darius Acuff Jr.,SAC,Rebounds,3.5,U,6,,,,,0.0,,,,,6,30,hit,,+138,-178
+20261229,nba,PHI@SAC,De'Andre Hunter,SAC,PTS + AST + REB,19.5,U,2,,,,,-1.0,,,,,6,30,held,,-115,-111
+20261229,nba,PHI@SAC,De'Andre Hunter,SAC,PTS + REB,17.5,U,2,,,,,-1.0,,,,,6,30,held,,-118,-108
+20261229,nba,PHI@SAC,De'Andre Hunter,SAC,Points,13.5,U,2,,,,,0.0,,,,,4,30,held,,+100,-128
+20261229,nba,PHI@SAC,Domantas Sabonis,SAC,Rebounds,11.5,U,3,,,,,-0.33,,,,,11,20,held,,-128,+100
+20261229,nba,PHI@SAC,Precious Achiuwa,SAC,Rebounds,7.5,U,4,,,,,0.25,,,,,5,21,held,,+116,-148
+20261229,nba,PHI@SAC,Tyrese Maxey,PHI,PTS + AST,30.5,O,2,,,,,1.0,,,,,27,23,hit,,-125,-106
+20261229,nba,PHI@SAC,Tyrese Maxey,PHI,PTS + AST + REB,34.5,O,2,,,,,1.0,,,,,29,23,hit,,-108,-118
+20261229,nba,PHI@SAC,Tyrese Maxey,PHI,PTS + REB,29.5,O,2,,,,,1.0,,,,,20,23,hit,,-104,-122
+20261229,nba,PHI@SAC,Tyrese Maxey,PHI,Points,26.5,O,2,,,,,2.0,,,,,18,23,hit,,+104,-132
+20261229,nba,PHI@SAC,Tyrese Maxey,PHI,Rebounds,3.5,O,3,,,,,0.0,,,,,2,23,hit,,+120,-154
+20261229,nba,PHI@SAC,VJ Edgecombe,PHI,Assists,4.5,O,2,,,,,1.0,,,,,4,30,hit,,+104,-132
+20261229,nba,PHI@SAC,VJ Edgecombe,PHI,PTS + AST,19.5,O,2,,,,,2.0,,,,,20,30,held,,+100,-132
+20261229,nba,PHI@SAC,VJ Edgecombe,PHI,PTS + AST + REB,24.5,O,2,,,,,1.5,,,,,24,30,hit,,-115,-111
+20261229,nba,PHI@SAC,VJ Edgecombe,PHI,PTS + REB,20.5,O,2,,,,,1.0,,,,,20,30,hit,,-102,-125
+20261229,nba,PHI@SAC,VJ Edgecombe,PHI,Points,14.5,O,2,,,,,0.5,,,,,16,30,held,,-111,-115
+20261229,nba,PHI@SAC,Zach LaVine,SAC,PTS + AST,20.5,O,2,,,,,0.5,,,,,7,20,hit,,-112,-118
+20261229,nba,PHI@SAC,Zach LaVine,SAC,PTS + AST + REB,23.5,O,2,,,,,0.0,,,,,12,20,hit,,-120,-106
+20261229,nba,PHI@SAC,Zach LaVine,SAC,PTS + REB,21.5,O,2,,,,,0.0,,,,,12,20,hit,,-108,-118
+20261229,nba,PHI@SAC,Zach LaVine,SAC,Points,18.5,O,2,,,,,0.5,,,,,7,20,hit,,+102,-130
+20261229,nba,SA@MEM,Cameron Boozer,MEM,Assists,3.5,U,2,,,,,0.0,,,,,5,25,hit,,-132,+104
+20261229,nba,SA@MEM,Cameron Boozer,MEM,PTS + AST + REB,25.5,U,3,,,,,3.67,,,,,10,25,held,,-106,-120
+20261229,nba,SA@MEM,Cameron Boozer,MEM,PTS + REB,21.5,U,3,,,,,3.33,,,,,5,25,held,,-106,-120
+20261229,nba,SA@MEM,Cameron Boozer,MEM,REB + AST,10.5,U,2,,,,,1.0,,,,,8,25,held,,-130,+102
+20261229,nba,SA@MEM,Cameron Boozer,MEM,Rebounds,7.5,U,3,,,,,1.33,,,,,3,25,held,,+124,-158
+20261229,nba,SA@MEM,Cedric Coward,MEM,PTS + AST,20.5,U,2,,,,,-2.0,,,,,23,34,hit,,-114,-114
+20261229,nba,SA@MEM,Cedric Coward,MEM,PTS + AST + REB,28.5,U,3,,,,,-1.67,,,,,29,34,hit,,-104,-122
+20261229,nba,SA@MEM,Cedric Coward,MEM,PTS + REB,24.5,U,2,,,,,-2.0,,,,,25,34,hit,,-120,-106
+20261229,nba,SA@MEM,Cedric Coward,MEM,Points,17.5,U,2,,,,,-1.5,,,,,19,34,hit,,+100,-128
+20261229,nba,SA@MEM,Cedric Coward,MEM,Rebounds,7.5,U,3,,,,,0.0,,,,,6,34,held,,+102,-130
+20261229,nba,SA@MEM,Devin Vassell,SA,PTS + AST + REB,18.5,O,2,,,,,-1.0,,,,,18,29,hit,,-128,+100
+20261229,nba,SA@MEM,Devin Vassell,SA,Rebounds,3.5,O,2,,,,,-0.5,,,,,3,29,hit,,-138,+108
+20261229,nba,SA@MEM,Dylan Harper,SA,Assists,5.5,O,2,,,,,0.5,,,,,6,33,held,,+114,-146
+20261229,nba,SA@MEM,Dylan Harper,SA,REB + AST,10.5,O,5,,,,,0.4,,,,,12,33,held,,-104,-122
+20261229,nba,SA@MEM,Dylan Harper,SA,Rebounds,5.5,U,2,,,,,0.0,,,,,6,33,hit,,+126,-162
+20261229,nba,SA@MEM,Jaylen Wells,MEM,Points,7.5,U,2,,,,,-1.0,,,,,15,25,hit,,-115,-111
+20261229,nba,SA@MEM,Julian Champagnie,SA,Points,10.5,U,2,,,,,-0.5,,,,,10,28,held,,-128,+100
+20261229,nba,SA@MEM,Julian Champagnie,SA,Rebounds,5.5,O,5,,,,,0.2,,,,,6,28,held,,+108,-138
+20261229,nba,SA@MEM,Stephon Castle,SA,Assists,6.5,U,4,,,,,-1.0,,,,,8,29,hit,,-122,-104
+20261229,nba,SA@MEM,Stephon Castle,SA,PTS + AST + REB,28.5,U,7,,,,,-3.29,,,,,33,29,hit,,-122,-104
+20261229,nba,SA@MEM,Stephon Castle,SA,REB + AST,11.5,U,5,,,,,-1.6,,,,,14,29,hit,,-120,-106
+20261229,nba,SA@MEM,Stephon Castle,SA,Rebounds,4.5,U,7,,,,,-0.86,,,,,6,29,hit,,-140,+110
+20261229,nba,SA@MEM,Tobias Harris,SA,PTS + REB,15.5,O,2,,,,,0.0,,,,,19,25,held,,-104,-122
+20261229,nba,SA@MEM,Tobias Harris,SA,Points,9.5,U,3,,,,,-1.0,,,,,12,25,hit,,-130,+102
+20261229,nba,SA@MEM,Tobias Harris,SA,Rebounds,4.5,O,3,,,,,-0.33,,,,,7,25,held,,-138,+108
