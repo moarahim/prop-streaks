@@ -14,9 +14,23 @@ TEMPLATE = ROOT / 'streaks' / 'template.html'
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'moarahim/prop-streaks'
 
 MIN_STREAK = 4          # raised from 3 on Dec 3, 2026: 3-game streaks broke 51.1% (NBA), below break-even
-# Shortest streak put on the page at all (Dec 19, 2026). Streaks under MIN_STREAK show only in the page's
-# "2+ streaks" view; they are graded into the ledger, but every record and the default view stay MIN_STREAK+.
+# Shortest streak put on the page at all (Dec 19, 2026). The page's streak-length switch picks what shows
+# (2+ to 7+, opens on 3+). Every streak is graded into the ledger, but the "every streak" records stay MIN_STREAK+.
 VIEW_MIN_STREAK = 2
+# The highlighted "rule picks" (Dec 30, 2026), by league; a league not listed here has no rule. A card is one when
+# its market is in minMove, its streak is minStreak+ games, and tonight's line minus the streak's average line
+# (line_move) is at least minMove toward the streak: up on an over streak, down on an under streak. The bet is
+# still the other side. This is the only copy: moved() in grade.py reads it here, and page.render() puts it in
+# PAGE.rule for MOVED in template.html.
+RULE = {
+    'nba': {'minStreak': 3, 'minMove': {'Points': 2, 'Rebounds': 1, 'Assists': 1}},
+}
+# The rule's running records: label, what it covers, first and last ledger date (None = still running).
+# Never add them together: the rule was found on the second one's games.
+RULE_RECORDS = [
+    ('Since Dec 30', 'live', '20261230', None),
+    ('Dec 2–29', 'the games used to find the rule', '20261202', '20261229'),
+]
 CHART_GAMES = 7          # games shown on each chart (more if the streak is longer, max 10)
 CHART_MAX = 10
 

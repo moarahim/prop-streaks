@@ -10,7 +10,7 @@ import os
 
 from . import espn, page as P, picks as PK
 from .compute import clean, stat
-from .config import LEDGER, MIN_STREAK, PICKS_LEDGER, VIEW_MIN_STREAK
+from .config import LEDGER, MIN_STREAK, PICKS_LEDGER, RULE, RULE_RECORDS, VIEW_MIN_STREAK
 from .util import log, pool
 
 OLD_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'line', 'streak', 'length', 'pick', 'projection', 'rating', 'edge',
@@ -36,13 +36,38 @@ def extra(rows):
 
 
 def moved(x):
-    """Line moved 1+ toward the streak. KEEP IN SYNC with MOVED in streaks/template.html, which
-    highlights these cards: streak of 4+ games, and tonight's line minus the streak's average line
-    (line_move) is >= +1 for an over streak or <= -1 for an under streak. A blank move never qualifies."""
-    if x['line_move'] in ('', None) or int(x['length'] or 0) < 4:
+    """Is this ledger row a rule pick (config.RULE)? The page highlights the same cards from PAGE.rule
+    (MOVED in template.html). A league without a rule or a blank move never qualifies."""
+    rule = RULE.get(x['league'])
+    need = rule and rule['minMove'].get(x['market'])
+    if not need or x['line_move'] in ('', None) or int(x['length'] or 0) < rule['minStreak']:
         return False
     m = float(x['line_move'])
-    return (x['streak'] == 'O' and m >= 1) or (x['streak'] == 'U' and m <= -1)
+    return (m if x['streak'] == 'O' else -m) >= need
+
+
+def rule_rec(rows):
+    """Record of the rule picks among these ledger rows: (W–L, win %, units), or None if none are decided.
+    1 unit each at the ledger's price for the bet side, the side against the streak. Voids, pushes, games
+    not final and filler rows don't count."""
+    g = [x for x in rows if x['verdict'] in ('hit', 'held') and not int(x.get('filler') or 0) and moved(x)]
+    if not g:
+        return None
+    h = sum(x['verdict'] == 'hit' for x in g)
+    u = sum(PK.units(x['fd_under'] if x['streak'] == 'O' else x['fd_over'], x['verdict']) for x in g)
+    return f'{h}–{len(g) - h}', f'{round(100 * h / len(g))}%', _units_str(u)
+
+
+def rule_records(ledger_rows, league):
+    """The rule's separate running records (config.RULE_RECORDS): [(label, what it covers, rule_rec), ...].
+    Pass every ledger row, not only MIN_STREAK+ ones: the rule includes 3-game streaks."""
+    rows = [x for x in ledger_rows if x['league'] == league]
+    return [(label, what, rule_rec([x for x in rows if first <= x['date'] <= (last or x['date'])]))
+            for label, what, first, last in RULE_RECORDS]
+
+
+def rule_tile(label, r, what, none='none yet'):
+    return [label, f'{r[0]} · {r[1]}' if r else none, (f'{r[2]} · ' if r else '') + what]
 
 
 PICK_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'bet', 'line', 'odds', 'streak', 'length', 'late', 'saved_utc',
@@ -149,8 +174,8 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
         w.writerows(rows)
     os.replace(tmp, ledger)
     pick_tiles, pick_notes = grade_picks(league, date, page, G, picks_ledger)
-    # Records count only streaks of the current minimum length; shorter ones (the page's 2+ view) stay in
-    # the file and get their own tiles, which the page shows only in that view (4th item '2').
+    # These records count only streaks of MIN_STREAK+ games; shorter ones stay in the file and get their own
+    # tiles, which the page shows only while its streak-length switch includes them (4th item: that length).
     allh = [x for x in csv.DictReader(open(ledger, encoding='utf-8')) if x['league'] == league and not int(x.get('filler') or 0)]
     hist = [x for x in allh if int(x['length'] or 0) >= MIN_STREAK]
     G4 = [x for x in G if int(x['length'] or 0) >= MIN_STREAK]
@@ -160,17 +185,21 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
     tiles = pick_tiles + [
         [f'Every {MIN_STREAK}+ streak, season to date', rec(hist), f"{nights} {league.upper()} night{'s' if nights != 1 else ''} · break-even 52.4%"],
         ['Since the switch to free data (Dec 2)', rec(new), 'FanDuel via SharpAPI'],
-        ['Line moved 1+ toward the streak, to date', rec([x for x in hist if moved(x)]), ''],
         ['5+ game streaks, to date', rec([x for x in hist if int(x['length'] or 0) >= 5]), ''],
         ['Tonight', rec(G4), f'{MIN_STREAK}+ game streaks · a win = the streak broke' + extra(G4)],
     ]
+    if league in RULE:
+        # From G and allh, not G4 and hist, which are already cut to MIN_STREAK+.
+        tonight = [x for x in G if moved(x)]
+        tiles.append(rule_tile('Rule picks tonight', rule_rec(tonight), 'the highlighted cards' + extra(tonight), 'none yet' if tonight else 'none'))
+        tiles += [rule_tile(f'Rule picks · {label}', r, what) for label, what, r in rule_records(allh, league)]
     for n in range(VIEW_MIN_STREAK, MIN_STREAK):
         gn = [x for x in G if int(x['length'] or 0) == n]
         hn = [x for x in allh if int(x['length'] or 0) == n]
         nn = len({x['date'] for x in hn})
         if gn or hn:
-            tiles += [[f'{n}-game streaks tonight', rec(gn), 'a win = the streak broke' + extra(gn), '2'],
-                      [f'{n}-game streaks, to date', rec(hn), f"{nn} {league.upper()} night{'s' if nn != 1 else ''}", '2']]
+            tiles += [[f'{n}-game streaks tonight', rec(gn), 'a win = the streak broke' + extra(gn), n],
+                      [f'{n}-game streaks, to date', rec(hn), f"{nn} {league.upper()} night{'s' if nn != 1 else ''}", n]]
     mo, d = page['slate'][4:6], page['slate'][6:]
     fin = {g: sb[g]['score'].replace('-', '–') for g, _ in page['games'] if g not in notfinal and g in sb}
     notes = ['Graded against the last FanDuel line shown on this page before each game started; FanDuel\'s closing line may differ.',

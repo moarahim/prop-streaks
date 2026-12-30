@@ -5,7 +5,7 @@ import json
 import re
 import urllib.parse
 
-from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, REPO, TEMPLATE, VIEW_MIN_STREAK
+from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, REPO, RULE, TEMPLATE, VIEW_MIN_STREAK
 
 PAGE_RE = re.compile(r'const PAGE = (\{.*?\});\nconst NS', re.S)
 
@@ -15,7 +15,9 @@ def page_path(league, date, graded=False):
 
 
 def render(page):
-    blob = json.dumps(page, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
+    # Set here, not in slate.py, so every page written carries the current rule: grading and saving picks both
+    # start from a pregame page that may have been built before the rule existed. None (NFL) = no highlight.
+    blob = json.dumps({**page, 'rule': RULE.get(page['league'])}, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
     return TEMPLATE.read_text(encoding='utf-8').replace('__PAGE__', blob)
 
 
@@ -45,7 +47,8 @@ def _run_url(job):
 
 
 def index():
-    """docs/index.html: links to every page, newest first, plus the running record by league."""
+    """docs/index.html: links to every page, newest first, plus the running record by league and the rule's records."""
+    from .grade import rule_records  # not at the top: grade imports this module
     pages = sorted(DOCS.glob('*-prop-streaks.html'), reverse=True)
     led = list(csv.DictReader(open(LEDGER, encoding='utf-8'))) if LEDGER.exists() else []
     pk = list(csv.DictReader(open(PICKS_LEDGER, encoding='utf-8'))) if PICKS_LEDGER.exists() else []
@@ -58,6 +61,16 @@ def index():
         mr = f"{_rec(mine)} · {'+' if u > 0 else '−' if u < 0 else ''}{abs(u):.2f}u" if mine else '–'
         if rows or mine:
             rec.append(f'<tr><td>{lg.upper()}</td><td>{mr}</td><td>{_rec(new)}</td><td>{_rec(rows)}</td></tr>')
+    rule = ''
+    for lg, r in RULE.items():
+        need = ', '.join(f'{m} {n}+' for m, n in r['minMove'].items())
+        trs = ''.join(f'<tr><td>{label} ({what})</td>' + ''.join(f'<td>{v}</td>' for v in rc or ('none yet', '–', '–')) + '</tr>'
+                      for label, what, rc in rule_records(led, lg))
+        rule += f"""<h2>{lg.upper()} rule picks</h2>
+<p>The highlighted cards: a streak of {r['minStreak']}+ games where tonight's line has moved from the streak's average line, toward the streak, by at least: {need}.
+The bet is still the other side. 1 unit each at FanDuel's price; voids and pushes don't count. Two separate records, because the rule was found on the second one's games.</p>
+<table><tr><th>Nights</th><th>W–L</th><th>Win %</th><th>Units</th></tr>{trs}</table>
+"""
     items = []
     for p in pages:
         m = re.match(r'(nba|nfl)-(\d{4}-\d{2}-\d{2})-prop-streaks\.html', p.name)
@@ -71,14 +84,14 @@ def index():
 :root{{color-scheme:light dark;--ink:#0b0b0b;--muted:#6b6a66;--page:#f9f9f7;--line:#e1e0d9;--a:#2a78d6}}
 @media (prefers-color-scheme:dark){{:root{{--ink:#f0efec;--muted:#a3a29c;--page:#0d0d0d;--line:#2c2c2a;--a:#3987e5}}}}
 body{{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
-.w{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}h1{{font-size:20px;margin:0 0 4px}}p{{color:var(--muted);margin:4px 0 14px;font-size:13px}}
+.w{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}h1{{font-size:20px;margin:0 0 4px}}h2{{font-size:15px;margin:18px 0 0}}p{{color:var(--muted);margin:4px 0 14px;font-size:13px}}
 a{{color:var(--a)}}ul{{padding-left:18px}}li{{margin:4px 0}}table{{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 16px}}
 p.run{{color:var(--ink)}}p.run a{{font-weight:600}}td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}
 </style></head><body><div class="w"><h1>Prop streaks</h1>
-<p>Every verified FanDuel prop streak of {MIN_STREAK}+ games (from Dec 19, 2026 each page's {VIEW_MIN_STREAK}+ view adds the shorter ones; records stay {MIN_STREAK}+). The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
+<p>Every verified FanDuel prop streak of {MIN_STREAK}+ games, and from Dec 19, 2026 of {VIEW_MIN_STREAK}+ (each page has a streak-length switch; this first table counts only {MIN_STREAK}+). The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
 Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
 <table><tr><th>League</th><th>Your saved picks</th><th>Every {MIN_STREAK}+ streak since Dec 2</th><th>Every {MIN_STREAK}+ streak, season</th></tr>{''.join(rec) or '<tr><td colspan=4>No graded nights yet</td></tr>'}</table>
-<p class="run"><a href="{_run_url('build')}" target="_blank" rel="noopener">Update today's pages</a> · <a href="{_run_url('grade')}" target="_blank" rel="noopener">Grade last night</a>
+{rule}<p class="run"><a href="{_run_url('build')}" target="_blank" rel="noopener">Update today's pages</a> · <a href="{_run_url('grade')}" target="_blank" rel="noopener">Grade last night</a>
 <br>Each opens a prefilled GitHub issue; tap Submit. Only the repo owner can run these, at most 24 a day and 10 minutes apart.</p>
 <p><a href="prop-streaks-ledger.csv">Every streak (CSV)</a>{' · <a href="picks-ledger.csv">Your picks (CSV)</a>' if pk else ''}</p>
 <ul>{''.join(items) or '<li>No pages yet</li>'}</ul></div></body></html>

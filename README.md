@@ -6,9 +6,27 @@ Builds the nightly NBA and NFL player-prop streak pages with no SportsLine:
 - **Results, rosters, schedules, injuries**: ESPN's public JSON.
 - **Past lines**: `data/lines/*.csv`, seeded from SportsLine's FanDuel history through Dec 1, 2026, then extended every night with the last pregame line seen on SharpAPI.
 
-Every verified streak of 4+ games is listed (3-game streaks were dropped on Dec 3, 2026: they broke only 51.1% of the time in the NBA, below the 52.4% break-even), sorted by streak length within each game, games in tip-off order. The bet is always the other side of the streak (over streak = bet the Under).
+Every verified streak of 2+ games is listed (since Dec 19, 2026; only 4+ before that), sorted by streak length within each game, games in tip-off order. The bet is always the other side of the streak (over streak = bet the Under).
 
-Since Dec 19, 2026 each page also carries every 2- and 3-game streak. They show only in the **2+ streaks** view (the switch at the left of the filters; the page opens in the 4+ view unless that browser last chose 2+). They are graded into the ledger like the rest, and graded pages show their own 2-game and 3-game tiles in that view, but every record (the index, the season tiles, line move, 5+) still counts only 4+ streaks. The shortest streak on the page is `VIEW_MIN_STREAK` in `streaks/config.py`.
+The **streak-length switch** at the left of the filters shows 2+, 3+, 4+, 5+, 6+ or 7+ games, each with its number of cards; lengths with no cards are left out. It sets the cards, each game's header count, the "x of y props" count and the subtitle. Pages open on 3+, then on whatever that browser last chose; if that length has no cards tonight, on 3+, or else 2+.
+
+Every streak is graded into the ledger, but the "every streak" records (the index, the season tiles, 5+) count only 4+ streaks (`MIN_STREAK` in `streaks/config.py`; 3-game streaks were dropped from them on Dec 3, 2026, when they had broken only 51.1% of the time in the NBA, below the 52.4% break-even). Graded pages show the 2-game tiles at 2+ and the 3-game tiles at 2+ and 3+. The shortest streak on the page is `VIEW_MIN_STREAK`.
+
+## Rule picks (NBA only, since Dec 30, 2026)
+The highlighted cards. A card is a rule pick when all three are true:
+- The market is Points, Rebounds or Assists (no combos).
+- The streak is 3+ games.
+- The line has moved toward the streak: tonight's line minus the streak's average line is at least 2 for Points, or 1 for Rebounds and Assists (up on an over streak, down on an under streak).
+
+The bet is still the other side of the streak. The highlight doesn't hide or reorder anything, and NFL pages have none. It replaced the old highlight (4+ games, any market, line move of 1+).
+
+The rule is defined once, as `RULE` in `streaks/config.py`. `moved()` in `streaks/grade.py` reads it there, and `page.render()` puts it in `PAGE.rule` for the template every time a page is written, so grading or saving picks from a page built before the rule existed still highlights the right cards.
+
+**Running record**: wins, losses, win % and units at 1 unit each, at the ledger's FanDuel price for the bet side (`fd_under` on an over streak, `fd_over` on an under streak). Voids, pushes and filler rows don't count. There are two records, on the index and on graded NBA pages, and they are never added together (`RULE_RECORDS` in `streaks/config.py`):
+- **Since Dec 30**: live.
+- **Dec 2–29**: the games used to find the rule, 68–36, +17.0 units. The rule was picked because it fit these games, so this isn't a fair test of it.
+
+Graded NBA pages also have a **Rule picks tonight** tile. Pages graded before Dec 30, 2026 keep the old highlight and tiles.
 
 ## Markets
 - NBA: Points, Rebounds, Assists, PTS + REB, PTS + AST, REB + AST, PTS + AST + REB.
@@ -56,7 +74,7 @@ GitHub's scheduler hasn't started any scheduled runs for this repo so far (Dec 2
 - **Earlier streaks**: this season's streaks of 2+ games before the current one, newest first (O5 = five straight Overs), each game against its own FanDuel line with the same rules as the streak itself: a missed game, a push or a game with no stored line ends one. The streak's own side is in bold, with the longest earlier one on that side; "none" if there wasn't one. (This replaced "Vs tonight's line" on Dec 19, 2026, which counted the current streak against tonight's line.)
 
 ## Favorites and saved picks
-- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak with the longest earlier one on its side, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, season average, last game vs tonight's opponent, injury status). **★ Favorites** in the filters shows only those cards, in either view. Favorites are kept in that browser (per league and night).
+- Tap ☆ on any card to add it to **Favorites**. The panel at the top lists them side by side (bet and price, streak with the longest earlier one on its side, line move, how often the bet side beat tonight's line in the charted games, average of the last 5, season average, last game vs tonight's opponent, injury status). **★ Favorites** in the filters shows only those cards, whatever their streak length; clicking a name in the panel jumps to its card, lowering the streak-length switch if needed. Favorites are kept in that browser (per league and night).
 - Tick **Final** on the ones you're betting and press **Save final picks**. That opens a prefilled GitHub issue (`Picks NBA YYYY-MM-DD`); tap **Submit new issue**. The `save picks` workflow (`.github/workflows/picks.yml`) stores them in `data/picks/`, marks them on the page, comments and closes the issue. Saving again replaces that night's picks.
 - Only issues opened by the repo owner are processed. The issue text is parsed as JSON and every pick must match a prop on that night's page with the bet against the streak.
 - The next morning's grade scores them at the **line and price saved with them** (1 unit each, −110 if no price), writes `data/picks-ledger.csv`, and shows the record and units on the graded page and the index. Picks saved after their game started are graded but flagged late.
