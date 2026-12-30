@@ -8,14 +8,14 @@ Graded against the line on the page, i.e. the last FanDuel line shown before tha
 import csv
 import os
 
-from . import espn, page as P, picks as PK
+from . import espn, page as P, picks as PK, reversal
 from .compute import clean, stat
 from .config import LEDGER, MIN_STREAK, PICKS_LEDGER, RULE, RULE_RECORDS, VIEW_MIN_STREAK
 from .util import log, pool
 
 OLD_COLS = ['date', 'league', 'game', 'player', 'team', 'market', 'line', 'streak', 'length', 'pick', 'projection', 'rating', 'edge',
             'line_move', 'top_rank', 'alternate', 'filler', 'status', 'result', 'minutes', 'verdict', 'model_correct']
-COLS = OLD_COLS + ['fd_over', 'fd_under']
+COLS = OLD_COLS + ['fd_over', 'fd_under'] + reversal.COLS
 
 
 def rec(rows, fmt='of'):
@@ -137,6 +137,10 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
     for aid, gl in zip(aids, pool(aids, lambda a: espn.gamelog(league, a, date))):
         logs[aid] = 'ERR' if gl is None else next((v['s'] for v in gl.values() if v['d'] == date), None)
     G, voids, short, nolog = [], [], [], []
+    rk = lambda x: (str(x['date']), x['league'], x['player'], x['market'])
+    old = list(csv.DictReader(open(ledger, encoding='utf-8'))) if os.path.exists(ledger) else []
+    was = {rk(x): x for x in old}
+    signals = page.setdefault('signals', {})
     for r in page['props']:
         del r[16:]
         aid = page['ids'].get(f'{r[1]}|{r[2]}')
@@ -158,14 +162,20 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
         side = 'V' if act is None else 'O' if act > r[5] else 'U' if act < r[5] else 'P'
         verdict = 'pending' if r[0] in notfinal else 'void' if side == 'V' else 'push' if side == 'P' else ('held' if side == r[9] else 'hit')
         fd = page.get('fd', {}).get(f'{r[1]}|{r[4]}') or [None, '', '']
+        # The reversal signal is the one stored before the game, never worked out again. Pages built before it existed
+        # have none: use what the pregame page shows of the streak, else what the ledger already has for this prop.
+        k = f'{r[1]}|{r[4]}'
+        s = signals.get(k) or reversal.from_row(league, r, page.get('fd', {}).get(k))
+        if s:
+            signals[k] = s
         G.append(dict(date=page['slate'], league=league, game=r[0], player=r[1], team=r[2], market=r[4], line=r[5], streak=r[9], length=r[10],
                       pick='', projection='', rating='', edge='', line_move='' if r[11] is None else r[11], top_rank='', alternate='', filler='',
                       status=r[14] or '', result='' if act is None else act, minutes='' if mins is None else mins, verdict=verdict,
                       model_correct='', fd_over=fd[1], fd_under=fd[2]))
+        prev = was.get(rk(G[-1]), {})
+        G[-1].update(reversal.ledger_fields(s) if s else {c: prev.get(c) or '' for c in reversal.COLS})
     # Ledger.
-    rk = lambda x: (str(x['date']), x['league'], x['player'], x['market'])
     cur = {rk(x) for x in G}
-    old = list(csv.DictReader(open(ledger, encoding='utf-8'))) if os.path.exists(ledger) else []
     rows = sorted([x for x in old if rk(x) not in cur] + G, key=lambda x: (str(x['date']), x['league'], x['game'], x['player'], x['market']))
     tmp = str(ledger) + '.tmp'
     with open(tmp, 'w', newline='', encoding='utf-8') as fh:
@@ -191,7 +201,7 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
     if league in RULE:
         # From G and allh, not G4 and hist, which are already cut to MIN_STREAK+.
         tonight = [x for x in G if moved(x)]
-        tiles.append(rule_tile('Rule picks tonight', rule_rec(tonight), 'the highlighted cards' + extra(tonight), 'none yet' if tonight else 'none'))
+        tiles.append(rule_tile('Rule picks tonight', rule_rec(tonight), 'the cards marked Rule pick' + extra(tonight), 'none yet' if tonight else 'none'))
         tiles += [rule_tile(f'Rule picks · {label}', r, what) for label, what, r in rule_records(allh, league)]
     for n in range(VIEW_MIN_STREAK, MIN_STREAK):
         gn = [x for x in G if int(x['length'] or 0) == n]
@@ -215,6 +225,7 @@ def run(league, date, ledger=LEDGER, picks_ledger=PICKS_LEDGER):
     notes += pick_notes
     page.update(graded=True, gradeDate=f'{mo}/{d}', finals=fin, notes=notes, summary={'tiles': tiles, 'calls': []},
                 title=page.get('title', 'Prop streaks').replace(' · graded', '') + ' · graded')
+    reversal.attach(page, ledger, tonight=G)
     out = P.page_path(league, date, graded=True)
     P.write(page, out)
     log(f'graded {league} {date}: tonight {rec(G4, "wl")} ({MIN_STREAK}+), {rec(Gs, "wl")} (shorter); season {tiles[len(pick_tiles)][1]}' + (f'; not final: {notfinal}' if notfinal else ''))

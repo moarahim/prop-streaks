@@ -5,7 +5,7 @@ import json
 import re
 import urllib.parse
 
-from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, REPO, RULE, TEMPLATE, VIEW_MIN_STREAK
+from .config import DOCS, LEDGER, MIN_STREAK, PICKS_LEDGER, REPO, REVERSAL, RULE, TEMPLATE, VIEW_MIN_STREAK
 
 PAGE_RE = re.compile(r'const PAGE = (\{.*?\});\nconst NS', re.S)
 
@@ -47,8 +47,9 @@ def _run_url(job):
 
 
 def index():
-    """docs/index.html: links to every page, newest first, plus the running record by league and the rule's records."""
-    from .grade import rule_records  # not at the top: grade imports this module
+    """docs/index.html: links to every page, newest first, plus the running records: by league, the rule's, the reversal signal's."""
+    from . import reversal  # these two not at the top: they import this module
+    from .grade import rule_records
     pages = sorted(DOCS.glob('*-prop-streaks.html'), reverse=True)
     led = list(csv.DictReader(open(LEDGER, encoding='utf-8'))) if LEDGER.exists() else []
     pk = list(csv.DictReader(open(PICKS_LEDGER, encoding='utf-8'))) if PICKS_LEDGER.exists() else []
@@ -67,9 +68,30 @@ def index():
         trs = ''.join(f'<tr><td>{label} ({what})</td>' + ''.join(f'<td>{v}</td>' for v in rc or ('none yet', '–', '–')) + '</tr>'
                       for label, what, rc in rule_records(led, lg))
         rule += f"""<h2>{lg.upper()} rule picks</h2>
-<p>The highlighted cards: a streak of {r['minStreak']}+ games where tonight's line has moved from the streak's average line, toward the streak, by at least: {need}.
+<p>Cards marked "Rule pick": a streak of {r['minStreak']}+ games where tonight's line has moved from the streak's average line, toward the streak, by at least: {need}.
 The bet is still the other side. 1 unit each at FanDuel's price; voids and pushes don't count. Two separate records, because the rule was found on the second one's games.</p>
 <table><tr><th>Nights</th><th>W–L</th><th>Win %</th><th>Units</th></tr>{trs}</table>
+"""
+    rev = ''
+    for lg, c in REVERSAL.items():
+        rs, trs, n = reversal.records(led, lg), '', reversal.num
+        cells = lambda label, r, *money: '<tr>' + ''.join(f'<td>{v}</td>' for v in (
+            label, reversal.wl(r), r['void'] + r['push'], f"{r['hit']:.0f}%" if r['n'] else '–', *money)) + '</tr>'
+        for sample, head in (('live', 'Live, at recorded prices'), ('backtest', 'Backtest, at recorded prices')):
+            r = rs[sample]
+            trs += f'<tr><th colspan="6">{head}' + (f" · {reversal.span(r['all'])}" if r['all']['n'] else ' · none graded yet') + '</th></tr>'
+            if r['all']['n']:
+                trs += ''.join(cells(label, r[t], n(r[t]['units'], 2, 'u'), n(r[t]['roi'], 1, '%') if r[t]['n'] else '–')
+                               for t, label in ((1, 'Strong'), (2, 'Tier 2'), ('all', 'Both')))
+            if r['all']['noprice']['n']:
+                trs += f"<tr><th colspan=\"6\">{sample.capitalize()}, no price stored · {reversal.span(r['all']['noprice'])}</th></tr>"
+                trs += ''.join(cells(label, r[t]['noprice'], '–', '–') for t, label in ((1, 'Strong'), (2, 'Tier 2'), ('all', 'Both')))
+        mk = c['markets']
+        rev += f"""<h2>{lg.upper()} Reversal Signal</h2>
+<p>{', '.join(mk[:-1])} or {mk[-1]}, a streak of {c['minStreak']}+ games, tonight's line at least {c['minMove']:g} past the streak's average line in the streak's direction,
+and at least one game of the streak that would have won the other side at tonight's line. Strong = {c['strongStreak']}+ games, tier 2 = {c['minStreak']}. 1 unit each at the recorded FanDuel price.
+Live = the signal was on the page before the game. Backtest = worked out afterwards from stored pregame data, on the history the signal is based on. The two are never added together.</p>
+<table class="rv"><tr><th></th><th>W–L</th><th>Void, push</th><th>Won</th><th>Units</th><th>ROI</th></tr>{trs}</table>
 """
     items = []
     for p in pages:
@@ -86,12 +108,12 @@ The bet is still the other side. 1 unit each at FanDuel's price; voids and pushe
 body{{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
 .w{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}h1{{font-size:20px;margin:0 0 4px}}h2{{font-size:15px;margin:18px 0 0}}p{{color:var(--muted);margin:4px 0 14px;font-size:13px}}
 a{{color:var(--a)}}ul{{padding-left:18px}}li{{margin:4px 0}}table{{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 16px}}
-p.run{{color:var(--ink)}}p.run a{{font-weight:600}}td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}
+p.run{{color:var(--ink)}}p.run a{{font-weight:600}}td,th{{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left}}th{{color:var(--muted);font-weight:500}}.rv td{{white-space:nowrap}}
 </style></head><body><div class="w"><h1>Prop streaks</h1>
 <p>Every verified FanDuel prop streak of {MIN_STREAK}+ games, and from Dec 19, 2026 of {VIEW_MIN_STREAK}+ (each page has a streak-length switch; this first table counts only {MIN_STREAK}+). The bet is the other side of the streak. Lines: FanDuel (via SharpAPI). Results: ESPN.
 Check the line in the FanDuel app before betting. A pick wins when the streak breaks; break-even at −110 is 52.4%.</p>
 <table><tr><th>League</th><th>Your saved picks</th><th>Every {MIN_STREAK}+ streak since Dec 2</th><th>Every {MIN_STREAK}+ streak, season</th></tr>{''.join(rec) or '<tr><td colspan=4>No graded nights yet</td></tr>'}</table>
-{rule}<p class="run"><a href="{_run_url('build')}" target="_blank" rel="noopener">Update today's pages</a> · <a href="{_run_url('grade')}" target="_blank" rel="noopener">Grade last night</a>
+{rev}{rule}<p class="run"><a href="{_run_url('build')}" target="_blank" rel="noopener">Update today's pages</a> · <a href="{_run_url('grade')}" target="_blank" rel="noopener">Grade last night</a>
 <br>Each opens a prefilled GitHub issue; tap Submit. Only the repo owner can run these, at most 24 a day and 10 minutes apart.</p>
 <p><a href="prop-streaks-ledger.csv">Every streak (CSV)</a>{' · <a href="picks-ledger.csv">Your picks (CSV)</a>' if pk else ''}</p>
 <ul>{''.join(items) or '<li>No pages yet</li>'}</ul></div></body></html>

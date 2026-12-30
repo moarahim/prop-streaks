@@ -12,8 +12,25 @@ The **streak-length switch** at the left of the filters shows 2+, 3+, 4+, 5+, 6+
 
 Every streak is graded into the ledger, but the "every streak" records (the index, the season tiles, 5+) count only 4+ streaks (`MIN_STREAK` in `streaks/config.py`; 3-game streaks were dropped from them on Dec 3, 2026, when they had broken only 51.1% of the time in the NBA, below the 52.4% break-even). Graded pages show the 2-game tiles at 2+ and the 3-game tiles at 2+ and 3+. The shortest streak on the page is `VIEW_MIN_STREAK`.
 
+## Reversal Signal (NBA only, since Dec 30, 2026)
+A prop qualifies when all of these are true (`REVERSAL` in `streaks/config.py`; the price plays no part):
+- The market is Points, Rebounds or Assists.
+- The streak is 3+ games.
+- Tonight's line has moved at least 1.0 from the streak's average line (unrounded), in the streak's direction.
+- At least one game of the current streak would have won the other side at tonight's line. A result equal to tonight's line is a push and doesn't count.
+
+The bet is the other side of the streak. **Strong Reversal** (tier 1, green) is 4+ games, **Reversal** (tier 2, blue) is exactly 3. The card shows the numbers behind it, and the chart rings the results that would have won. The dashboard at the top counts tonight's signals (tap a count to filter) and shows the records; the filter group has All signals, Strong Reversals, All Reversals and No Reversals. Asking for reversals lowers the streak-length switch if it would hide some, and leaving the filter puts it back.
+
+**Where it is decided**: only in `streaks/reversal.py`. Every pregame build or refresh works it out again and stores it on the page (`PAGE.signals`). Once ESPN lists a game as started, its line, prices and signal stay as they were. Grading copies the stored signal to the ledger and never works it out from results.
+
+**Ledger columns** (every NBA prop, blank for NFL): `reversal_qualified`, `reversal_tier`, `streak_average_line`, `directional_line_move` (+ = toward the streak), `flipped_games_count`, `flipped_games_percentage`, `recommended_side`, `recommended_price`, and `reversal_sample`, which keeps two records apart:
+- `live`: the signal was on the page before the game started.
+- `backtest`: worked out afterwards from stored pregame data by `python -m streaks backfill-signals`, which only fills rows that have no signal. A row stays blank when its streak can't be reproduced from the data on file.
+
+**Records** risk 1 unit per pick at the recorded price. A pick with no recorded price has no units or ROI and is counted on a line of its own (every game before Dec 2, 2026); a price is never assumed. The figures come from the ledger each time a page is built.
+
 ## Rule picks (NBA only, since Dec 30, 2026)
-The highlighted cards. A card is a rule pick when all three are true:
+The cards marked "Rule pick", with a purple bar unless the card is also a Reversal Signal, whose colors come first. A card is a rule pick when all three are true:
 - The market is Points, Rebounds or Assists (no combos).
 - The streak is 3+ games.
 - The line has moved toward the streak: tonight's line minus the streak's average line is at least 2 for Points, or 1 for Rebounds and Assists (up on an over streak, down on an under streak).
@@ -42,10 +59,12 @@ python -m streaks refresh          # same, only within ~2h of the first game unt
 python -m streaks grade            # grade the last 3 nights that need it, update the ledger
 python -m streaks rebuild --league nba --date 2026-11-30   # past night from stored lines (check)
 python -m streaks gaps             # finished games with no stored lines
+python -m streaks backfill-signals # reversal columns for ledger rows that have none
 ```
 Locally the SharpAPI key is read from `../sharpapi_key.txt` (or `SHARPAPI_KEY` / `SHARPAPI_KEY_FILE`). It is only sent in the `X-API-Key` header and never logged or written.
 
-Render check: `npm install` then `node tools/check.js docs/<page>.html`.
+Tests: `python -m unittest discover tests` (signal rules, freezing at the start, grading, and the Dec 2–29, 2026 record).
+Page checks, after `npm install`: `node tools/check.js docs/<page>.html` (renders, no sideways scroll) and `node tools/test-reversals.js docs/<page>.html` (signal cards, filters, dashboard).
 
 ## Schedule (GitHub Actions, `.github/workflows/streaks.yml`)
 | Job | UTC | Eastern (winter) |
@@ -58,7 +77,7 @@ Each run commits `data/` and `docs/` and deploys `docs/` to GitHub Pages. One ru
 
 ## Files
 - `data/lines/nba-2026-27.csv`, `data/lines/nfl-2026.csv`: one row per game, player, market (ESPN event and athlete ids).
-- `data/prop-streaks-ledger.csv`: graded picks (old columns kept; SportsLine-only columns blank from Dec 2; `fd_over`, `fd_under` added).
+- `data/prop-streaks-ledger.csv`: graded picks (old columns kept; SportsLine-only columns blank from Dec 2; `fd_over`, `fd_under` and the reversal columns added).
 - `docs/`: the published pages and `index.html`.
 
 ## Running it from the page

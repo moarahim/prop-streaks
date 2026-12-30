@@ -31,6 +31,10 @@ RULE_RECORDS = [
     ('Since Dec 30', 'live', '20261230', None),
     ('Dec 2–29', 'the games used to find the rule', '20261202', '20261229'),
 ]
+# Reversal Signal (Dec 30, 2026), by league; a league not listed here has none. Read only by streaks/reversal.py.
+REVERSAL = {
+    'nba': {'markets': ['Points', 'Rebounds', 'Assists'], 'minStreak': 3, 'strongStreak': 4, 'minMove': 1.0},
+}
 CHART_GAMES = 7          # games shown on each chart (more if the streak is longer, max 10)
 CHART_MAX = 10
 

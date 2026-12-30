@@ -2,7 +2,7 @@
 from collections import Counter
 from datetime import datetime
 
-from . import compute, espn, sharp
+from . import compute, espn, reversal, sharp
 from .config import MARKETS, MIN_STREAK, VIEW_MIN_STREAK, season
 from .util import et_date, et_time, log, match_name, now_utc, parse_utc, pool, to_et
 
@@ -103,7 +103,7 @@ def build(league, date, lines, source='sharp', prev=None):
     gls = dict(zip(aids, pool(aids, lambda a: espn.gamelog(league, a, date))))
     scheds = dict(zip(tids, pool(tids, lambda t: espn.schedule(league, t, date))))
     inj_id, inj_nm = espn.injuries(league) if source == 'sharp' else ({}, {})
-    rows, fd, ids, sx, capture = [], {}, {}, {}, []
+    rows, fd, ids, sx, sig, capture = [], {}, {}, {}, {}, []
     now = now_utc()
     for p in props:
         ev, team = p['ev'], tbi[p['team_id']]['abbr']
@@ -127,13 +127,17 @@ def build(league, date, lines, source='sharp', prev=None):
         rows.append([g, p['name'], team, p['pos'], p['mkt'], p['line'], None, None, None, d, n,
                      compute.line_move(p['line'], seq, n), today, compute.chart(seq, n), status, ''])
         fd[f"{p['name']}|{p['mkt']}"] = [p['line'], p['over'], p['under']]
+        s = reversal.signal(league, p['mkt'], p['line'], d, n, [(q['line'], q['res']) for q in seq[:n]], p['over'], p['under'], live=source == 'sharp')
+        if s:
+            sig[f"{p['name']}|{p['mkt']}"] = s
         # [season average to date, games played, earlier streaks this season, last game vs tonight's opponent].
         # Pages built before Dec 19, 2026 have a number at [2] (straight games vs tonight's line, dropped).
         sa, gp = compute.season_avg(league, p['mkt'], gls[p['aid']], date)
         sx[f"{p['name']}|{p['mkt']}"] = [sa, gp, compute.prev_streaks(seq, n, VIEW_MIN_STREAK),
                                          compute.last_vs(league, p['mkt'], p['aid'], date, opp_id, opp, seq, gls[p['aid']], lines)]
         ids[f"{p['name']}|{team}"] = p['aid']
-    # Keep props of games that already started from the previous build of this slate.
+    # Keep props of games that already started from the previous build of this slate: line, prices and reversal
+    # signal stay as they were in the last build before the start.
     state = {f"{e['away']}@{e['home']}": e['state'] for e in sb}
     if prev and source == 'sharp':
         for r in prev.get('props', []):
@@ -144,6 +148,9 @@ def build(league, date, lines, source='sharp', prev=None):
                     fd[k] = prev['fd'][k]
                 if k in prev.get('stats', {}):
                     sx[k] = prev['stats'][k]
+                s = prev.get('signals', {}).get(k) or reversal.from_row(league, r, fd.get(k))
+                if s:
+                    sig[k] = s
                 ik = f'{r[1]}|{r[2]}'
                 if ik in prev.get('ids', {}):
                     ids[ik] = prev['ids'][ik]
@@ -157,7 +164,7 @@ def build(league, date, lines, source='sharp', prev=None):
         'league': league, 'slate': date.replace('-', ''), 'date': f"{d0.strftime('%A, %b')} {d0.day}",
         'pulled': f"{pulled.strftime('%b')} {pulled.day}, {et_time(now)} ET", 'season': label, 'espn': {'season': s, 'label': label},
         'minStreak': MIN_STREAK, 'viewMin': VIEW_MIN_STREAK, 'games': [[f"{e['away']}@{e['home']}", et_time(e['start'])] for e in sb],
-        'notes': [], 'gameNotes': {}, 'props': rows, 'fd': fd, 'stats': sx, 'ids': ids, 'source': source,
+        'notes': [], 'gameNotes': {}, 'props': rows, 'fd': fd, 'stats': sx, 'signals': sig, 'ids': ids, 'source': source,
         'freeData': True, 'state': state,
     }
     nk = sum(r[10] >= MIN_STREAK for r in rows)

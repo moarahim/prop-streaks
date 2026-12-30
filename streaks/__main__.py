@@ -6,6 +6,7 @@
   rebuild  --league nba --date 2026-11-30 [--out f.html] past night from stored lines + ESPN (acceptance check)
   gaps     [--league ...] [--since 2026-12-02]          nights with finished games but no stored lines
   index                                                 rewrite docs/index.html
+  backfill-signals                                      fill the reversal columns of ledger rows that have none
   import-backfill                                       one-time: claude-code-handoff/backfill -> data/lines
 """
 import argparse
@@ -13,7 +14,7 @@ import os
 import sys
 from datetime import datetime, timedelta
 
-from . import espn, grade, page as P, picks, sharp, slate
+from . import espn, grade, page as P, picks, reversal, sharp, slate
 from .config import REPO, ROOT, lines_file
 from .lines import Lines
 from .util import et_date, log, now_utc, parse_utc, today_et
@@ -64,6 +65,7 @@ def cmd_build(args, refresh=False):
             log('  no ESPN game log: ' + ', '.join(sorted(set(info['no_gamelog']))))
         pg['repo'] = REPO
         picks.attach(pg, lg, date)
+        reversal.attach(pg)
         P.write(pg, path)
         log(f'wrote {path.relative_to(ROOT)}')
     P.index()
@@ -156,14 +158,14 @@ def cmd_backfill(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='streaks', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['build', 'refresh', 'grade', 'rebuild', 'gaps', 'index', 'import-backfill', 'save-picks', 'gate'])
+    ap.add_argument('cmd', choices=['build', 'refresh', 'grade', 'rebuild', 'gaps', 'index', 'backfill-signals', 'import-backfill', 'save-picks', 'gate'])
     ap.add_argument('--league', default='all')
     ap.add_argument('--date')
     ap.add_argument('--out')
     ap.add_argument('--since', default='2026-12-02')
     a = ap.parse_args(argv)
     {'build': lambda: cmd_build(a), 'refresh': lambda: cmd_build(a, refresh=True), 'grade': lambda: cmd_grade(a),
-     'rebuild': lambda: cmd_rebuild(a), 'gaps': lambda: cmd_gaps(a), 'index': P.index, 'import-backfill': lambda: cmd_backfill(a),
+     'rebuild': lambda: cmd_rebuild(a), 'gaps': lambda: cmd_gaps(a), 'index': P.index, 'backfill-signals': reversal.backfill, 'import-backfill': lambda: cmd_backfill(a),
      'save-picks': lambda: cmd_save_picks(a), 'gate': lambda: cmd_gate(a)}[a.cmd]()
 
 

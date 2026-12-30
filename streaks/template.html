@@ -116,6 +116,20 @@ tr.stk td{background:var(--wash)}
  .ft td{border:0;padding:0!important;text-align:left!important;width:auto!important}.ft td:first-child{align-self:center}
  .ft td:nth-child(2){flex:1 1 calc(100% - 60px)}.ft td:nth-child(3) .sm,.ft td[data-l] .sm{display:inline;margin-left:4px}
  .ft td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:11px}.ft td.nost{display:none}}
+:root{--rev1:#0a7a2f;--rev1-ink:#fff;--rev1-bg:#eef8f0;--rev2:#1a5fcb;--rev2-ink:#fff;--rev2-bg:#eef4fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rev1:#3ecf6e;--rev1-ink:#04160a;--rev1-bg:#14231a;--rev2:#6ea8ff;--rev2-ink:#04122a;--rev2-bg:#151f30}}
+:root[data-theme="dark"]{--rev1:#3ecf6e;--rev1-ink:#04160a;--rev1-bg:#14231a;--rev2:#6ea8ff;--rev2-ink:#04122a;--rev2-bg:#151f30}
+.rev1{--rev:var(--rev1);--rev-ink:var(--rev1-ink);--rev-bg:var(--rev1-bg)}.rev2{--rev:var(--rev2);--rev-ink:var(--rev2-ink);--rev-bg:var(--rev2-bg)}
+.card.rev1,.card.rev2{--surface:var(--rev-bg);border-color:var(--rev);box-shadow:0 0 0 1px var(--rev)}
+.card.final.rev1,.card.final.rev2{box-shadow:0 0 0 1px var(--rev),0 0 0 2px var(--warn) inset}
+.revb{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--rev);color:var(--rev-ink);border-radius:6px;padding:3px 9px;margin-bottom:7px}
+.revs{margin:7px 0 2px;padding:7px 9px;border:1px solid var(--rev);border-radius:8px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.revs div{display:flex;justify-content:space-between;gap:10px}.revs b{color:var(--ink);font-weight:650;text-align:right}.revs .go{margin-top:3px;padding-top:4px;border-top:1px solid var(--border)}.revs .go b{color:var(--rev);font-size:13.5px;font-weight:750}
+.g-flip{fill:none;stroke:var(--rev);stroke-width:2.5}.g-val.flip{fill:var(--rev)}.tip .note.flip{color:var(--rev);font-weight:650}
+#rev{margin:4px 0 14px}#rev h2{font-size:15px;font-weight:650;margin:0 0 8px}#rev .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rev button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer;border-color:var(--rev);display:flex;flex-direction:column;justify-content:flex-start}#rev button.tile .v{color:var(--rev);font-size:26px;line-height:1.1}
+#rev button.tile[aria-pressed="true"]{background:var(--rev-bg);box-shadow:0 0 0 1px var(--rev)}#rev button.tile:disabled{cursor:default;border-color:var(--border)}#rev button.tile:focus-visible{outline:2px solid var(--over);outline-offset:2px}
+@media (max-width:900px){#rev .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#rev .tile .v{font-size:17px}}
 .callh{font-size:13px;font-weight:650;margin:12px 0 0}.calls{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
 </style>
 </head>
@@ -126,6 +140,7 @@ tr.stk td{background:var(--wash)}
   <p class="sub" id="sub"></p>
   <p class="src" id="src"><b>Data:</b> tonight's lines and prices are FanDuel's, via SharpAPI's free feed (up to about a minute behind). Past games are checked against FanDuel's line for that game. Results are from ESPN's official box scores. <b>Check the line in the FanDuel app before betting</b>: it can move or differ from this feed.</p>
   <ul class="pnotes" id="pnotes" hidden></ul>
+  <section id="rev" hidden aria-label="Reversal Signal"></section>
   <section id="summary" hidden></section>
   <section id="favs" hidden aria-label="Favorites and picks"></section>
   <div class="legend" aria-label="Legend">
@@ -145,6 +160,9 @@ tr.stk td{background:var(--wash)}
     </div>
     <div class="seg" id="f-fav" aria-label="Favorites">
       <button data-v="all" aria-pressed="true">All cards</button><button data-v="fav" aria-pressed="false" id="f-fav-n">★ Favorites</button>
+    </div>
+    <div class="seg" id="f-sig" aria-label="Reversal Signal" hidden>
+      <button data-v="all" aria-pressed="true"></button><button data-v="strong" aria-pressed="false"></button><button data-v="rev" aria-pressed="false"></button><button data-v="none" aria-pressed="false"></button>
     </div>
     <div class="seg" id="f-res" aria-label="Result" hidden>
       <button data-v="all" aria-pressed="true">Every result</button><button data-v="hit" aria-pressed="false">Watch hit</button><button data-v="held" aria-pressed="false">Streak held</button><button data-v="void" aria-pressed="false">Void</button>
@@ -194,9 +212,19 @@ const betOf = p => p.dir === 'O' ? 'U' : 'O';
 // null for a league without a rule. NEED is the move the card's market asks for; a missing move never qualifies.
 const RULE = PAGE.rule || null, NEED = p => RULE ? RULE.minMove[p.mkt] : undefined;
 const MOVED = p => NEED(p) != null && p.k >= RULE.minStreak && p.mv != null && (p.dir === 'O' ? p.mv : -p.mv) >= NEED(p);
+// Reversal Signal. streaks/reversal.py decides; this page only shows PAGE.signals[name|mkt]: q (qualifies), t (tier),
+// avg (streak's average line), mv (line move, + = toward the streak), n (games), fl (which of them, as games ago, would
+// have won the other side at tonight's line), side, price. PAGE.reversal is missing for NFL and on pages built before it.
+const REV = PAGE.reversal || null;
+props.forEach(p => { const s = REV && (PAGE.signals || {})[KEY(p)]; if (s && s.q) p.sig = s; });
+const REVN = {1: 'Strong Reversal', 2: 'Reversal'};
+// The filter's settings. t2 has no button of its own: it is the dashboard's tier 2 count.
+const SIGF = {all: () => true, strong: p => !!p.sig && p.sig.t === 1, rev: p => !!p.sig, t2: p => !!p.sig && p.sig.t === 2, none: p => !p.sig};
 const betOdds = p => { const f = (PAGE.fd || {})[KEY(p)]; return f ? (betOf(p) === 'U' ? f[2] : f[1]) : ''; };
 const fmt = v => v == null ? '–' : (Math.round(v * 10) / 10).toString();
 const sign = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
+// Averages and moves on the signal: up to 2 decimals, at least 1 (19.5, 19.17, 1.0).
+const fmt2 = v => { const s = Math.abs(v).toFixed(2); return s.endsWith('0') ? s.slice(0, -1) : s; };
 const vsLabel = t => t.startsWith('@') ? 'at ' + t.slice(1) : 'vs ' + t;
 const OPP = p => p.today.replace(/^@/, '');
 const VM = PAGE.viewMin || 2;
@@ -215,6 +243,9 @@ function niceTicks(min, max, count) {
   for (let v = lo; v <= hi + step * 1e-6; v += step) t.push(+v.toFixed(6));
   return {lo, hi, t};
 }
+
+// Would game i of the chart (oldest first) have won the signal's side at tonight's line?
+const flips = (p, i) => !!p.sig && p.sig.fl.includes(p.games.length - 1 - i);
 
 function draw(box, p) {
   const W = Math.max(280, box.clientWidth);
@@ -255,7 +286,9 @@ function draw(box, p) {
     let above = x.st !== 'U';
     if (above && cy - 10 < M.t - 2) above = false;
     if (!above && cy + 16 > M.t + PH + 4) above = true;
-    svText(svg, X(i), above ? cy - 9 : cy + 16, 'g-val', fmt(x.res));
+    const fl = flips(p, i);
+    if (fl) sv('circle', {cx: X(i), cy, r: 8, class: 'g-flip'}, svg);
+    svText(svg, X(i), above ? cy - (fl ? 12 : 9) : cy + (fl ? 19 : 16), 'g-val' + (fl ? ' flip' : ''), fmt(x.res));
   });
   if (GR) {
     if (p.act == null) svText(svg, X(N - 1), M.t + PH - 6, 'g-dnp', p.verdict === 'pending' ? 'TBD' : 'DNP');
@@ -298,6 +331,7 @@ function draw(box, p) {
         row(fmt(x.res), 'Result', 'res');
         if (x.line != null) row(fmt(x.line), 'FD line', 'line');
         tip.appendChild(el('div', 'note', x.st === 'GAP' ? 'No FanDuel line on file for this game' : x.st === 'P' ? 'Push' : `${x.st === 'O' ? 'Over' : 'Under'} by ${fmt(Math.abs(x.res - x.line))}`));
+        if (flips(p, i)) tip.appendChild(el('div', 'note flip', `Would have won ${DIRW(p.sig.side)} ${fmt(p.line)}`));
       }
     }
     tip.style.opacity = '1';
@@ -320,10 +354,11 @@ function draw(box, p) {
 function card(p) {
   const c = el('article', 'card');
   c.dataset.win = TIME[p.g] || ''; c.dataset.res = GR ? p.verdict : ''; c.dataset.type = p.dir; c.dataset.game = p.g; c.dataset.q = p.name.toLowerCase(); c.dataset.key = KEY(p);
+  if (p.sig) { c.classList.add('rev' + p.sig.t); c.appendChild(el('div', 'revb', REVN[p.sig.t])); }
   const h = el('div', 'head');
   const who = el('div'); who.appendChild(el('span', 'name', p.name)); who.appendChild(el('span', 'meta', p.pos ? `${p.team} · ${p.pos}` : p.team));
   if (SAVED[KEY(p)]) who.appendChild(el('span', 'rkchip', 'Saved pick'));
-  if (MOVED(p)) { c.classList.add('moved'); who.appendChild(el('span', 'mvchip', `Rule pick · line ${sign(p.mv)}`)); }
+  if (MOVED(p)) { if (!p.sig) c.classList.add('moved'); who.appendChild(el('span', 'mvchip', `Rule pick · line ${sign(p.mv)}`)); }
   const b = el('span', 'badge'); b.appendChild(el('i', p.dir)); b.appendChild(document.createTextNode(`${p.dir === 'O' ? 'Letdown watch' : 'Rebound watch'} · ${p.dir}${p.k}`));
   const st = el('button', 'star', '☆'); st.type = 'button'; st.setAttribute('aria-label', `Favorite ${p.name} ${p.mkt}`);
   st.addEventListener('click', () => toggleFav(KEY(p)));
@@ -338,6 +373,16 @@ function card(p) {
     e.appendChild(side('Over', f0[1])); e.appendChild(document.createTextNode(' · ')); e.appendChild(side('Under', f0[2]));
     e.appendChild(el('span', 'bet', `bet the ${bet === 'U' ? 'Under' : 'Over'}`));
     c.appendChild(e);
+  }
+  if (p.sig) {
+    const s = p.sig, x = el('div', 'revs'), bet = `${DIRW(s.side)} ${fmt(p.line)}`;
+    const row = (l, v, cls) => { const r = el('div', cls); r.appendChild(el('span', null, l)); r.appendChild(el('b', null, v)); x.appendChild(r); };
+    row('Streak', `${s.n} consecutive ${DIRW(p.dir)}s`);
+    row('Average streak line', fmt2(s.avg)); row(GR ? `Line on ${GD}` : "Today's line", fmt2(p.line));
+    row('Adjustment', `+${fmt2(s.mv)} toward the ${DIRW(p.dir)}`);
+    row(`Previous results beating ${bet}`, `${s.fl.length} of ${s.n}`);
+    row('Recommended', `${bet.toUpperCase()} ${s.price ? `(${String(s.price).replace('-', '−')})` : '(no price)'}`, 'go');
+    c.appendChild(x);
   }
   if (p.hs) {
     const x = el('div', 'sx'), a = el('span');
@@ -410,6 +455,23 @@ if (RULE) {
   lr.appendChild(document.createTextNode(`Rule pick: a streak of ${RULE.minStreak}+ games where tonight's line has moved from the streak's average line, toward the streak, by at least: ${need}. The bet is still the other side.`));
   lr.hidden = false;
 }
+if (REV) {
+  const lg = document.querySelector('.legend'), at = document.getElementById('lg-rule');
+  const add = (cls, shape, t) => { const sp = el('span', cls); sp.innerHTML = `<svg width="14" height="12" aria-hidden="true">${shape}</svg>`; sp.appendChild(document.createTextNode(t)); lg.insertBefore(sp, at); };
+  const box = '<rect x="1" y="1" width="12" height="10" rx="2" fill="var(--rev-bg)" stroke="var(--rev)" stroke-width="2"/>', mk = REV.markets;
+  add('rev1', box, `Strong Reversal: ${mk.slice(0, -1).join(', ')} or ${mk[mk.length - 1]}, a streak of ${REV.strong}+ games, tonight's line at least ${REV.minMove} past the streak's average line in the streak's direction, and at least one game of the streak that would have won the other side at tonight's line.`);
+  add('rev2', box, `Reversal: the same with a ${REV.min === REV.strong - 1 ? REV.min : `${REV.min}–${REV.strong - 1}`}-game streak.`);
+  add('rev1', '<circle cx="7" cy="6" r="4.5" fill="none" stroke="var(--rev)" stroke-width="2.5"/>', "Ringed result: would have won the recommended side at tonight's line");
+  const sec = document.getElementById('rev'), tl = el('div', 'tiles');
+  const tile = (e, l, v, subs) => { e.classList.add('tile'); e.appendChild(el('div', 'l', l)); e.appendChild(el('div', 'v', v)); subs.forEach(s => e.appendChild(el('div', 's', s))); tl.appendChild(e); };
+  [[1, 'strong', 'Strong Reversals', `${REV.strong}+ game streaks`], [2, 't2', 'Tier 2 Reversals', `${REV.min === REV.strong - 1 ? REV.min : `${REV.min}–${REV.strong - 1}`}-game streaks`]].forEach(([t, v, l, s]) => {
+    const n = props.filter(SIGF[v]).length, b = el('button', 'rev' + t); b.type = 'button'; b.dataset.sig = v; b.disabled = !n; b.setAttribute('aria-pressed', 'false');
+    tile(b, `${l} ${GR ? 'on ' + GD : 'today'}`, String(n), (REV.tonight && n ? [REV.tonight[t]] : []).concat(n ? `${s} · tap to show` : s));
+    b.addEventListener('click', () => { const on = state.sig !== v; setSig(on ? v : 'all'); apply(); if (on) document.querySelector('.filters').scrollIntoView({behavior: 'smooth'}); });
+  });
+  REV.history.forEach(([l, v, subs]) => tile(el('div'), l, v, subs));
+  sec.appendChild(el('h2', null, 'Reversal Signal')); sec.appendChild(tl); sec.hidden = false;
+}
 if (GR && PAGE.summary) {
   const sm = document.getElementById('summary'), tl = el('div', 'tiles');
   // A 4th item is the longest streak-length setting that shows the tile (the 2- and 3-game tiles).
@@ -452,7 +514,7 @@ if (times.length < 2) fw.hidden = true;
 if (sections.length < 2) sel.hidden = true;
 const ro = new ResizeObserver(entries => entries.forEach(en => { const ch = charts.find(c => c.box === en.target); const w = Math.round(en.contentRect.width); if (ch && w && w !== ch.w) { ch.w = w; draw(ch.box, ch.p); } }));
 charts.forEach(ch => ro.observe(ch.box));
-const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all', level: 0};
+const state = {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all', level: 0, sig: 'all', back: 0};
 // Streak-length switch: 2+ to 7+, only the lengths that have cards. Opens on the last one clicked in this browser,
 // else 3+, else 2+. Its own key: pages from before Dec 30, 2026 keep writing 'main' or 'all' to 'ps:view'.
 const LEVELS = [2, 3, 4, 5, 6, 7].filter(n => props.some(p => p.k >= n)), NRULE = props.filter(MOVED).length;
@@ -465,10 +527,23 @@ LEVELS.forEach(n => { const b = el('button', null, `${n}+ (${props.filter(p => p
 document.getElementById('f-view').hidden = LEVELS.length < 2;
 document.getElementById('f-view').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  setLevel(+b.dataset.v); try { if (LS) LS.setItem('ps:level', b.dataset.v); } catch (err) {}
+  state.back = 0; setLevel(+b.dataset.v); try { if (LS) LS.setItem('ps:level', b.dataset.v); } catch (err) {}
   apply();
 });
 setLevel([+(LS && LS.getItem('ps:level')), 3].find(n => LEVELS.includes(n)) || 2);
+// Reversal filter. Asking for reversals brings the streak-length switch down to the shortest streak they can have
+// (REV.strong or REV.min), so none is left out; leaving the filter puts it back, unless it was clicked meanwhile.
+function setSig(v) {
+  if (state.back) { setLevel(state.back); state.back = 0; }
+  const min = v === 'strong' ? REV.strong : v === 'rev' || v === 't2' ? REV.min : 0;
+  if (min && state.level > min) { state.back = state.level; setLevel(min); }
+  state.sig = v; document.querySelectorAll('#f-sig button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
+  document.querySelectorAll('#rev button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sig === v ? 'true' : 'false'));
+}
+if (REV) {
+  document.getElementById('f-sig').hidden = false;
+  document.getElementById('f-sig').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setSig(b.dataset.v); apply(); } });
+}
 function subtitle() {
   const at = props.filter(p => p.k >= state.level), nr = at.filter(MOVED).length;
   const cnt = `${at.length} verified streak${at.length === 1 ? '' : 's'} of ${state.level}+ games` + (RULE ? ` · ${nr === NRULE ? '' : `${nr} of `}${NRULE} rule pick${NRULE === 1 ? '' : 's'}` : '');
@@ -561,17 +636,22 @@ function renderFavs() {
 function apply() {
   let n = 0; subtitle();
   charts.forEach(({p, card: c}) => {
-    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res) && (state.fav === 'all' || FAV.has(c.dataset.key) || (GR && SAVED[c.dataset.key])) && inLevel(p);
+    const ok = (state.win === 'all' || c.dataset.win === state.win) && (state.type === 'all' || c.dataset.type === state.type) && (state.game === 'all' || c.dataset.game === state.game) && (!state.q || c.dataset.q.includes(state.q)) && (state.res === 'all' || c.dataset.res === state.res) && (state.fav === 'all' || FAV.has(c.dataset.key) || (GR && SAVED[c.dataset.key])) && inLevel(p) && SIGF[state.sig](p);
     c.hidden = !ok; if (ok) n++;
   });
   sections.forEach(s => { s.hidden = ![...s.querySelectorAll('.card')].some(c => !c.hidden); s._hdr(); });
   document.querySelectorAll('#summary .tile').forEach(t => { t.hidden = !!t.dataset.max && state.level > +t.dataset.max; });
+  // The two reversal counts are the whole night's; the other two follow the streak-length switch, like their cards.
+  if (REV) [['all', 'All signals'], ['strong', 'Strong Reversals'], ['rev', 'All Reversals'], ['none', 'No Reversals']].forEach(([v, t]) => {
+    document.querySelector(`#f-sig button[data-v="${v}"]`).textContent = `${t} (${props.filter(p => SIGF[v](p) && (v === 'strong' || v === 'rev' || inLevel(p))).length})`;
+  });
   empty.hidden = n > 0;
   empty.textContent = state.fav === 'fav' && !FAV.size ? 'No favorites yet. Tap ☆ on a card to add it.' : 'No props match these filters.';
   document.getElementById('count').textContent = `${n} of ${props.filter(inLevel).length} props`;
   const sh = document.querySelector('#favs .fact .fbtn'); if (sh) sh.textContent = state.fav === 'fav' ? 'Show all cards' : 'Show only these cards';
 }
 function resetFilters() {
+  if (REV) setSig('all');
   Object.assign(state, {win: 'all', type: 'all', game: 'all', q: '', res: 'all', fav: 'all'});
   document.querySelectorAll('.seg:not(#f-view)').forEach(w => w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false')));
   sel.value = 'all'; document.getElementById('f-q').value = ''; apply();
