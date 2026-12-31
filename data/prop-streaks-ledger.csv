@@ -3390,3 +3390,128 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261229,nba,SA@MEM,Tobias Harris,SA,PTS + REB,15.5,O,2,,,,,0.0,,,,,19,25,held,,-104,-122,0,,15.5,0.0,0,0.0,Under,-122,backtest
 20261229,nba,SA@MEM,Tobias Harris,SA,Points,9.5,U,3,,,,,-1.0,,,,,12,25,hit,,-130,+102,1,2,10.5,1.0,1,33.3,Over,-130,backtest
 20261229,nba,SA@MEM,Tobias Harris,SA,Rebounds,4.5,O,3,,,,,-0.33,,,,,7,25,held,,-138,+108,0,,4.8333,-0.3333,0,0.0,Under,+108,backtest
+20261230,nba,BOS@CHI,Baylor Scheierman,BOS,PTS + REB,10.5,O,4,,,,,0.25,,,,,13,26,held,,-111,-115,0,,10.25,0.25,1,25.0,Under,-115,live
+20261230,nba,BOS@CHI,Baylor Scheierman,BOS,Points,6.5,O,3,,,,,0.33,,,,,5,26,hit,,-111,-115,0,,6.1667,0.3333,1,33.3,Under,-115,live
+20261230,nba,BOS@CHI,Baylor Scheierman,BOS,Rebounds,3.5,O,4,,,,,0.0,,,,,8,26,held,,-115,-111,0,,3.5,0.0,0,0.0,Under,-111,live
+20261230,nba,BOS@CHI,Caleb Wilson,CHI,PTS + REB,15.5,U,2,,,,,-3.0,,,,,8,22,held,,-113,-113,0,,18.5,3.0,0,0.0,Over,-113,live
+20261230,nba,BOS@CHI,Caleb Wilson,CHI,Points,11.5,U,2,,,,,-2.0,,,,,3,22,held,,-111,-115,0,,13.5,2.0,0,0.0,Over,-111,live
+20261230,nba,BOS@CHI,Isaac Okoro,CHI,Points,6.5,U,2,,,,,0.0,,,,,8,17,hit,,+104,-132,0,,6.5,-0.0,0,0.0,Over,+104,live
+20261230,nba,BOS@CHI,Isaac Okoro,CHI,Rebounds,2.5,U,4,,,,,-0.25,,,,,4,17,hit,,+106,-136,0,,2.75,0.25,1,25.0,Over,+106,live
+20261230,nba,BOS@CHI,Jayson Tatum,BOS,Assists,6.5,O,2,,,,,0.0,,,,,10,35,held,,-111,-115,0,,6.5,0.0,0,0.0,Under,-115,live
+20261230,nba,BOS@CHI,Jayson Tatum,BOS,PTS + AST + REB,41.5,U,3,,,,,-1.0,,,,,40,35,held,,-120,-106,0,,42.5,1.0,1,33.3,Over,-120,live
+20261230,nba,BOS@CHI,Josh Giddey,CHI,Assists,7.5,O,2,,,,,-0.5,,,,,6,20,hit,,+104,-132,0,,8.0,-0.5,0,0.0,Under,-132,live
+20261230,nba,BOS@CHI,Josh Giddey,CHI,PTS + AST,17.5,O,2,,,,,-2.5,,,,,14,20,hit,,-122,-108,0,,20.0,-2.5,0,0.0,Under,-108,live
+20261230,nba,BOS@CHI,Josh Giddey,CHI,Points,10.5,O,2,,,,,-0.5,,,,,8,20,hit,,+100,-128,0,,11.0,-0.5,0,0.0,Under,-128,live
+20261230,nba,BOS@CHI,Josh Giddey,CHI,REB + AST,13.5,O,2,,,,,-1.5,,,,,11,20,hit,,-130,+102,0,,15.0,-1.5,0,0.0,Under,+102,live
+20261230,nba,BOS@CHI,Matas Buzelis,CHI,PTS + AST + REB,20.5,O,2,,,,,-1.0,,,,,24,29,held,,-122,-104,0,,21.5,-1.0,0,0.0,Under,-104,live
+20261230,nba,BOS@CHI,Matas Buzelis,CHI,PTS + REB,18.5,O,2,,,,,-1.0,,,,,23,29,held,,-122,-104,0,,19.5,-1.0,0,0.0,Under,-104,live
+20261230,nba,BOS@CHI,Matas Buzelis,CHI,Rebounds,4.5,O,2,,,,,-1.0,,,,,7,29,held,,-156,+122,0,,5.5,-1.0,0,0.0,Under,+122,live
+20261230,nba,BOS@CHI,Mitchell Robinson,BOS,Rebounds,6.5,U,2,,,,,-0.5,,,,,7,19,hit,,-125,-102,0,,7.0,0.5,0,0.0,Over,-125,live
+20261230,nba,BOS@CHI,Neemias Queta,BOS,PTS + REB,19.5,O,3,,,,,1.67,,,,,16,20,hit,,-115,-113,0,,17.8333,1.6667,0,0.0,Under,-113,live
+20261230,nba,BOS@CHI,Neemias Queta,BOS,Points,11.5,O,3,,,,,1.0,,,,,11,20,hit,,-122,-104,0,,10.5,1.0,0,0.0,Under,-104,live
+20261230,nba,BOS@CHI,Nic Claxton,CHI,PTS + REB,15.5,O,4,,,,,-1.0,,,,Day-To-Day (foot),19,28,held,,-125,-102,0,,16.5,-1.0,0,0.0,Under,-102,live
+20261230,nba,BOS@CHI,Nic Claxton,CHI,Points,9.5,O,2,,,,,0.0,,,,Day-To-Day (foot),7,28,hit,,+100,-128,0,,9.5,0.0,0,0.0,Under,-128,live
+20261230,nba,BOS@CHI,Nic Claxton,CHI,Rebounds,6.5,O,4,,,,,0.0,,,,Day-To-Day (foot),12,28,held,,-108,-118,0,,6.5,0.0,0,0.0,Under,-118,live
+20261230,nba,BOS@CHI,Norman Powell,CHI,PTS + AST + REB,23.5,U,3,,,,,-3.0,,,,,17,29,held,,-120,-106,0,,26.5,3.0,0,0.0,Over,-120,live
+20261230,nba,BOS@CHI,Norman Powell,CHI,PTS + REB,21.5,U,3,,,,,-2.67,,,,,17,29,held,,-115,-111,0,,24.1667,2.6667,1,33.3,Over,-115,live
+20261230,nba,BOS@CHI,Norman Powell,CHI,Points,19.5,U,3,,,,,-2.0,,,,,17,29,held,,-102,-125,1,2,21.5,2.0,1,33.3,Over,-102,live
+20261230,nba,BOS@CHI,Payton Pritchard,BOS,Assists,4.5,O,2,,,,,0.0,,,,,3,35,hit,,-113,-113,0,,4.5,0.0,0,0.0,Under,-113,live
+20261230,nba,BOS@CHI,Payton Pritchard,BOS,PTS + AST,19.5,O,2,,,,,0.5,,,,,30,35,held,,-130,-102,0,,19.0,0.5,0,0.0,Under,-102,live
+20261230,nba,BOS@CHI,Payton Pritchard,BOS,REB + AST,7.5,O,2,,,,,0.0,,,,,8,35,held,,-106,-120,0,,7.5,0.0,0,0.0,Under,-120,live
+20261230,nba,BOS@CHI,Tre Jones,CHI,Assists,4.5,U,2,,,,,0.0,,,,,5,28,hit,,+112,-142,0,,4.5,-0.0,0,0.0,Over,+112,live
+20261230,nba,HOU@GS,Alperen Sengun,HOU,Assists,6.5,U,2,,,,,0.0,,,,Day-To-Day (hand),9,34,hit,,-154,+120,0,,6.5,-0.0,0,0.0,Over,-154,live
+20261230,nba,HOU@GS,Alperen Sengun,HOU,PTS + AST,30.5,O,5,,,,,2.6,,,,Day-To-Day (hand),26,34,hit,,-112,-118,0,,27.9,2.6,0,0.0,Under,-118,live
+20261230,nba,HOU@GS,Alperen Sengun,HOU,PTS + AST + REB,39.5,O,5,,,,,2.4,,,,Day-To-Day (hand),36,34,hit,,-115,-111,0,,37.1,2.4,1,20.0,Under,-111,live
+20261230,nba,HOU@GS,Alperen Sengun,HOU,PTS + REB,32.5,O,5,,,,,2.6,,,,Day-To-Day (hand),27,34,hit,,-108,-118,0,,29.9,2.6,1,20.0,Under,-118,live
+20261230,nba,HOU@GS,Alperen Sengun,HOU,Points,23.5,O,5,,,,,2.4,,,,Day-To-Day (hand),17,34,hit,,-102,-125,0,,21.1,2.4,0,0.0,Under,-125,live
+20261230,nba,HOU@GS,Amen Thompson,HOU,Points,18.5,U,2,,,,,3.5,,,,,15,38,held,,-102,-125,0,,15.0,-3.5,0,0.0,Over,-102,live
+20261230,nba,HOU@GS,Amen Thompson,HOU,REB + AST,12.5,O,2,,,,,2.5,,,,,12,38,hit,,-122,-104,0,,10.0,2.5,1,50.0,Under,-104,live
+20261230,nba,HOU@GS,Amen Thompson,HOU,Rebounds,7.5,O,2,,,,,1.0,,,,,7,38,hit,,-122,-104,0,,6.5,1.0,0,0.0,Under,-104,live
+20261230,nba,HOU@GS,Brandin Podziemski,GS,PTS + AST,20.5,U,3,,,,,0.33,,,,,28,34,hit,,-112,-118,0,,20.1667,-0.3333,0,0.0,Over,-112,live
+20261230,nba,HOU@GS,Brandin Podziemski,GS,PTS + AST + REB,24.5,U,3,,,,,-1.33,,,,,32,34,hit,,-125,-102,0,,25.8333,1.3333,0,0.0,Over,-125,live
+20261230,nba,HOU@GS,Brandin Podziemski,GS,PTS + REB,20.5,U,2,,,,,-1.0,,,,,30,34,hit,,-113,-113,0,,21.5,1.0,0,0.0,Over,-113,live
+20261230,nba,HOU@GS,Brandin Podziemski,GS,Points,15.5,U,2,,,,,-1.0,,,,,26,34,hit,,-125,-102,0,,16.5,1.0,0,0.0,Over,-125,live
+20261230,nba,HOU@GS,Brandin Podziemski,GS,REB + AST,8.5,U,4,,,,,-0.75,,,,,6,34,held,,-130,+102,0,,9.25,0.75,0,0.0,Over,-130,live
+20261230,nba,HOU@GS,Brandin Podziemski,GS,Rebounds,4.5,U,6,,,,,-0.83,,,,,4,34,held,,-102,-125,0,,5.3333,0.8333,3,50.0,Over,-102,live
+20261230,nba,HOU@GS,Gui Santos,GS,REB + AST,6.5,O,3,,,,,-0.33,,,,,8,27,held,,-146,+114,0,,6.8333,-0.3333,0,0.0,Under,+114,live
+20261230,nba,HOU@GS,Jabari Smith Jr.,HOU,PTS + REB,23.5,U,2,,,,,3.5,,,,,30,38,hit,,-115,-108,0,,20.0,-3.5,0,0.0,Over,-115,live
+20261230,nba,HOU@GS,Jabari Smith Jr.,HOU,Points,16.5,U,2,,,,,3.0,,,,,28,38,hit,,-108,-118,0,,13.5,-3.0,0,0.0,Over,-108,live
+20261230,nba,HOU@GS,Jabari Smith Jr.,HOU,Rebounds,6.5,U,2,,,,,0.5,,,,,2,38,held,,-138,+108,0,,6.0,-0.5,0,0.0,Over,-138,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,Assists,4.5,U,2,,,,,2.0,,,,,2,33,held,,+120,-154,0,,2.5,-2.0,0,0.0,Over,+120,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,PTS + AST,15.5,U,2,,,,,5.0,,,,,12,33,held,,+100,-132,0,,10.5,-5.0,0,0.0,Over,+100,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,PTS + AST + REB,18.5,U,2,,,,,5.5,,,,,15,33,held,,+100,-128,0,,13.0,-5.5,0,0.0,Over,+100,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,PTS + REB,13.5,U,2,,,,,3.5,,,,,13,33,held,,-113,-113,0,,10.0,-3.5,0,0.0,Over,-113,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,Points,10.5,U,2,,,,,3.0,,,,,10,33,held,,-113,-113,0,,7.5,-3.0,0,0.0,Over,-113,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,REB + AST,7.5,U,2,,,,,2.0,,,,,5,33,held,,+114,-146,0,,5.5,-2.0,0,0.0,Over,+114,live
+20261230,nba,HOU@GS,Marcus Smart,HOU,Rebounds,2.5,U,2,,,,,0.0,,,,,3,33,hit,,-136,+106,0,,2.5,-0.0,0,0.0,Over,-136,live
+20261230,nba,HOU@GS,Yaxel Lendeborg,GS,Assists,4.5,U,2,,,,,0.0,,,,,2,36,held,,-142,+112,0,,4.5,-0.0,0,0.0,Over,-142,live
+20261230,nba,NO@DET,Ausar Thompson,DET,Points,11.5,U,3,,,,,-0.33,,,,,10,23,held,,-122,-104,0,,11.8333,0.3333,1,33.3,Over,-122,live
+20261230,nba,NO@DET,Daniss Jenkins,DET,Assists,5.5,O,2,,,,,1.0,,,,,7,33,held,,+110,-140,0,,4.5,1.0,1,50.0,Under,-140,live
+20261230,nba,NO@DET,Daniss Jenkins,DET,PTS + REB,17.5,U,3,,,,,-1.33,,,,,19,33,hit,,-120,-106,0,,18.8333,1.3333,0,0.0,Over,-120,live
+20261230,nba,NO@DET,Daniss Jenkins,DET,Points,14.5,U,3,,,,,-1.0,,,,,15,33,hit,,-104,-120,0,,15.5,1.0,0,0.0,Over,-104,live
+20261230,nba,NO@DET,Derik Queen,NO,Points,9.5,U,7,,,,,-1.14,,,,,15,21,hit,,-102,-125,0,,10.6429,1.1429,0,0.0,Over,-102,live
+20261230,nba,NO@DET,Duncan Robinson,DET,Assists,2.5,U,2,,,,,0.0,,,,,0,26,held,,+106,-136,0,,2.5,-0.0,0,0.0,Over,+106,live
+20261230,nba,NO@DET,Isaiah Joe,DET,Assists,3.5,O,2,,,,,1.0,,,,,4,31,held,,+124,-158,0,,2.5,1.0,2,100.0,Under,-158,live
+20261230,nba,NO@DET,Jalen Green,NO,Assists,2.5,U,3,,,,,-1.0,,,,,1,28,held,,-113,-113,0,,3.5,1.0,0,0.0,Over,-113,live
+20261230,nba,NO@DET,Jalen Green,NO,PTS + AST,19.5,U,3,,,,,-0.67,,,,,20,28,hit,,-108,-122,0,,20.1667,0.6667,1,33.3,Over,-108,live
+20261230,nba,NO@DET,Jalen Green,NO,PTS + AST + REB,22.5,U,3,,,,,-1.0,,,,,22,28,held,,-115,-111,0,,23.5,1.0,0,0.0,Over,-115,live
+20261230,nba,NO@DET,Jalen Green,NO,PTS + REB,19.5,U,4,,,,,-0.75,,,,,21,28,hit,,-118,-108,0,,20.25,0.75,1,25.0,Over,-118,live
+20261230,nba,NO@DET,Jalen Green,NO,Points,16.5,U,2,,,,,1.0,,,,,19,28,hit,,-108,-118,0,,15.5,-1.0,0,0.0,Over,-108,live
+20261230,nba,NO@DET,Jalen Green,NO,REB + AST,5.5,U,3,,,,,-1.67,,,,,3,28,held,,-136,+106,0,,7.1667,1.6667,0,0.0,Over,-136,live
+20261230,nba,NO@DET,Jalen Green,NO,Rebounds,3.5,U,3,,,,,0.0,,,,,2,28,held,,+126,-162,0,,3.5,-0.0,0,0.0,Over,+126,live
+20261230,nba,NO@DET,Jeremiah Fears,NO,Rebounds,4.5,O,3,,,,,0.67,,,,,3,30,hit,,+132,-170,0,,3.8333,0.6667,1,33.3,Under,-170,live
+20261230,nba,NO@DET,Michael Porter Jr.,NO,Points,16.5,U,5,,,,,-2.4,,,,Day-To-Day (illness),,,void,,-111,-115,1,1,18.9,2.4,1,20.0,Over,-111,live
+20261230,nba,NO@DET,Paul Reed,DET,PTS + AST,14.5,U,2,,,,,0.5,,,,,4,22,held,,-108,-122,0,,14.0,-0.5,1,50.0,Over,-108,live
+20261230,nba,NO@DET,Paul Reed,DET,REB + AST,9.5,O,2,,,,,0.5,,,,,7,22,hit,,-120,-108,0,,9.0,0.5,1,50.0,Under,-108,live
+20261230,nba,NO@DET,Zion Williamson,NO,REB + AST,8.5,U,2,,,,,0.0,,,,,5,32,held,,+100,-128,0,,8.5,-0.0,0,0.0,Over,+100,live
+20261230,nba,NO@DET,Zion Williamson,NO,Rebounds,5.5,U,2,,,,,0.5,,,,,5,32,held,,-104,-122,0,,5.0,-0.5,0,0.0,Over,-104,live
+20261230,nba,NY@UTAH,Ace Bailey,UTAH,PTS + AST + REB,20.5,O,3,,,,,-0.67,,,,,21,32,held,,-111,-115,0,,21.1667,-0.6667,0,0.0,Under,-115,live
+20261230,nba,NY@UTAH,Ace Bailey,UTAH,PTS + REB,18.5,O,5,,,,,0.0,,,,,16,32,hit,,-115,-111,0,,18.5,0.0,0,0.0,Under,-111,live
+20261230,nba,NY@UTAH,Ace Bailey,UTAH,Rebounds,5.5,O,2,,,,,0.5,,,,,4,32,hit,,+100,-128,0,,5.0,0.5,0,0.0,Under,-128,live
+20261230,nba,NY@UTAH,Brice Sensabaugh,UTAH,Points,8.5,U,4,,,,,-3.0,,,,,14,22,hit,,-113,-113,1,1,11.5,3.0,1,25.0,Over,-113,live
+20261230,nba,NY@UTAH,Jalen Brunson,NY,PTS + AST,34.5,O,3,,,,,3.0,,,,,29,39,hit,,-104,-128,0,,31.5,3.0,1,33.3,Under,-128,live
+20261230,nba,NY@UTAH,Jalen Brunson,NY,PTS + AST + REB,37.5,O,3,,,,,3.0,,,,,33,39,hit,,-104,-120,0,,34.5,3.0,1,33.3,Under,-120,live
+20261230,nba,NY@UTAH,Jalen Brunson,NY,PTS + REB,30.5,O,3,,,,,2.0,,,,,27,39,hit,,-113,-113,0,,28.5,2.0,1,33.3,Under,-113,live
+20261230,nba,NY@UTAH,Jalen Brunson,NY,Points,27.5,O,3,,,,,2.0,,,,,23,39,hit,,-111,-115,1,2,25.5,2.0,1,33.3,Under,-115,live
+20261230,nba,NY@UTAH,Jalen Brunson,NY,REB + AST,9.5,O,3,,,,,1.0,,,,,10,39,held,,-111,-115,0,,8.5,1.0,1,33.3,Under,-115,live
+20261230,nba,NY@UTAH,Jalen Brunson,NY,Rebounds,2.5,O,2,,,,,-0.5,,,,,4,39,held,,-172,+134,0,,3.0,-0.5,0,0.0,Under,+134,live
+20261230,nba,NY@UTAH,Josh Hart,NY,REB + AST,12.5,O,3,,,,,0.67,,,,,13,35,held,,-108,-118,0,,11.8333,0.6667,0,0.0,Under,-118,live
+20261230,nba,NY@UTAH,Josh Hart,NY,Rebounds,7.5,O,2,,,,,0.5,,,,,7,35,hit,,+108,-138,0,,7.0,0.5,0,0.0,Under,-138,live
+20261230,nba,NY@UTAH,Keyonte George,UTAH,Assists,8.5,O,4,,,,,1.5,,,,,11,37,held,,-111,-115,1,1,7.0,1.5,1,25.0,Under,-115,live
+20261230,nba,NY@UTAH,Keyonte George,UTAH,PTS + REB,22.5,U,2,,,,,-1.5,,,,,23,37,hit,,-106,-120,0,,24.0,1.5,0,0.0,Over,-106,live
+20261230,nba,NY@UTAH,Keyonte George,UTAH,Rebounds,3.5,U,2,,,,,0.0,,,,,4,37,hit,,-115,-111,0,,3.5,-0.0,0,0.0,Over,-115,live
+20261230,nba,NY@UTAH,Lauri Markkanen,UTAH,PTS + AST + REB,28.5,O,4,,,,,1.25,,,,,33,35,held,,-120,-106,0,,27.25,1.25,0,0.0,Under,-106,live
+20261230,nba,NY@UTAH,Lauri Markkanen,UTAH,PTS + REB,26.5,O,4,,,,,1.0,,,,,32,35,held,,-120,-106,0,,25.5,1.0,0,0.0,Under,-106,live
+20261230,nba,NY@UTAH,OG Anunoby,NY,PTS + AST + REB,23.5,U,5,,,,,-1.6,,,,,35,40,hit,,-108,-118,0,,25.1,1.6,0,0.0,Over,-108,live
+20261230,nba,NY@UTAH,OG Anunoby,NY,PTS + REB,21.5,U,5,,,,,-1.4,,,,,33,40,hit,,-104,-122,0,,22.9,1.4,0,0.0,Over,-104,live
+20261230,nba,NY@UTAH,OG Anunoby,NY,Points,15.5,U,5,,,,,-2.0,,,,,25,40,hit,,-120,-106,0,,17.5,2.0,0,0.0,Over,-120,live
+20261230,nba,PHI@PHX,Dejounte Murray,PHX,Rebounds,3.5,U,3,,,,,-0.33,,,,,1,21,held,,-162,+126,0,,3.8333,0.3333,0,0.0,Over,-162,live
+20261230,nba,PHI@PHX,Devin Booker,PHX,Assists,4.5,U,3,,,,,0.0,,,,,6,38,hit,,-142,+112,0,,4.5,-0.0,0,0.0,Over,-142,live
+20261230,nba,PHI@PHX,Devin Booker,PHX,PTS + REB,33.5,O,2,,,,,0.5,,,,,37,38,held,,-113,-113,0,,33.0,0.5,1,50.0,Under,-113,live
+20261230,nba,PHI@PHX,Devin Booker,PHX,Points,30.5,O,2,,,,,1.0,,,,,36,38,held,,-104,-122,0,,29.5,1.0,0,0.0,Under,-122,live
+20261230,nba,PHI@PHX,Miles Bridges,PHX,PTS + AST,19.5,O,2,,,,,0.5,,,,,39,40,held,,-122,-108,0,,19.0,0.5,0,0.0,Under,-108,live
+20261230,nba,PHI@PHX,Miles Bridges,PHX,PTS + AST + REB,26.5,O,2,,,,,1.5,,,,,45,40,held,,-102,-125,0,,25.0,1.5,1,50.0,Under,-125,live
+20261230,nba,PHI@PHX,Miles Bridges,PHX,REB + AST,8.5,O,2,,,,,0.0,,,,,12,40,held,,-125,-102,0,,8.5,0.0,0,0.0,Under,-102,live
+20261230,nba,PHI@PHX,Ryan Dunn,PHX,Rebounds,4.5,O,3,,,,,0.0,,,,,5,20,held,,-122,-104,0,,4.5,0.0,0,0.0,Under,-104,live
+20261230,nba,PHI@PHX,Tyrese Maxey,PHI,Assists,5.5,O,2,,,,,1.0,,,,,8,38,held,,-106,-120,0,,4.5,1.0,0,0.0,Under,-120,live
+20261230,nba,PHI@PHX,Tyrese Maxey,PHI,REB + AST,8.5,O,2,,,,,0.5,,,,,13,38,held,,-142,+112,0,,8.0,0.5,0,0.0,Under,+112,live
+20261230,nba,PHI@PHX,VJ Edgecombe,PHI,PTS + AST,20.5,O,3,,,,,2.33,,,,,10,28,hit,,-102,-130,0,,18.1667,2.3333,2,66.7,Under,-130,live
+20261230,nba,PHI@PHX,VJ Edgecombe,PHI,Points,15.5,O,3,,,,,1.33,,,,,8,28,hit,,-104,-122,0,,14.1667,1.3333,0,0.0,Under,-122,live
+20261230,nba,PHI@PHX,VJ Edgecombe,PHI,REB + AST,10.5,U,2,,,,,1.0,,,,,6,28,held,,+104,-132,0,,9.5,-1.0,0,0.0,Over,+104,live
+20261230,nba,PHI@PHX,VJ Edgecombe,PHI,Rebounds,5.5,U,2,,,,,0.0,,,,,4,28,held,,-108,-118,0,,5.5,-0.0,0,0.0,Over,-108,live
+20261230,nba,WSH@TOR,AJ Dybantsa,WSH,REB + AST,10.5,U,3,,,,,0.33,,,,,9,32,held,,+100,-128,0,,10.1667,-0.3333,0,0.0,Over,+100,live
+20261230,nba,WSH@TOR,AJ Dybantsa,WSH,Rebounds,6.5,U,4,,,,,0.0,,,,,7,32,hit,,-128,+100,0,,6.5,-0.0,0,0.0,Over,-128,live
+20261230,nba,WSH@TOR,Immanuel Quickley,TOR,REB + AST,10.5,O,2,,,,,0.5,,,,Day-To-Day (finger),,,void,,-128,+100,0,,10.0,0.5,0,0.0,Under,+100,live
+20261230,nba,WSH@TOR,Immanuel Quickley,TOR,Rebounds,3.5,O,3,,,,,0.0,,,,Day-To-Day (finger),,,void,,-115,-111,0,,3.5,0.0,0,0.0,Under,-111,live
+20261230,nba,WSH@TOR,Ja'Kobe Walter,TOR,PTS + REB,14.5,U,3,,,,,0.0,,,,,13,37,held,,-122,-104,0,,14.5,-0.0,0,0.0,Over,-122,live
+20261230,nba,WSH@TOR,Ja'Kobe Walter,TOR,Points,10.5,U,3,,,,,-0.67,,,,,9,37,held,,-128,+100,0,,11.1667,0.6667,0,0.0,Over,-128,live
+20261230,nba,WSH@TOR,Ja'Kobe Walter,TOR,Rebounds,3.5,U,3,,,,,0.0,,,,,4,37,hit,,-115,-111,0,,3.5,-0.0,0,0.0,Over,-115,live
+20261230,nba,WSH@TOR,Jakob Poeltl,TOR,Rebounds,8.5,O,2,,,,,1.5,,,,,9,31,held,,+108,-138,0,,7.0,1.5,0,0.0,Under,-138,live
+20261230,nba,WSH@TOR,RJ Barrett,TOR,Assists,4.5,O,2,,,,,0.5,,,,,6,36,held,,-136,+106,0,,4.0,0.5,0,0.0,Under,+106,live
+20261230,nba,WSH@TOR,RJ Barrett,TOR,PTS + AST,28.5,O,2,,,,,3.5,,,,,41,36,held,,-110,-120,0,,25.0,3.5,0,0.0,Under,-120,live
+20261230,nba,WSH@TOR,RJ Barrett,TOR,PTS + AST + REB,34.5,O,2,,,,,3.5,,,,,46,36,held,,-111,-115,0,,31.0,3.5,0,0.0,Under,-115,live
+20261230,nba,WSH@TOR,RJ Barrett,TOR,PTS + REB,29.5,O,2,,,,,2.5,,,,,40,36,held,,-111,-115,0,,27.0,2.5,0,0.0,Under,-115,live
+20261230,nba,WSH@TOR,RJ Barrett,TOR,Points,23.5,O,2,,,,,2.0,,,,,35,36,held,,-108,-120,0,,21.5,2.0,0,0.0,Under,-120,live
+20261230,nba,WSH@TOR,Trae Young,WSH,Assists,8.5,O,2,,,,,0.0,,,,,9,32,held,,+100,-128,0,,8.5,0.0,0,0.0,Under,-128,live
+20261230,nba,WSH@TOR,Trae Young,WSH,REB + AST,11.5,O,2,,,,,0.5,,,,,10,32,hit,,+100,-128,0,,11.0,0.5,0,0.0,Under,-128,live
+20261230,nba,WSH@TOR,Trae Young,WSH,Rebounds,2.5,O,5,,,,,0.0,,,,,1,32,hit,,-130,+102,0,,2.5,0.0,0,0.0,Under,+102,live
