@@ -3728,3 +3728,100 @@ date,league,game,player,team,market,line,streak,length,pick,projection,rating,ed
 20261231,nfl,BAL@CIN,Samaje Perine,CIN,Receiving Yards,9.5,O,3,,,,,3.33,,,,,13,,held,,-113,-113,,,,,,,,,
 20261231,nfl,BAL@CIN,Samaje Perine,CIN,Receptions,1.5,O,2,,,,,0.5,,,,,3,,held,,-102,-130,,,,,,,,,
 20261231,nfl,BAL@CIN,Zay Flowers,BAL,Receiving Yards,76.5,U,2,,,,,2.0,,,,,120,,hit,,-113,-113,,,,,,,,,
+20270101,nba,BOS@UTAH,Keyonte George,UTAH,Assists,7.5,O,5,,,,,0.2,,,,,5,28,hit,,-113,-113,0,,7.3,0.2,0,0.0,Under,-113,live
+20270101,nba,DAL@HOU,Amen Thompson,HOU,Assists,3.5,O,2,,,,,-0.5,,,,,7,39,held,,-120,-106,0,,4.0,-0.5,0,0.0,Under,-106,live
+20270101,nba,DAL@HOU,Amen Thompson,HOU,Points,15.5,U,3,,,,,-0.67,,,,,16,39,hit,,-111,-115,0,,16.1667,0.6667,0,0.0,Over,-111,live
+20270101,nba,DAL@HOU,Jabari Smith Jr.,HOU,Rebounds,5.5,U,3,,,,,-0.67,,,,,4,37,held,,-130,+102,0,,6.1667,0.6667,0,0.0,Over,-130,live
+20270101,nba,DAL@HOU,Morez Johnson Jr.,DAL,PTS + AST + REB,22.5,U,2,,,,,1.0,,,,,20,28,held,,-122,-104,0,,21.5,-1.0,0,0.0,Over,-122,live
+20270101,nba,DAL@HOU,Morez Johnson Jr.,DAL,PTS + REB,20.5,U,2,,,,,1.5,,,,,16,28,held,,-106,-120,0,,19.0,-1.5,0,0.0,Over,-106,live
+20270101,nba,DAL@HOU,Morez Johnson Jr.,DAL,Points,12.5,U,2,,,,,1.5,,,,,8,28,held,,+100,-128,0,,11.0,-1.5,0,0.0,Over,+100,live
+20270101,nba,DAL@HOU,Naji Marshall,DAL,Points,15.5,O,2,,,,,6.5,,,,,14,27,hit,,-108,-118,0,,9.0,6.5,2,100.0,Under,-118,live
+20270101,nba,DAL@HOU,Santi Aldama,DAL,Assists,2.5,U,2,,,,,0.0,,,,,5,34,hit,,-132,+104,0,,2.5,-0.0,0,0.0,Over,-132,live
+20270101,nba,DAL@HOU,Santi Aldama,DAL,PTS + AST,17.5,O,2,,,,,5.5,,,,,28,34,held,,-128,-104,0,,12.0,5.5,0,0.0,Under,-104,live
+20270101,nba,DAL@HOU,Santi Aldama,DAL,PTS + AST + REB,23.5,O,2,,,,,6.5,,,,,35,34,held,,-120,-106,0,,17.0,6.5,1,50.0,Under,-106,live
+20270101,nba,DAL@HOU,Santi Aldama,DAL,PTS + REB,20.5,O,2,,,,,6.0,,,,,30,34,held,,-120,-104,0,,14.5,6.0,0,0.0,Under,-104,live
+20270101,nba,DAL@HOU,Santi Aldama,DAL,Points,15.5,O,2,,,,,5.5,,,,,23,34,held,,+102,-130,0,,10.0,5.5,0,0.0,Under,-130,live
+20270101,nba,DAL@HOU,Santi Aldama,DAL,REB + AST,8.5,U,2,,,,,1.5,,,,,12,34,hit,,-115,-113,0,,7.0,-1.5,0,0.0,Over,-115,live
+20270101,nba,DAL@HOU,Zaccharie Risacher,DAL,Rebounds,4.5,U,2,,,,,0.0,,,,,7,34,hit,,-122,-104,0,,4.5,-0.0,0,0.0,Over,-122,live
+20270101,nba,LAC@TOR,Aaron Gordon,LAC,Assists,2.5,U,2,,,,,-1.0,,,,,2,20,held,,-162,+126,0,,3.5,1.0,0,0.0,Over,-162,live
+20270101,nba,LAC@TOR,Aaron Gordon,LAC,Rebounds,5.5,O,4,,,,,0.0,,,,,9,20,held,,-122,-104,0,,5.5,0.0,0,0.0,Under,-104,live
+20270101,nba,LAC@TOR,Brandon Ingram,LAC,PTS + REB,22.5,U,2,,,,,-1.0,,,,,10,21,held,,-108,-118,0,,23.5,1.0,0,0.0,Over,-108,live
+20270101,nba,LAC@TOR,Brandon Ingram,LAC,Points,17.5,U,2,,,,,-1.5,,,,,8,21,held,,-115,-111,0,,19.0,1.5,1,50.0,Over,-115,live
+20270101,nba,LAC@TOR,Brook Lopez,LAC,PTS + REB,15.5,U,2,,,,,0.0,,,,,1,20,held,,-104,-122,0,,15.5,-0.0,0,0.0,Over,-104,live
+20270101,nba,LAC@TOR,Brook Lopez,LAC,Points,10.5,U,2,,,,,-0.5,,,,,0,20,held,,-113,-113,0,,11.0,0.5,0,0.0,Over,-113,live
+20270101,nba,LAC@TOR,Collin Murray-Boyles,TOR,PTS + AST + REB,26.5,O,2,,,,,0.5,,,,,35,29,held,,-102,-125,0,,26.0,0.5,0,0.0,Under,-125,live
+20270101,nba,LAC@TOR,Collin Murray-Boyles,TOR,PTS + REB,22.5,O,2,,,,,0.0,,,,,33,29,held,,-120,-106,0,,22.5,0.0,0,0.0,Under,-106,live
+20270101,nba,LAC@TOR,Collin Murray-Boyles,TOR,REB + AST,10.5,O,2,,,,,0.0,,,,,7,29,hit,,-113,-113,0,,10.5,0.0,0,0.0,Under,-113,live
+20270101,nba,LAC@TOR,Ja'Kobe Walter,TOR,PTS + AST + REB,18.5,U,2,,,,,1.5,,,,,22,32,hit,,-115,-111,0,,17.0,-1.5,0,0.0,Over,-115,live
+20270101,nba,LAC@TOR,Ja'Kobe Walter,TOR,PTS + REB,16.5,U,4,,,,,2.0,,,,,22,32,hit,,-113,-113,0,,14.5,-2.0,0,0.0,Over,-113,live
+20270101,nba,LAC@TOR,Ja'Kobe Walter,TOR,Points,12.5,U,4,,,,,1.5,,,,,18,32,hit,,-113,-113,0,,11.0,-1.5,0,0.0,Over,-113,live
+20270101,nba,LAC@TOR,Jakob Poeltl,TOR,PTS + AST + REB,22.5,O,2,,,,,0.5,,,,Day-To-Day (ribs),,,void,,-118,-108,0,,22.0,0.5,0,0.0,Under,-108,live
+20270101,nba,LAC@TOR,Jakob Poeltl,TOR,PTS + REB,20.5,O,2,,,,,1.0,,,,Day-To-Day (ribs),,,void,,-113,-113,0,,19.5,1.0,0,0.0,Under,-113,live
+20270101,nba,LAC@TOR,Jakob Poeltl,TOR,Points,12.5,O,2,,,,,1.0,,,,Day-To-Day (ribs),,,void,,+100,-128,0,,11.5,1.0,0,0.0,Under,-128,live
+20270101,nba,LAC@TOR,Jakob Poeltl,TOR,Rebounds,8.5,O,3,,,,,1.0,,,,Day-To-Day (ribs),,,void,,+114,-146,0,,7.5,1.0,0,0.0,Under,-146,live
+20270101,nba,LAC@TOR,RJ Barrett,TOR,Assists,4.5,O,3,,,,,0.33,,,,,5,26,held,,+100,-128,0,,4.1667,0.3333,0,0.0,Under,-128,live
+20270101,nba,LAC@TOR,RJ Barrett,TOR,PTS + AST,27.5,O,3,,,,,1.33,,,,,30,26,held,,-130,-102,0,,26.1667,1.3333,0,0.0,Under,-102,live
+20270101,nba,LAC@TOR,RJ Barrett,TOR,PTS + AST + REB,33.5,O,3,,,,,1.33,,,,,35,26,held,,-115,-111,0,,32.1667,1.3333,0,0.0,Under,-111,live
+20270101,nba,LAC@TOR,RJ Barrett,TOR,PTS + REB,29.5,O,3,,,,,1.67,,,,,30,26,held,,-102,-125,0,,27.8333,1.6667,0,0.0,Under,-125,live
+20270101,nba,LAC@TOR,RJ Barrett,TOR,Points,23.5,O,3,,,,,1.33,,,,,25,26,held,,-106,-120,0,,22.1667,1.3333,0,0.0,Under,-120,live
+20270101,nba,LAC@TOR,RJ Barrett,TOR,Rebounds,5.5,U,2,,,,,0.0,,,,,5,26,held,,-108,-118,0,,5.5,-0.0,0,0.0,Over,-108,live
+20270101,nba,ORL@DET,Anthony Black,ORL,PTS + AST,16.5,U,2,,,,,-2.0,,,,,10,34,held,,-130,-102,0,,18.5,2.0,1,50.0,Over,-130,live
+20270101,nba,ORL@DET,Anthony Black,ORL,Rebounds,4.5,O,4,,,,,0.0,,,,,6,34,held,,+124,-160,0,,4.5,0.0,0,0.0,Under,-160,live
+20270101,nba,ORL@DET,Ausar Thompson,DET,Points,10.5,U,4,,,,,-1.25,,,,,14,31,hit,,-118,-108,1,1,11.75,1.25,1,25.0,Over,-118,live
+20270101,nba,ORL@DET,Daniss Jenkins,DET,Assists,4.5,O,3,,,,,-0.33,,,,,3,34,hit,,-150,+118,0,,4.8333,-0.3333,0,0.0,Under,+118,live
+20270101,nba,ORL@DET,Desmond Bane,ORL,Assists,3.5,U,3,,,,,-0.33,,,,,3,31,held,,+124,-158,0,,3.8333,0.3333,0,0.0,Over,+124,live
+20270101,nba,ORL@DET,Desmond Bane,ORL,PTS + AST + REB,25.5,U,3,,,,,-2.67,,,,,30,31,hit,,-108,-118,0,,28.1667,2.6667,1,33.3,Over,-108,live
+20270101,nba,ORL@DET,Desmond Bane,ORL,REB + AST,6.5,U,3,,,,,-1.0,,,,,10,31,hit,,-118,-108,0,,7.5,1.0,0,0.0,Over,-118,live
+20270101,nba,ORL@DET,Desmond Bane,ORL,Rebounds,3.5,U,7,,,,,-0.14,,,,,7,31,hit,,+112,-142,0,,3.6429,0.1429,0,0.0,Over,+112,live
+20270101,nba,ORL@DET,Duncan Robinson,DET,PTS + AST + REB,17.5,U,2,,,,,-2.0,,,,,17,29,held,,-115,-111,0,,19.5,2.0,1,50.0,Over,-115,live
+20270101,nba,ORL@DET,Duncan Robinson,DET,Points,13.5,U,2,,,,,-0.5,,,,,10,29,held,,+102,-130,0,,14.0,0.5,0,0.0,Over,+102,live
+20270101,nba,ORL@DET,Isaiah Joe,DET,Assists,2.5,O,3,,,,,-0.33,,,,,6,28,held,,-146,+114,0,,2.8333,-0.3333,0,0.0,Under,+114,live
+20270101,nba,ORL@DET,Isaiah Joe,DET,REB + AST,5.5,O,2,,,,,-0.5,,,,,12,28,held,,-128,+100,0,,6.0,-0.5,0,0.0,Under,+100,live
+20270101,nba,ORL@DET,Isaiah Joe,DET,Rebounds,2.5,O,2,,,,,0.0,,,,,6,28,held,,-146,+114,0,,2.5,0.0,0,0.0,Under,+114,live
+20270101,nba,ORL@DET,Jalen Suggs,ORL,PTS + AST + REB,23.5,U,4,,,,,-3.75,,,,,22,24,held,,-108,-118,0,,27.25,3.75,1,25.0,Over,-108,live
+20270101,nba,ORL@DET,Jalen Suggs,ORL,PTS + REB,18.5,U,5,,,,,-3.0,,,,,16,24,held,,+100,-128,0,,21.5,3.0,1,20.0,Over,+100,live
+20270101,nba,ORL@DET,Jalen Suggs,ORL,Points,13.5,U,5,,,,,-2.8,,,,,12,24,held,,-111,-115,1,1,16.3,2.8,1,20.0,Over,-111,live
+20270101,nba,ORL@DET,Jalen Suggs,ORL,Rebounds,4.5,U,3,,,,,-0.33,,,,,4,24,held,,-106,-120,0,,4.8333,0.3333,0,0.0,Over,-106,live
+20270101,nba,ORL@DET,Kevin Huerter,DET,Points,9.5,O,2,,,,,-1.0,,,,,14,29,held,,+102,-130,0,,10.5,-1.0,0,0.0,Under,-130,live
+20270101,nba,ORL@DET,Kevin Porter Jr.,ORL,Assists,2.5,O,3,,,,,-0.33,,,,,5,29,held,,-170,+132,0,,2.8333,-0.3333,0,0.0,Under,+132,live
+20270101,nba,ORL@DET,Kevin Porter Jr.,ORL,PTS + AST,14.5,O,3,,,,,1.0,,,,,25,29,held,,-114,-114,0,,13.5,1.0,0,0.0,Under,-114,live
+20270101,nba,ORL@DET,Kevin Porter Jr.,ORL,PTS + AST + REB,17.5,O,3,,,,,0.67,,,,,27,29,held,,-113,-113,0,,16.8333,0.6667,0,0.0,Under,-113,live
+20270101,nba,ORL@DET,Kevin Porter Jr.,ORL,PTS + REB,14.5,O,3,,,,,0.67,,,,,22,29,held,,-111,-115,0,,13.8333,0.6667,0,0.0,Under,-115,live
+20270101,nba,ORL@DET,Kevin Porter Jr.,ORL,Points,11.5,O,3,,,,,1.0,,,,,20,29,held,,-106,-120,0,,10.5,1.0,0,0.0,Under,-120,live
+20270101,nba,ORL@DET,Kevin Porter Jr.,ORL,REB + AST,5.5,O,3,,,,,-0.67,,,,,7,29,held,,-146,+114,0,,6.1667,-0.6667,0,0.0,Under,+114,live
+20270101,nba,ORL@DET,Nikola Vucevic,ORL,PTS + AST,12.5,O,2,,,,,1.0,,,,,19,27,held,,-104,-128,0,,11.5,1.0,1,50.0,Under,-128,live
+20270101,nba,ORL@DET,Nikola Vucevic,ORL,PTS + AST + REB,19.5,O,2,,,,,0.5,,,,,25,27,held,,-122,-104,0,,19.0,0.5,1,50.0,Under,-104,live
+20270101,nba,ORL@DET,Nikola Vucevic,ORL,PTS + REB,17.5,O,2,,,,,1.0,,,,,21,27,held,,-102,-125,0,,16.5,1.0,0,0.0,Under,-125,live
+20270101,nba,ORL@DET,Nikola Vucevic,ORL,Points,9.5,O,2,,,,,0.0,,,,,15,27,held,,-115,-111,0,,9.5,0.0,0,0.0,Under,-111,live
+20270101,nba,ORL@DET,Nikola Vucevic,ORL,Rebounds,7.5,O,2,,,,,0.5,,,,,6,27,hit,,+102,-130,0,,7.0,0.5,1,50.0,Under,-130,live
+20270101,nba,ORL@DET,Tristan da Silva,ORL,Points,12.5,U,2,,,,,-0.5,,,,,7,34,held,,-113,-113,0,,13.0,0.5,0,0.0,Over,-113,live
+20270101,nba,ORL@DET,Wendell Carter Jr.,ORL,Rebounds,7.5,U,3,,,,,-0.67,,,,,6,35,held,,+102,-130,0,,8.1667,0.6667,1,33.3,Over,+102,live
+20270101,nba,PHI@MIL,AJ Green,MIL,PTS + REB,12.5,U,2,,,,,-0.5,,,,,14,36,hit,,-115,-111,0,,13.0,0.5,0,0.0,Over,-115,live
+20270101,nba,PHI@MIL,AJ Green,MIL,Points,9.5,U,2,,,,,-1.0,,,,,12,36,hit,,-118,-108,0,,10.5,1.0,0,0.0,Over,-118,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,Assists,3.5,O,2,,,,,0.5,,,,,2,36,hit,,-128,+100,0,,3.0,0.5,0,0.0,Under,+100,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,PTS + AST,20.5,O,3,,,,,1.0,,,,,10,36,hit,,-125,-106,0,,19.5,1.0,1,33.3,Under,-106,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,PTS + AST + REB,27.5,O,2,,,,,0.5,,,,,19,36,hit,,-111,-115,0,,27.0,0.5,0,0.0,Under,-115,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,PTS + REB,23.5,O,2,,,,,0.5,,,,,17,36,hit,,-108,-118,0,,23.0,0.5,0,0.0,Under,-118,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,Points,16.5,O,3,,,,,1.33,,,,,8,36,hit,,-125,-102,1,2,15.1667,1.3333,1,33.3,Under,-102,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,REB + AST,10.5,U,5,,,,,0.4,,,,,11,36,hit,,+108,-138,0,,10.1,-0.4,0,0.0,Over,+108,live
+20270101,nba,PHI@MIL,Brayden Burries,MIL,Rebounds,6.5,U,3,,,,,0.33,,,,,9,36,hit,,+106,-136,0,,6.1667,-0.3333,0,0.0,Over,+106,live
+20270101,nba,PHI@MIL,Kel'el Ware,MIL,PTS + AST,18.5,O,2,,,,,0.5,,,,,18,29,hit,,-112,-118,0,,18.0,0.5,0,0.0,Under,-118,live
+20270101,nba,PHI@MIL,Kel'el Ware,MIL,PTS + AST + REB,28.5,O,2,,,,,0.0,,,,,29,29,held,,-122,-104,0,,28.5,0.0,0,0.0,Under,-104,live
+20270101,nba,PHI@MIL,Kel'el Ware,MIL,PTS + REB,26.5,O,4,,,,,1.5,,,,,28,29,held,,-125,-102,0,,25.0,1.5,0,0.0,Under,-102,live
+20270101,nba,PHI@MIL,Kel'el Ware,MIL,Points,16.5,O,4,,,,,1.5,,,,,17,29,held,,-111,-115,1,1,15.0,1.5,1,25.0,Under,-115,live
+20270101,nba,PHI@MIL,Kel'el Ware,MIL,REB + AST,12.5,O,2,,,,,0.5,,,,,12,29,hit,,-104,-122,0,,12.0,0.5,0,0.0,Under,-122,live
+20270101,nba,PHI@MIL,Tyler Herro,MIL,PTS + AST,25.5,U,3,,,,,0.33,,,,,36,37,hit,,-112,-118,0,,25.1667,-0.3333,0,0.0,Over,-112,live
+20270101,nba,PHI@MIL,Tyler Herro,MIL,REB + AST,8.5,O,3,,,,,0.33,,,,,5,37,hit,,-113,-113,0,,8.1667,0.3333,0,0.0,Under,-113,live
+20270101,nba,PHI@MIL,Tyrese Maxey,PHI,Assists,4.5,O,3,,,,,-0.33,,,,,5,35,held,,-136,+106,0,,4.8333,-0.3333,0,0.0,Under,+106,live
+20270101,nba,PHI@MIL,Tyrese Maxey,PHI,REB + AST,8.5,O,3,,,,,0.33,,,,,9,35,held,,+114,-146,0,,8.1667,0.3333,0,0.0,Under,-146,live
+20270101,nba,PHI@MIL,VJ Edgecombe,PHI,Assists,3.5,U,2,,,,,-1.0,,,,Day-To-Day (back),,,void,,-130,+102,0,,4.5,1.0,1,50.0,Over,-130,live
+20270101,nba,PHI@MIL,VJ Edgecombe,PHI,PTS + AST + REB,21.5,U,2,,,,,-3.5,,,,Day-To-Day (back),,,void,,-113,-113,0,,25.0,3.5,1,50.0,Over,-113,live
+20270101,nba,PHI@MIL,VJ Edgecombe,PHI,PTS + REB,17.5,U,2,,,,,-3.0,,,,Day-To-Day (back),,,void,,-115,-111,0,,20.5,3.0,1,50.0,Over,-115,live
+20270101,nba,PHI@MIL,VJ Edgecombe,PHI,REB + AST,8.5,U,3,,,,,-1.33,,,,Day-To-Day (back),,,void,,-142,+112,0,,9.8333,1.3333,1,33.3,Over,-142,live
+20270101,nba,PHI@MIL,VJ Edgecombe,PHI,Rebounds,5.5,U,3,,,,,0.0,,,,Day-To-Day (back),,,void,,+112,-142,0,,5.5,-0.0,0,0.0,Over,+112,live
+20270101,nba,SA@WSH,AJ Dybantsa,WSH,Assists,2.5,U,2,,,,,-1.0,,,,,4,36,hit,,-186,+144,0,,3.5,1.0,1,50.0,Over,-186,live
+20270101,nba,SA@WSH,AJ Dybantsa,WSH,PTS + REB,24.5,U,2,,,,,-2.0,,,,,31,36,hit,,-115,-111,0,,26.5,2.0,1,50.0,Over,-115,live
+20270101,nba,SA@WSH,Bilal Coulibaly,WSH,PTS + REB,12.5,U,2,,,,,1.0,,,,,21,29,hit,,-108,-118,0,,11.5,-1.0,0,0.0,Over,-108,live
+20270101,nba,SA@WSH,Tobias Harris,SA,PTS + REB,16.5,O,4,,,,,1.25,,,,,20,18,held,,-113,-113,0,,15.25,1.25,1,25.0,Under,-113,live
+20270101,nba,SA@WSH,Trae Young,WSH,Assists,7.5,O,3,,,,,-1.0,,,,,8,33,held,,-142,+112,0,,8.5,-1.0,0,0.0,Under,+112,live
+20270101,nba,SA@WSH,Victor Wembanyama,SA,Assists,3.5,O,2,,,,,1.0,,,,,1,28,hit,,+132,-170,0,,2.5,1.0,1,50.0,Under,-170,live
